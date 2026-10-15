@@ -4,10 +4,51 @@ import ThemeChanger from "./DarkSwitch";
 import Image from "next/image"
 import { Disclosure } from "@headlessui/react";
 import { Topmenu } from "@/app/data/topmenu"
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 export const Navbar = () => {
   const [dropdownmenu, setdropdownmenu] = useState<boolean>(false);
-  const [dropdownmenudesktop, setdropdownmenudesktop] = useState<boolean>(false);
+  const menuRef: any = useRef(null);
+  const toggleRef: any = useRef(null);
+
+  const show = () => setdropdownmenu(true);
+  const hide = () => setdropdownmenu(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: string | any) => {
+      if (e.key === "Escape" && dropdownmenu) {
+        hide();
+        // Return focus to toggle button for WCAG compliance
+        toggleRef.current?.focus();
+      }
+    };
+
+    const handleClickOutside = (e: string | any) => {
+      // Logic: If click is NOT on menu and NOT on toggle button, hide menu
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(e.target) &&
+        !toggleRef.current.contains(e.target)
+      ) {
+        hide();
+      }
+    };
+
+    if (dropdownmenu) {
+      document.addEventListener("keydown", handleKeyDown);
+      document.addEventListener("click", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, [dropdownmenu]);
+
+  const handleToggle = (e: string | any) => {
+    e.stopPropagation();
+    dropdownmenu ? hide() : show();
+  };
+
 
   return (
     <div className="w-full">
@@ -104,7 +145,7 @@ export const Navbar = () => {
                     <Link href="/" className="text-left block text-white rounded-md lg:ml-5">
                       เข้าสู่ระบบ
                     </Link>
-                    
+
                   </div>
                 </>
               </Disclosure.Panel>
@@ -112,17 +153,43 @@ export const Navbar = () => {
           )}
         </Disclosure>
 
-        {/* menu  */}
+        {/* menu desktop */}
         <div className="hidden text-center lg:flex lg:items-center">
           <ul className="items-center justify-end flex-1 pt-6 list-none lg:pt-0 lg:flex">
             {Topmenu.map((menu, index) => (
-              <li className="mr-3 nav__item" key={index}>
-                <button
-                  onClick={()=>setdropdownmenudesktop(!dropdownmenu)}
-                  className="inline-block px-4 py-2 text-lg font-normal text-gray-800 no-underline rounded-md dark:text-gray-200 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800">
-                  {menu.label}
-                </button>
-                
+              <li className="" key={index}>
+                <div className="relative">
+                  <button
+                    ref={toggleRef}
+                    onClick={handleToggle}
+                    type="button"
+                    id="dropdown-toggle"
+                    aria-haspopup="true"
+                    aria-expanded={dropdownmenu}
+                    aria-controls="dropdown-menu"
+                    className="inline-block px-4 py-2 text-lg font-normal text-gray-800 no-underline rounded-md dark:text-gray-200 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800">
+                    {menu.label}
+                  </button>
+                  <ul
+                    ref={menuRef}
+                    id="dropdown-menu"
+                    aria-labelledby="dropdown-toggle"
+                    className={`${dropdownmenu ? "block" : "hidden"} 
+                    absolute right-0 mt-2 p-2 w-auto min-w-48 text-white text-sm font-medium rounded-md z-20 overflow-hidden`}
+                  >
+                    {menu.children?.map((item) => (
+                      <li key={item.label}>
+                        <a
+                          href={item.link}
+                          onClick={hide}
+                          className="dropdown-item p-2 flex rounded-md cursor-pointer transition-colors hover:text-slate-900 hover:bg-slate-100  focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-50 dark:hover:bg-neutral-700"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
