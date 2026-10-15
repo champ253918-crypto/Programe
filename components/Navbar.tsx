@@ -6,34 +6,33 @@ import { Disclosure } from "@headlessui/react";
 import { Topmenu } from "@/app/data/topmenu"
 import { useState, useEffect, useRef } from "react";
 export const Navbar = () => {
-  const [dropdownmenu, setdropdownmenu] = useState<boolean>(false);
-  const menuRef: any = useRef(null);
-  const toggleRef: any = useRef(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const show = () => setdropdownmenu(true);
-  const hide = () => setdropdownmenu(false);
+  const menuRef = useRef<HTMLUListElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const hide = () => setOpenIndex(null);
 
   useEffect(() => {
-    const handleKeyDown = (e: string | any) => {
-      if (e.key === "Escape" && dropdownmenu) {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && openIndex !== null) {
         hide();
-        // Return focus to toggle button for WCAG compliance
         toggleRef.current?.focus();
       }
     };
 
-    const handleClickOutside = (e: string | any) => {
-      // Logic: If click is NOT on menu and NOT on toggle button, hide menu
+    const handleClickOutside = (e: MouseEvent) => {
       if (
         menuRef.current &&
-        !menuRef.current.contains(e.target) &&
-        !toggleRef.current.contains(e.target)
+        !menuRef.current.contains(e.target as Node) &&
+        toggleRef.current &&
+        !toggleRef.current.contains(e.target as Node)
       ) {
         hide();
       }
     };
 
-    if (dropdownmenu) {
+    if (openIndex !== null) {
       document.addEventListener("keydown", handleKeyDown);
       document.addEventListener("click", handleClickOutside);
     }
@@ -42,13 +41,12 @@ export const Navbar = () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("click", handleClickOutside);
     };
-  }, [dropdownmenu]);
+  }, [openIndex]);
 
-  const handleToggle = (e: string | any) => {
+  const handleToggle = (e: React.MouseEvent, index: number) => {
     e.stopPropagation();
-    dropdownmenu ? hide() : show();
+    setOpenIndex(openIndex === index ? null : index);
   };
-
 
   return (
     <div className="w-full">
@@ -73,10 +71,10 @@ export const Navbar = () => {
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
           <ThemeChanger />
           <div className="hidden mr-3 lg:flex nav__item">
-            <Link href="/" className="px-6 py-2 text-white rounded-md md:ml-5">
+            <Link href="signup" className="px-6 py-2 text-white rounded-md md:ml-5">
               สมัครสมาชิก
             </Link>
-            <Link href="/" className="px-6 py-2 text-white rounded-md md:ml-5">
+            <Link href="signin" className="px-6 py-2 text-white rounded-md md:ml-5">
               เข้าสู่ระบบ
             </Link>
           </div>
@@ -110,39 +108,57 @@ export const Navbar = () => {
 
               <Disclosure.Panel className="w-full my-5 lg:hidden">
                 <>
-                  {Topmenu.map((item, index) => (
-                    <div key={index} className="relative">
-                      <button
-                        onClick={() => setdropdownmenu(!dropdownmenu)}
-                        className="inline-flex items-center justify-center text-white shadow-xs font-medium rounded-base text-sm"
-                      >
-                        {item.label}
-                      </button>
+                  {Topmenu.map((item, index) => {
+                    const hasChildren = item.children && item.children.length > 0;
+                    const isOpen = openIndex === index;
 
-                      {dropdownmenu && (
-                        /* 1. กำหนดให้เมนูลอยอยู่ใต้ปุ่มด้วย absolute left-0 top-full และเปลี่ยนเป็น flex-col */
-                        <div className="relative left-0 top-full mt-2 w-48 rounded-md z-50 flex flex-col py-1">
-                          {item.children?.map((items, indexs) => {
-                            return (
-                              <Link
-                                href={items.link}
-                                /* 2. กำหนดให้ Link แสดงแบบ block หรือ flex เรียงต่อกันลงมาด้านล่าง */
-                                className="block px-4 py-2 text-sm text-white hover:bg-gray-100 transition-colors"
-                                key={indexs}
-                              >
-                                <p className="pl-4">{items.label}</p>
-                              </Link>
-                            )
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                    return (
+                      <div key={index} className="relative">
+                        {hasChildren ? (
+                          // กรณีมีเมนูย่อย -> ใช้ปุ่มกดเปิด/ปิด Dropdown
+                          <>
+                            <button
+                              onClick={(e) => handleToggle(e, index)}
+                              type="button"
+                              aria-expanded={isOpen}
+                              className="inline-flex items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2"
+                            >
+                              {item.label}
+                            </button>
+
+                            {isOpen && (
+                              // เปลี่ยนจาก relative เป็น absolute เพื่อให้ dropdown ลอยอยู่ใต้ปุ่มถูกต้อง
+                              <div className="absolute left-0 top-full mt-2 w-48 bg-gray-800 rounded-md z-50 flex flex-col py-1 shadow-lg">
+                                {item.children.map((subItem, subIndex) => (
+                                  <Link
+                                    href={subItem.link}
+                                    key={subIndex}
+                                    onClick={hide}
+                                    className="block px-4 py-2 text-sm text-white hover:bg-gray-700 transition-colors"
+                                  >
+                                    <p className="pl-4">{subItem.label}</p>
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          // กรณีไม่มีเมนูย่อย -> เป็นลิงก์ปกติทำงานได้ทันที (เช่น หน้าแรก)
+                          <Link
+                            href={item.link || "#"}
+                            className="inline-flex items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
+                          >
+                            {item.label}
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  })}
                   <div className="pt-2">
-                    <Link href="/" className="text-left block text-white rounded-md lg:ml-5 ">
+                    <Link href="signup" className="text-left block text-white rounded-md lg:ml-5 ">
                       สมัครสมาชิก
                     </Link>
-                    <Link href="/" className="text-left block text-white rounded-md lg:ml-5">
+                    <Link href="signup" className="text-left block text-white rounded-md lg:ml-5">
                       เข้าสู่ระบบ
                     </Link>
 
@@ -156,42 +172,59 @@ export const Navbar = () => {
         {/* menu desktop */}
         <div className="hidden text-center lg:flex lg:items-center">
           <ul className="items-center justify-end flex-1 pt-6 list-none lg:pt-0 lg:flex">
-            {Topmenu.map((menu, index) => (
-              <li className="" key={index}>
-                <div className="relative">
-                  <button
-                    ref={toggleRef}
-                    onClick={handleToggle}
-                    type="button"
-                    id="dropdown-toggle"
-                    aria-haspopup="true"
-                    aria-expanded={dropdownmenu}
-                    aria-controls="dropdown-menu"
-                    className="inline-block px-4 py-2 text-lg font-normal text-gray-800 no-underline rounded-md dark:text-gray-200 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800">
-                    {menu.label}
-                  </button>
-                  <ul
-                    ref={menuRef}
-                    id="dropdown-menu"
-                    aria-labelledby="dropdown-toggle"
-                    className={`${dropdownmenu ? "block" : "hidden"} 
-                    absolute right-0 mt-2 p-2 w-auto min-w-48 text-white text-sm font-medium rounded-md z-20 overflow-hidden`}
-                  >
-                    {menu.children?.map((item) => (
-                      <li key={item.label}>
-                        <a
-                          href={item.link}
-                          onClick={hide}
-                          className="dropdown-item p-2 flex rounded-md cursor-pointer transition-colors hover:text-slate-900 hover:bg-slate-100  focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-50 dark:hover:bg-neutral-700"
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
+            {Topmenu.map((menu, index) => {
+              const hasChildren = menu.children && menu.children.length > 0;
+              const isOpen = openIndex === index;
+
+              return (
+                <li className="" key={index}>
+                  {hasChildren ? (
+                    // กรณีมีเมนูย่อย -> ใช้ปุ่มเปิด/ปิด Dropdown
+                    <div className="relative">
+                      <button
+                        ref={isOpen ? toggleRef : null}
+                        onClick={(e) => handleToggle(e, index)}
+                        type="button"
+                        id="dropdown-toggle"
+                        aria-haspopup="true"
+                        aria-expanded={isOpen}
+                        aria-controls="dropdown-menu"
+                        className="inline-block px-4 py-2 text-lg font-normal text-gray-800 no-underline rounded-md dark:text-gray-200 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800"
+                      >
+                        {menu.label}
+                      </button>
+                      <ul
+                        ref={isOpen ? menuRef : null}
+                        id="dropdown-menu"
+                        aria-labelledby="dropdown-toggle"
+                        className={`${isOpen ? "block" : "hidden"} 
+              absolute right-0 mt-2 p-2 w-auto min-w-48 bg-white dark:bg-gray-900 shadow-lg text-sm font-medium rounded-md z-20 overflow-hidden`}
+                      >
+                        {menu.children.map((item) => (
+                          <li key={item.label}>
+                            <a
+                              href={item.link}
+                              onClick={hide}
+                              className="dropdown-item p-2 flex rounded-md cursor-pointer transition-colors text-gray-800 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-200 dark:hover:text-slate-50 dark:hover:bg-neutral-700"
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    // กรณีไม่มีเมนูย่อย (เช่น หน้าแรก) -> ทำงานเป็นลิงก์ปกติทันที
+                    <a
+                      href={menu.link}
+                      className="inline-block px-4 py-2 text-lg font-normal text-gray-800 no-underline rounded-md dark:text-gray-200 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-gray-800"
+                    >
+                      {menu.label}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
 
