@@ -1,0 +1,23 @@
+  prisma:
+      npx prisma db push : push database. No migrate
+      npx prisma deploy : migrate to cloud or localhost db
+      npx prisma generate : generate table in code
+      npx prisma migrate dev --name init : create migration database file and create table in cloud or database localhost
+  run_app_nextjs:
+      npm run dev : Run app nextjs
+      build app : build app 
+  studio:
+    open: "npx prisma studio"
+
+# คำสั่ง Docker ที่ใช้บ่อย (สำหรับรัน Local DB)
+  docker_commands:
+    database:
+      up: "docker compose up -d"
+      down: "docker compose down"
+      logs: "docker logs -f <container_name>"
+      psql_connect: "docker exec -it <container_name> psql -U <username> -d <dbname>"
+
+# บันทึกเตือนความจำเพิ่มเติม
+  notes:
+    - "อย่าลืมรัน docker compose ก่อนเริ่มเขียนโค้ด"
+    - "ถ้าแก้ schema.prisma ให้รัน prisma generate ทุกครั้ง"
