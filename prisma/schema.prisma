@@ -33,11 +33,11 @@ model users {
   email       String             @unique
   password    String
   usertype    typeofuser         @default(user)
-  userstatus  statusofuser
-  nameimage   String
+  userstatus  statusofuser       @default(active)
+  nameimage   String?
   created_at  DateTime           @default(now())
   updated_at  DateTime           @updatedAt
-  deleted_at  DateTime
+  deleted_at  DateTime?
   exp_of_work experienceofwork[]
   posts       post[]
 

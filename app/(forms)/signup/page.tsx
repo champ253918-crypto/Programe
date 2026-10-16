@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import { validateformregister } from "../validate/registervalidate"
 import { Formik, Form, Field, ErrorMessage } from 'formik';
+import { Signupfunction } from '@/app/functions/singup';
 export default function Signup() {
     return (
         <div className="flex justify-center">
@@ -14,7 +15,7 @@ export default function Signup() {
                 }}
                 validationSchema={validateformregister}
                 onSubmit={(values) => {
-                    console.log(values);
+                    Signupfunction(values);
                 }}
             >
                 {({ errors, touched }) => (
