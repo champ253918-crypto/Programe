@@ -1,14 +1,13 @@
 "use client"
+import { Suspense } from 'react';
 import { validateformregister } from "../validate/registervalidate"
 import { Formik, Form, Field, ErrorMessage } from 'formik';
-import { Dateofbirth } from "@/components/dateofbirth";
 export default function Signup() {
     return (
         <div className="flex justify-center">
             <Formik
                 initialValues={{
                     fullname: "",
-                    dateofbirth: "",
                     email: "",
                     password: "",
                     confirmpassword: ""
@@ -26,8 +25,6 @@ export default function Signup() {
 
                         <Field id="email" name="email" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="text" placeholder="กรุณาระบุอีเมลล์แอดเดรส" />
                         <ErrorMessage name="email" component="div" className="text-red-500" />
-
-                        <Dateofbirth/>
 
                         <Field id="password" name="password" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="password" placeholder="กรุณาระบุรหัสผ่าน" />
                         <ErrorMessage name="password" component="div" className="text-red-500" />
