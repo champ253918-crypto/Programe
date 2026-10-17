@@ -13,8 +13,7 @@ export async function Signinfunction(values:string | any) {
             return null
         })
         .then((data)=>{
-            // redirect
-            window.location.href= "/";
+            // ขอคิดก่อน
         })
     }
 }

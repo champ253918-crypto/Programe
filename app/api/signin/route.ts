@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/database"
 import jwt from "jsonwebtoken"
 import bcrypt from 'bcryptjs';
+import { cookies } from "next/headers";
+
 export async function POST(request: NextRequest) {
+    const cookieStore = await cookies()
     try {
         try {
             const { email, password } = await request.json();
@@ -16,8 +19,27 @@ export async function POST(request: NextRequest) {
             if (!validPassword) {
                 return NextResponse.json({ error: 'Invalid password' }, { status: 401 });
             }
-            // เหลือใส่ jwt
-            return NextResponse.json({ message: 'Login successful', user });
+
+            const users = {
+                id:user.id,
+                email:user.email,
+                fullname:user.fullname
+            }
+            const token = jwt.sign(users,process.env.JWT_SECREATEKEY as string ?? "");
+            const resp = cookieStore.set({
+                name: token,
+                value: 'lee',
+                httpOnly: true,
+                path: '/',
+                maxAge: 60 * 60 * 24 * 7,
+            })
+            
+            return NextResponse.json({
+                message:"login success",
+                data:resp
+            },{status:200});
+
+
         } catch (err: unknown) {
 
         }
