@@ -23,11 +23,7 @@ export default function Signin() {
                             return null
                         })
                         .then((data) => {
-                            if(data?.data.status_type.type === "admin"){
-                                router.push("/admin");
-                            }else{
-                                router.push("/");
-                            }
+                            router.push("/");
                         })
 
                 }}
