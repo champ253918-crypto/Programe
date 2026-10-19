@@ -23,7 +23,7 @@ export async function GET(request:NextRequest) {
                 message:err.message
             },{status:500});
         }else{
-            return null;
+            return NextResponse.json({message:""},{status:200});
         }
     }
 }

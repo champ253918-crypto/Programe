@@ -28,8 +28,8 @@ export async function POST(request: NextRequest) {
 
         const token = jwt.sign(users, process.env.JWT_SECREATEKEY as string ?? "");
         const resp = cookieStore.set({
-            name:"auth",
-            value:token,
+            name: "auth",
+            value: token,
             httpOnly: true,
             path: '/',
             maxAge: 60 * 60 * 24 * 7,
@@ -37,13 +37,14 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
             message: "success",
-            data:resp,
+            data: resp,
         }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
             console.log(err.message);
             return NextResponse.json(err.message, { status: 500 });
         }
-        return null;
+        return NextResponse.json({ message: "" }, { status: 200 });
+
     }
 }
