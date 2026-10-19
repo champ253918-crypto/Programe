@@ -6,7 +6,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-    const url = process.env.POSTGRES_URL_NON_POOLING;
+    const url = process.env.DIRECT_URL;
     if (!url) {
         throw new Error("DATABASE_URL is not set");
     }
