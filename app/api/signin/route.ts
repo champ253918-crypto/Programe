@@ -10,13 +10,12 @@ export async function POST(request: NextRequest) {
         const { email, password } = await request.json();
         const user = await prisma.users.findUnique({
             where: {
-                email
+                email,
             }
         });
         if (!user) {
             return NextResponse.json({ error: 'User not found' }, { status: 404 });
         }
-
         const validPassword = await bcrypt.compare(password, user.password);
         if (!validPassword) {
             return NextResponse.json({ error: 'Invalid password' }, { status: 401 });
@@ -25,12 +24,9 @@ export async function POST(request: NextRequest) {
         const users = {
             email: user.email,
             fullname: user.fullname,
-            usertype: user.usertype,
-            userstatus : user.userstatus
         }
 
         const token = jwt.sign(users, process.env.JWT_SECREATEKEY as string ?? "");
-        console.log(token);
         const resp = cookieStore.set({
             name:"auth",
             value:token,
@@ -42,13 +38,10 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
             message: "success",
             data:resp,
-            status_type:{
-                status:user.userstatus,
-                type:user.usertype
-            },
         }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
+            console.log(err.message);
             return NextResponse.json(err.message, { status: 500 });
         }
         return null;
