@@ -30,6 +30,7 @@ export async function POST(request: NextRequest) {
         }
 
         const token = jwt.sign(users, process.env.JWT_SECREATEKEY as string ?? "");
+        console.log(token);
         const resp = cookieStore.set({
             name:"auth",
             value:token,
