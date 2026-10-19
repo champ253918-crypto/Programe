@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
                 password:hashedPassword
             }
         })
-        return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ" }, { status: 200 });
+        return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ2" }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
             return NextResponse.json(err.message, { status: 500 })
