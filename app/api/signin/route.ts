@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
             status_type:{
                 status:user.userstatus,
                 type:user.usertype
-            }
+            },
         }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {

@@ -5,9 +5,18 @@ import Image from "next/image"
 import { Disclosure } from "@headlessui/react";
 import { Topmenu } from "@/app/data/topmenu"
 import { useState, useEffect, useRef } from "react";
+import axios from "axios";
+
+interface user {
+  data: {
+    fullname: string | undefined
+    email: string | undefined
+  }
+}
+
 export const Navbar = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
+  const [users, setuser] = useState<user>();
   const menuRef = useRef<HTMLUListElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -48,6 +57,23 @@ export const Navbar = () => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  // get profile
+  useEffect(() => {
+    const profilelogin = async () => {
+      await axios.get("/api/profile")
+        .catch((err) => {
+          if (err instanceof ErrorEvent) {
+            console.log(err.message);
+          }
+          return null
+        })
+        .then((data) => {
+          setuser(data?.data)
+        })
+    }
+    profilelogin();
+  }, [])
+
   return (
     <div className="w-full">
       <nav className="container relative flex flex-wrap items-center justify-between p-8 mx-auto lg:justify-between xl:px-1">
@@ -71,12 +97,23 @@ export const Navbar = () => {
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
           <ThemeChanger />
           <div className="hidden mr-3 lg:flex nav__item">
-            <Link href="signup" className="px-6 py-2 text-white rounded-md md:ml-5">
-              สมัครสมาชิก
-            </Link>
-            <Link href="signin" className="px-6 py-2 text-white rounded-md md:ml-5">
-              เข้าสู่ระบบ
-            </Link>
+            {users ? (
+              <div>
+                <Link href="#" className="px-6 py-2 text-white rounded-md md:ml-5">
+                  {users.data.fullname}
+                </Link>
+              </div>
+            )
+              : (
+                <div>
+                  <Link href="signup" className="px-6 py-2 text-white rounded-md md:ml-5">
+                    สมัครสมาชิก
+                  </Link>
+                  <Link href="signin" className="px-6 py-2 text-white rounded-md md:ml-5">
+                    เข้าสู่ระบบ
+                  </Link>
+                </div>
+              )}
           </div>
         </div>
 
@@ -155,12 +192,24 @@ export const Navbar = () => {
                     );
                   })}
                   <div className="pt-2">
-                    <Link href="signup" className="text-left block text-white rounded-md lg:ml-5 ">
-                      สมัครสมาชิก
-                    </Link>
-                    <Link href="signup" className="text-left block text-white rounded-md lg:ml-5">
-                      เข้าสู่ระบบ
-                    </Link>
+                    {users ?
+                      <div>
+                        <Link href="#" className="text-left block text-white rounded-md lg:ml-5 ">
+                          {users.data.fullname}
+                        </Link>
+                      </div>
+                      :
+                      (
+                        <div>
+                          <Link href="signup" className="text-left block text-white rounded-md lg:ml-5 ">
+                            สมัครสมาชิก
+                          </Link>
+                          <Link href="signup" className="text-left block text-white rounded-md lg:ml-5">
+                            เข้าสู่ระบบ
+                          </Link>
+                        </div>
+                      )
+                    }
 
                   </div>
                 </>
