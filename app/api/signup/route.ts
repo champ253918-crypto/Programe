@@ -20,16 +20,16 @@ export async function POST(request: NextRequest) {
             );
         }
         const userscreate = await prisma.users.create({
-            data:{
+            data: {
                 fullname,
                 email,
-                password:hashedPassword
+                password: hashedPassword
             }
         })
-        if(userscreate){
-            return NextResponse.json({ message: "success" }, { status: 200 });
-        }else{
+        if (!userscreate) {
             return NextResponse.json({ message: "false" }, { status: 400 });
+        } else {
+            return NextResponse.json({ message: "success" }, { status: 200 });
         }
     } catch (err: unknown) {
         if (err instanceof Error) {
