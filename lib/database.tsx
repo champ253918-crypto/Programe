@@ -8,15 +8,18 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient() {
     const url = process.env.DIRECT_URL;
     if (!url) {
-        console.log("Error url database");
+        throw new Error("DIRECT_URL is not set");
     }
 
-    const adapter = new PrismaPg({ connectionString: url });
+    const adapter = new PrismaPg({
+        connectionString: url,
+        ssl: { rejectUnauthorized: false },
+    });
     return new PrismaClient({ adapter });
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
-if (process.env.NODE_ENV === "production") {
+if (process.env.NODE_ENV !== "production") {
     globalForPrisma.prisma = prisma;
 }
