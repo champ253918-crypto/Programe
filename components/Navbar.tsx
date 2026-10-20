@@ -6,6 +6,7 @@ import { Disclosure } from "@headlessui/react";
 import { Topmenu } from "@/app/data/topmenu"
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
+import { Dropdownmenu } from "@/app/data/dropdownmenu";
 
 interface user {
   data: {
@@ -16,6 +17,7 @@ interface user {
 
 export const Navbar = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [opendropdown, setopendropdown] = useState<boolean>(false);
   const [users, setuser] = useState<user>();
   const menuRef = useRef<HTMLUListElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -98,10 +100,30 @@ export const Navbar = () => {
           <ThemeChanger />
           <div className="hidden mr-3 lg:flex nav__item">
             {users ? (
-              <div>
-                <Link href="#" className="px-6 py-2 text-white rounded-md md:ml-5">
+              <div className="relative top-0 right-0 left-0">
+                <button
+                  onClick={() => setopendropdown(!opendropdown)}
+                  className="px-3.5 py-2 text-slate-900 text-sm font-semibold rounded-md flex items-center gap-2 cursor-pointer bg-white border border-slate-300 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-50 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:border-neutral-700">
                   {users.data.fullname}
-                </Link>
+                </button>
+                {opendropdown && (
+                  <div className="absolute text-center">
+                    <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-slate-800 text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700"
+                    >
+                      {Dropdownmenu.map((item) => {
+                        return (
+                          <li className="list-none px-2 py-1" key={item.id}>
+                            <Link
+                              href={item.link}
+                              className="dropdown-item w-full p-2 text-white flex rounded-md cursor-pointer transition-colors hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-50 dark:hover:bg-neutral-700">
+                              {item.lebel}
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )}
               </div>
             )
               : (
@@ -193,10 +215,28 @@ export const Navbar = () => {
                   })}
                   <div className="pt-2">
                     {users ?
-                      <div>
-                        <Link href="#" className="text-left block text-white rounded-md lg:ml-5 ">
+                      <div className="relative top-0 right-0 left-0">
+                        <button
+                          onClick={() => setopendropdown(!opendropdown)}
+                          className="px-3.5 py-2 text-slate-900 text-sm font-semibold rounded-md flex items-center gap-2 cursor-pointer bg-white border border-slate-300 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-50 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:border-neutral-700">
                           {users.data.fullname}
-                        </Link>
+                        </button>
+                        {opendropdown && (
+                          <div>
+                            <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-white text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700">
+                              {Dropdownmenu.map((item) => {
+                                return (
+                                  <li className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors" key={item.id}>
+                                    <Link href={item.link}>
+                                      {item.lebel}
+                                    </Link>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </div>
+
+                        )}
                       </div>
                       :
                       (
