@@ -5,7 +5,7 @@ export async function Signupfunction(value:unknown){
         if(err instanceof Error){
             console.log(err.message);
         }
-        return null;
+        console.log(err);
     })
     .then((data)=>{
         console.log(data)

@@ -19,18 +19,24 @@ export async function POST(request: NextRequest) {
                 { status: 409 } // 409 Conflict: ข้อมูลซ้ำ
             );
         }
-        await prisma.users.create({
+        const userscreate = await prisma.users.create({
             data:{
                 fullname,
                 email,
                 password:hashedPassword
             }
         })
-        return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ2" }, { status: 200 });
+        if(userscreate){
+            return NextResponse.json({ message: "success" }, { status: 200 });
+        }else{
+            return NextResponse.json({ message: "false" }, { status: 400 });
+        }
     } catch (err: unknown) {
         if (err instanceof Error) {
+            console.log(err.message);
             return NextResponse.json(err.message, { status: 500 })
         }
+        console.log(err);
         return NextResponse.json(null, { status: 500 })
     }
 }
