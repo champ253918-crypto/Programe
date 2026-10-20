@@ -31,12 +31,11 @@ export async function POST(request: NextRequest) {
         } else {
             return NextResponse.json({ message: "success" }, { status: 200 });
         }
-    } catch (err: unknown) {
-        if (err instanceof Error) {
-            console.log(err.message);
-            return NextResponse.json(err.message, { status: 500 })
-        }
-        console.log(err);
-        return NextResponse.json(null, { status: 500 })
+    } catch (err) {
+        console.error("signup error:", err);
+        return Response.json(
+            { error: err instanceof Error ? err.message : String(err) },
+            { status: 500 }
+        );
     }
 }
