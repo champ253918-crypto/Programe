@@ -76,6 +76,25 @@ export const Navbar = () => {
     profilelogin();
   }, [])
 
+  const Logout = async () => {
+    try {
+      const logout = await fetch("/api/logout",{
+        headers:{
+           "Content-Type": "application/json",
+        },
+        method:"GET"
+      })
+      if(logout.ok){
+          alert("ออกจากระบบสำเร็จ");
+          window.location.href="/";
+      }
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        console.log(err.message);
+      }
+    }
+
+  }
   return (
     <div className="w-full">
       <nav className="container relative flex flex-wrap items-center justify-between p-8 mx-auto lg:justify-between xl:px-1">
@@ -213,6 +232,7 @@ export const Navbar = () => {
                       </div>
                     );
                   })}
+                  {/* mobile */}
                   <div className="pt-2">
                     {users ?
                       <div className="relative top-0 right-0 left-0">
@@ -225,12 +245,27 @@ export const Navbar = () => {
                           <div>
                             <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-white text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700">
                               {Dropdownmenu.map((item) => {
+                                const logoutmenu = item.link === "/logout";
                                 return (
-                                  <li className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors" key={item.id}>
-                                    <Link href={item.link}>
-                                      {item.lebel}
-                                    </Link>
-                                  </li>
+                                  <div key={item.id}>
+                                    {logoutmenu ? (
+                                      <button
+                                        onClick={Logout}
+                                        className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
+                                      >
+                                        Logout
+                                      </button>
+                                    ) : (
+                                      <li
+                                        key={item.id}
+                                        className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors">
+                                        <Link href={item.link}>
+                                          {item.lebel}
+                                        </Link>
+                                      </li>
+                                    )}
+
+                                  </div>
                                 )
                               })}
                             </ul>
