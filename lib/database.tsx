@@ -8,7 +8,7 @@ const globalForPrisma = globalThis as unknown as {
 function createPrismaClient() {
     const url = process.env.DIRECT_URL;
     if (!url) {
-        throw new Error("DIRECT_URL is not set");
+        console.log("URL NOT FOUNT")
     }
 
     const adapter = new PrismaPg({
