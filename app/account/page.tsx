@@ -1,4 +1,27 @@
+"use client"
+import { Inputcomponent } from "@/components/form/inputcomponent"
+import { HtmlHTMLAttributes, useState } from "react"
+
+interface formtype {
+    fullname: string
+    email: string
+    nameimage: string
+}
+
 export default function Account() {
+    const [formstate, setform] = useState<formtype>({
+        fullname: "",
+        email: "",
+        nameimage: "",
+    })
+    const [dateofbirth, setdateofbirth] = useState("");
+    const handleevent = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = event.target;
+        setform(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    }
     return (
         <div className="px-4 py-4">
             <h4 className="text-white">
@@ -15,9 +38,11 @@ export default function Account() {
                         <div className="grid grid-cols-1 gap-6 mt-4 sm:grid-cols-2">
                             <div>
                                 <label className="text-gray-700" htmlFor="username">ชื่อ-นามสกุล</label>
-                                <input
-                                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                <Inputcomponent
                                     type="text"
+                                    name="fullname"
+                                    value={formstate.fullname}
+                                    onChange={handleevent}
                                 />
                             </div>
 
@@ -50,7 +75,7 @@ export default function Account() {
                             <button
                                 className="px-4 py-2 text-gray-200 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
                             >
-                                Save
+                                บันทึก
                             </button>
                         </div>
                     </form>
