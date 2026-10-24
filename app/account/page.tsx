@@ -14,36 +14,38 @@ export default function Account() {
         email: "",
         nameimage: "",
     })
+    const [fullnamebtn, setfullnamebtn] = useState<boolean>(false)
+
+    const handleevent = (event: React.ChangeEvent<HTMLInputElement>) => {
+        event.preventDefault();
+        const { name, value } = event.target;
+        setform(prev => {
+            return {
+                ...prev,
+                [name]: value
+            };
+
+        });
+    }
+
+    const save = () => {
+        console.log(formstate.fullname)
+    }
+    const cancle = () => {
+
+    }
+    // GET PROFILE API
     useEffect(() => {
         const getprofile = async () => {
             const response = await fetch("/api/profile/account")
-            if(response.ok){
+            if (response.ok) {
                 const data = await response.json();
-                console.log(data)
+                setform(data?.data)
             }
         }
         getprofile();
 
     }, [])
-    const [fullnamebtn, setfullnamebtn] = useState<boolean>(false)
-    const [dateofbirth, setdateofbirth] = useState("");
-
-    const handleevent = (event: React.ChangeEvent<HTMLInputElement>) => {
-        event.preventDefault();
-        const { name, value } = event.target;
-        setform(prev => ({
-            ...prev,
-            [name]: value
-        }));
-    }
-
-    const save = () => {
-
-    }
-    const cancle = () => {
-
-    }
-
     return (
         <div className="px-4 py-4">
             <h4 className="text-white">
@@ -72,18 +74,14 @@ export default function Account() {
                                             name="fullname"
                                             value={formstate.fullname}
                                             onChange={handleevent}
-                                            readonly={true}
-                                        />
-                                    ) : (
-                                        <Inputcomponent
-                                            type="text"
-                                            name="fullname"
-                                            value={formstate.fullname}
-                                            onChange={handleevent}
                                             readonly={false}
                                         />
+                                    ):(
+                                        <div>
+                                            {formstate.fullname}
+                                        </div>
                                     )}
-                                {formstate.fullname && (
+                                {fullnamebtn &&(
                                     <div className="flex justify-end py-2">
                                         <div className="px-2">
                                             <button
@@ -135,11 +133,7 @@ export default function Account() {
                         </div>
 
                         <div className="flex justify-end mt-4">
-                            <button
-                                className="px-4 py-2 text-gray-200 bg-gray-800 rounded-md hover:bg-gray-700 focus:outline-none focus:bg-gray-700"
-                            >
-                                บันทึก
-                            </button>
+                            {/* ใส่เป็นอัพเดท วันเวลาเอา */}
                         </div>
                     </form>
                 </div>

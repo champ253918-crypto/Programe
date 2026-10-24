@@ -2,7 +2,7 @@ import React from "react"
 
 interface typeofinput {
     type: "text" | "password" | "email" | "file"
-    onChange: React.ChangeEventHandler<HTMLInputElement>;
+    onChange?: React.ChangeEventHandler<HTMLInputElement>;
     value: string | undefined
     name: string
     readonly:boolean
