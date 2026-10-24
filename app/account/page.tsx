@@ -16,12 +16,7 @@ export default function Account() {
     })
     useEffect(() => {
         const getprofile = async () => {
-            const response = await fetch("/api/profile/account", {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-            })
+            const response = await fetch("/api/profile/account")
             if(response.ok){
                 const data = await response.json();
                 console.log(data)
