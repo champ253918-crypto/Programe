@@ -8,9 +8,8 @@ interface users {
 }
 
 interface bodyinputtype {
-    fullname: string | undefined
-    email: string | undefined
-    nameimage: string | undefined
+    field: string
+    value: string | undefined
 }
 
 export async function POST(request: NextRequest) {
@@ -23,19 +22,20 @@ export async function POST(request: NextRequest) {
         }
         const user: users = jwtDecode(cookie?.value as string)
         const body = await request.json();
-        const { fullname, email, nameimage }: bodyinputtype = body;
+        const { field, value }: bodyinputtype = body;
         if (request.method === "POST") {
-            // อัพเดทชื่อไปก่อนละกัน
-            if (fullname?.trim()) {
-                const updatefullname = await prisma.users.update({
-                    data: {
-                        fullname,
-                    },
-                    where: {
-                        email: user.email as string
-                    }
-                })
-                if (updatefullname) return NextResponse.json({ message: "update ชื่อ-นามสกุลสำเร็จ" }, { status: 200 });
+            const allowedFields = ['fullname', 'email', 'nameimage'];
+            if (!allowedFields.includes(field)) {
+                return Response.json({ error: 'Invalid field' }, { status: 400 });
+            }
+            const updatedUser = await prisma.users.update({
+                where: { email: user.email },
+                data: {
+                    [field]: value,
+                },
+            });
+            if(updatedUser){
+                return NextResponse.json({ message: "update สำเร็จ" }, { status: 200 });
             }
             return NextResponse.json({ message: "พบค่าว่าง" }, { status: 200 });
         }

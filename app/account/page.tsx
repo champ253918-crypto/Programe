@@ -31,18 +31,14 @@ export default function Account() {
         });
     }
 
-    const updatedata = async () => {
+    const updatedata = async (fieldName:string , value:string) => {
         try {
             const updatefielddb = await fetch("/api/profile/update", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    fullname: formstate.fullname,
-                    email: formstate.email,
-                    nameimage: formstate.nameimage
-                })
+                body: JSON.stringify({ field:fieldName, value:formstate.fullname})
             })
             if (updatefielddb.ok) {
                 const data = await updatefielddb.json();
@@ -104,7 +100,7 @@ export default function Account() {
                                         />
                                     ) : (
                                         <div>
-                                            {formstate.fullname}
+                                            {formstate?.fullname}
                                         </div>
                                     )}
                                 {fullnamebtn && (
@@ -112,7 +108,7 @@ export default function Account() {
                                         <div className="px-2">
                                             <button
                                                 type="button"
-                                                onClick={updatedata}
+                                                onClick={()=>updatedata("fullname",formstate.fullname)}
                                                 className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium text-heading rounded-2xl group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
                                                 <span className=" relative px-4 py-2.5 transition-all ease-in duration-75 bg-neutral-primary-soft rounded-base group-hover:bg-transparent group-hover:dark:bg-transparent leading-5">
                                                     บันทึก
@@ -150,7 +146,7 @@ export default function Account() {
                                         />
                                     ) : (
                                         <div>
-                                            {formstate.email}
+                                            {formstate?.email}
                                         </div>
                                     )}
                                 {emailbtn && (
@@ -158,7 +154,7 @@ export default function Account() {
                                         <div className="px-2">
                                             <button
                                                 type="button"
-                                                onClick={updatedata}
+                                                onClick={()=>updatedata("email",formstate.email)}
                                                 className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium text-heading rounded-2xl group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
                                                 <span className=" relative px-4 py-2.5 transition-all ease-in duration-75 bg-neutral-primary-soft rounded-base group-hover:bg-transparent group-hover:dark:bg-transparent leading-5">
                                                     บันทึก
