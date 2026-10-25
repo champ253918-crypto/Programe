@@ -38,7 +38,7 @@ export default function Account() {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ field:fieldName, value:formstate.fullname})
+                body: JSON.stringify({ field:fieldName, value:value})
             })
             if (updatefielddb.ok) {
                 const data = await updatefielddb.json();
