@@ -1,26 +1,130 @@
 "use client";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
-import { useEffect, useState } from "react";
+import { format, isValid, parse } from "date-fns";
+import { useId, useEffect, useRef, useState } from "react";
 import { Suspense } from 'react'
 interface dateofbirthtype {
     name: string
     onchange?: string
 }
 export function Dateofbirth({ name, onchange }: dateofbirthtype) {
-    const [selected, setSelected] = useState<Date>();
+    const [month, setMonth] = useState<Date>();
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+    // dialog
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const dialogId = useId();
+    const headerId = useId();
+    const [inputValue, setInputValue] = useState("");
+
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+    // Function to toggle the dialog visibility
+    const toggleDialog = (event: any) => {
+
+        setIsDialogOpen(!isDialogOpen);
+    };
+
+    const [safeMonth, setSafeMonth] = useState<Date>(() => {
+        return (month instanceof Date && !isNaN(month.getTime())) ? month : new Date(0);
+    });
+    const calendarLabel = `Calendar, ${format(safeMonth, "MMMM yyyy")}`;
+
+    // Hook to handle the body scroll behavior and focus trapping
+    useEffect(() => {
+
+        if (month instanceof Date && !isNaN(month.getTime())) {
+            setSafeMonth(month);
+        } else {
+            setSafeMonth(new Date()); // ปลอดภัยเพราะทำงานบน Client ฝั่งเบราว์เซอร์
+        }
+
+        const handleBodyScroll = (isOpen: boolean) => {
+            document.body.style.overflow = isOpen ? "hidden" : "";
+        };
+        if (!dialogRef.current) return;
+        if (isDialogOpen) {
+            handleBodyScroll(true);
+            dialogRef.current.showModal();
+        } else {
+            handleBodyScroll(false);
+            dialogRef.current.close();
+        }
+        return () => {
+            handleBodyScroll(false);
+        };
+    }, [isDialogOpen, month]);
+
+    const handleDayPickerSelect = (date: Date | undefined) => {
+        if (!date) {
+            setInputValue("");
+            setSelectedDate(undefined);
+        } else {
+            setSelectedDate(date);
+            setInputValue(format(date, "MM/dd/yyyy"));
+        }
+        dialogRef.current?.close();
+    };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setInputValue(e.target.value); // Keep the input value in sync
+
+        const parsedDate = parse(e.target.value, "MM/dd/yyyy", new Date());
+
+        if (isValid(parsedDate)) {
+            setSelectedDate(parsedDate);
+            setMonth(parsedDate);
+        } else {
+            setSelectedDate(undefined);
+        }
+    };
+    
     return (
         <div>
             {/* ยังไม่ได้แก้ไข */}
             <Suspense fallback={<div>กำลังโหลดเวลา...</div>}>
-                <DayPicker
-                    mode="single"
-                    selected={selected}
-                    onSelect={setSelected}
-                    footer={
-                        selected ? `Selected: ${selected.toLocaleDateString()}` : "Pick a day."
-                    }
-                />
+                <div className="flex">
+                    <input
+                        id="date-input"
+                        type="text"
+                        value={inputValue}
+                        placeholder="MM/dd/yyyy"
+                        className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        onChange={handleInputChange}
+                    />{" "}
+                    <button
+                        style={{ fontSize: "inherit" }}
+                        type="button"
+                        onClick={toggleDialog}
+                        aria-controls={dialogId}
+                        aria-haspopup="dialog"
+                        aria-expanded={isDialogOpen}
+                        aria-label="Open calendar to choose booking date"
+                    >
+                        📆
+                    </button>
+                    <dialog
+                        role="dialog"
+                        ref={dialogRef}
+                        id={dialogId}
+                        aria-modal
+                        aria-labelledby={headerId}
+                        onClose={() => setIsDialogOpen(false)}
+                    >
+                        <h2 id={headerId}>Choose a date</h2>
+                        <DayPicker
+                            month={month}
+                            onMonthChange={setMonth}
+                            autoFocus
+                            role="application"
+                            aria-label={calendarLabel}
+                            mode="single"
+                            selected={selectedDate}
+                            onSelect={handleDayPickerSelect}
+                        />
+                    </dialog>
+
+                </div>
             </Suspense>
         </div>
     );

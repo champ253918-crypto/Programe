@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import ThemeChanger from "./DarkSwitch";
 import Image from "next/image"
 import { Disclosure } from "@headlessui/react";
 import { Topmenu } from "@/app/data/topmenu"
@@ -111,7 +110,6 @@ export const Navbar = () => {
 
         {/* get started  */}
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
-          <ThemeChanger />
           <div className="hidden mr-3 lg:flex nav__item">
             {users ? (
               <div className="relative top-0 right-0 left-0">

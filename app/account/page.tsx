@@ -17,7 +17,6 @@ export default function Account() {
     })
     const [fullnamebtn, setfullnamebtn] = useState<boolean>(false)
     const [emailbtn, setemailbtn] = useState<boolean>(false)
-    const [dateofbirth, setdateofbirth] = useState<boolean>(false)
     const [nameimagbtn, setnameimage] = useState<boolean>(false)
 
     const handleevent = (event: React.ChangeEvent<HTMLInputElement>) => {
