@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
         const { fullname, email, nameimage }: bodyinputtype = body;
         if (request.method === "POST") {
             // อัพเดทชื่อไปก่อนละกัน
-            if (!fullname) {
+            if (fullname?.trim()) {
                 const updatefullname = await prisma.users.update({
                     data: {
                         fullname,
@@ -37,7 +37,6 @@ export async function POST(request: NextRequest) {
                 })
                 if (updatefullname) return NextResponse.json({ message: "update ชื่อ-นามสกุลสำเร็จ" }, { status: 200 });
             }
-            
             return NextResponse.json({ message: "พบค่าว่าง" }, { status: 200 });
         }
         // return NextResponse.json();
