@@ -168,8 +168,10 @@ export default function Account() {
                             </div>
 
                             <div>
-                                <label className="text-gray-700" htmlFor="passwordConfirmation">Password Confirmation</label>
-                                <Inputfile/>
+                                {/* ทำอัพโหลดก่อน ค่อยมาทำแสดง */}
+                                <label className="text-gray-700" htmlFor="passwordConfirmation">อัพโหลดไฟล์ - รูปภาพโปรไฟล์</label>
+                                <Inputfile
+                                />
                             </div>
                         </div>
 
