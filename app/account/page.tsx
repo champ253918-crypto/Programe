@@ -7,6 +7,7 @@ interface formtype {
     fullname: string
     email: string
     nameimage: string
+    dateofbirth:string
 }
 
 export default function Account() {
@@ -14,6 +15,7 @@ export default function Account() {
         fullname: "",
         email: "",
         nameimage: "",
+        dateofbirth:""
     })
     const [fullnamebtn, setfullnamebtn] = useState<boolean>(false)
     const [emailbtn, setemailbtn] = useState<boolean>(false)
@@ -156,6 +158,7 @@ export default function Account() {
                                 {/* รอแก้พรุ่งนี้ */}
                                 <Dateofbirth
                                     name="dateofbirth"
+                                    value={formstate.dateofbirth}
                                 />
                             </div>
 

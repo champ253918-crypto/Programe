@@ -7,8 +7,9 @@ import { Suspense } from 'react'
 interface dateofbirthtype {
     name: string
     onchange?: string
+    value: string
 }
-export function Dateofbirth({ name, onchange }: dateofbirthtype) {
+export function Dateofbirth({ name, onchange,value }: dateofbirthtype) {
     const [month, setMonth] = useState<Date>();
     const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
     // dialog
@@ -112,7 +113,7 @@ export function Dateofbirth({ name, onchange }: dateofbirthtype) {
                     <input
                         id="date-input"
                         type="text"
-                        value={inputValue}
+                        value={inputValue || value.toString()}
                         name="dateofbirth"
                         placeholder="กรุณาเลือกวันเดือนปีเกิด"
                         className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -158,7 +159,7 @@ export function Dateofbirth({ name, onchange }: dateofbirthtype) {
                             <div className="px-2">
                                 <button
                                     type="button"
-                                    onClick={()=>savedata("dateofbirth",selectedDate.toDateString())}
+                                    onClick={()=>savedata("dateofbirth",selectedDate.toISOString())}
                                     className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium text-heading rounded-2xl group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
                                     <span className=" relative px-4 py-2.5 transition-all ease-in duration-75 bg-neutral-primary-soft rounded-base group-hover:bg-transparent group-hover:dark:bg-transparent leading-5">
                                         บันทึก
