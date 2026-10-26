@@ -3,6 +3,7 @@ import { Inputcomponent } from "@/components/form/inputcomponent"
 import { HtmlHTMLAttributes, useEffect, useState } from "react"
 import { Pen } from "lucide-react"
 import { Dateofbirth } from "@/components/datepicker/datepicker"
+import Inputfile from "@/components/form/inputfile"
 interface formtype {
     fullname: string
     email: string
@@ -168,10 +169,7 @@ export default function Account() {
 
                             <div>
                                 <label className="text-gray-700" htmlFor="passwordConfirmation">Password Confirmation</label>
-                                <input
-                                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                                    type="password"
-                                />
+                                <Inputfile/>
                             </div>
                         </div>
 
