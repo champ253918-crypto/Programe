@@ -7,7 +7,7 @@ interface formtype {
     fullname: string
     email: string
     nameimage: string
-    dateofbirth:string
+    dateofbirth: string
 }
 
 export default function Account() {
@@ -15,8 +15,9 @@ export default function Account() {
         fullname: "",
         email: "",
         nameimage: "",
-        dateofbirth:""
+        dateofbirth: ""
     })
+
     const [fullnamebtn, setfullnamebtn] = useState<boolean>(false)
     const [emailbtn, setemailbtn] = useState<boolean>(false)
     const [nameimagbtn, setnameimage] = useState<boolean>(false)
@@ -33,14 +34,14 @@ export default function Account() {
         });
     }
 
-    const updatedata = async (fieldName:string , value:string) => {
+    const updatedata = async (fieldName: string, value: string) => {
         try {
             const updatefielddb = await fetch("/api/profile/update", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ field:fieldName, value:value})
+                body: JSON.stringify({ field: fieldName, value: value })
             })
             if (updatefielddb.ok) {
                 const data = await updatefielddb.json();
@@ -65,11 +66,14 @@ export default function Account() {
             if (response.ok) {
                 const data = await response.json();
                 setform(data?.data)
+
             }
         }
         getprofile();
 
     }, [])
+    const dateStr = formstate.dateofbirth;
+    const result = dateStr.split('T')[0];
     return (
         <div className="px-4 py-4">
             <h4 className="text-white">
@@ -110,7 +114,7 @@ export default function Account() {
                                         <div className="px-2">
                                             <button
                                                 type="button"
-                                                onClick={()=>updatedata("fullname",formstate.fullname)}
+                                                onClick={() => updatedata("fullname", formstate.fullname)}
                                                 className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium text-heading rounded-2xl group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
                                                 <span className=" relative px-4 py-2.5 transition-all ease-in duration-75 bg-neutral-primary-soft rounded-base group-hover:bg-transparent group-hover:dark:bg-transparent leading-5">
                                                     บันทึก
@@ -158,7 +162,7 @@ export default function Account() {
                                 {/* รอแก้พรุ่งนี้ */}
                                 <Dateofbirth
                                     name="dateofbirth"
-                                    value={formstate.dateofbirth}
+                                    value={result}
                                 />
                             </div>
 
