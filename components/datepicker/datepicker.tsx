@@ -79,10 +79,28 @@ export function Dateofbirth({ name, onchange }: dateofbirthtype) {
         }
     };
     // รอเขียนฟังชั่น
-    const savedata = () =>{
-        console.log("ข้อมูล log:" + selectedDate)
+    const savedata = async(fieldName:string , value:string) => {
+        try {
+            const updatefielddb = await fetch("/api/profile/update", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ field:fieldName, value:value})
+            })
+            if (updatefielddb.ok) {
+                const data = await updatefielddb.json();
+                console.log(data)
+            }
+        } catch (err) {
+            if (err instanceof Error) {
+                console.log(err.message);
+            } else {
+                console.log(err);
+            }
+        }
     }
-    const cleardata = () =>{
+    const cleardata = () => {
         setInputValue("");
         setSelectedDate(undefined);
     }
@@ -95,6 +113,7 @@ export function Dateofbirth({ name, onchange }: dateofbirthtype) {
                         id="date-input"
                         type="text"
                         value={inputValue}
+                        name="dateofbirth"
                         placeholder="กรุณาเลือกวันเดือนปีเกิด"
                         className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                         onChange={handleInputChange}
@@ -139,7 +158,7 @@ export function Dateofbirth({ name, onchange }: dateofbirthtype) {
                             <div className="px-2">
                                 <button
                                     type="button"
-                                    onClick={savedata}
+                                    onClick={()=>savedata("dateofbirth",selectedDate.toDateString())}
                                     className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium text-heading rounded-2xl group bg-gradient-to-br from-purple-600 to-blue-500 group-hover:from-purple-600 group-hover:to-blue-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800">
                                     <span className=" relative px-4 py-2.5 transition-all ease-in duration-75 bg-neutral-primary-soft rounded-base group-hover:bg-transparent group-hover:dark:bg-transparent leading-5">
                                         บันทึก

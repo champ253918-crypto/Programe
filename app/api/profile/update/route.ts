@@ -24,7 +24,8 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         const { field, value }: bodyinputtype = body;
         if (request.method === "POST") {
-            const allowedFields = ['fullname'];
+            const allowedFields = ['fullname','dateofbirth'];
+            
             if (!allowedFields.includes(field)) {
                 return Response.json({ error: 'Invalid field' }, { status: 400 });
             }
