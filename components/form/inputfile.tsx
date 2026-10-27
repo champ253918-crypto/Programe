@@ -15,14 +15,39 @@ export default function Inputfile() {
         setFileSelected(fileList[0]);
     };
     // function upload
-    const uploadFile = function (e: React.MouseEvent<HTMLSpanElement, MouseEvent>) {
+    const uploadFile = async (e: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
         e.preventDefault();
-        if (fileSelected) {
-            const formData = new FormData();
-            formData.append("image", fileSelected, fileSelected.name);
+
+        if (!fileSelected) return;
+
+        try {
+            const response = await fetch(`/api/get-signed-url?key=${encodeURIComponent(fileSelected.name)}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "ไม่สามารถขอ Presigned URL ได้");
+            }
+
+            const presignedUrl = data.url; // URL ที่ได้จาก Backend
+            console.log(presignedUrl);
+            // ขั้นตอนที่ 2: อัพโหลดไฟล์ขึ้น Cloud (R2/S3) โดยตรงด้วย PUT Method
+            const uploadResponse = await fetch(presignedUrl, {
+                method: "PUT",
+                body: fileSelected, // ส่งไฟล์ดิบๆ ไปเลย ไม่ต้องใส่ FormData
+            });
+
+            if (!uploadResponse.ok) {
+                throw new Error("อัพโหลดไฟล์ขึ้น Cloud ไม่สำเร็จ");
+            }
+
+            console.log("อัพโหลดสำเร็จเรียบร้อย!");
+            // TODO: ทำอะไรต่อ เช่น บันทึก URL ของรูปภาพลงฐานข้อมูลของเว็บเรา
+
+        } catch (error) {
+            console.error("เกิดข้อผิดพลาด:", error);
         }
     };
-    console.log(fileSelected)
+
     return (
         <div className="flex flex-col items-center justify-center w-full max-w-md mx-auto p-6 bg-white border border-gray-200 rounded-2xl shadow-sm dark:bg-gray-500 dark:border-gray-700">
 
