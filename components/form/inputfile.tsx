@@ -29,7 +29,6 @@ export default function Inputfile() {
             }
 
             const presignedUrl = data.url; // URL ที่ได้จาก Backend
-            console.log(presignedUrl);
             // ขั้นตอนที่ 2: อัพโหลดไฟล์ขึ้น Cloud (R2/S3) โดยตรงด้วย PUT Method
             const uploadResponse = await fetch(presignedUrl, {
                 method: "PUT",

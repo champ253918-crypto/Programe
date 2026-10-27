@@ -1,8 +1,15 @@
 // src/app/api/get-signed-url/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getSignedUrlForUpload } from "@/service/generatesignurl";
+import { prisma } from "@/lib/database";
+import { jwtDecode } from "jwt-decode";
 
-export async function GET(request: Request) {
+interface users {
+    fullname:string | unknown
+    email:string | unknown
+}
+
+export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
         const key = searchParams.get("key");
@@ -14,6 +21,22 @@ export async function GET(request: Request) {
         // (แนะนำ) ตรงนี้ควรเช็ค Session / Authentication ของผู้ใช้ก่อนอนุญาตให้ดึง URL
 
         const url = await getSignedUrlForUpload(key);
+
+        const cookie = await request.cookies.get("auth");
+                if(cookie === null){
+                    return NextResponse.json({
+                        message:"ไม่พบโทเค่น กรุณาล็อกอิน"
+                    },{status:404})
+                }
+                const user:users = jwtDecode(cookie?.value as string)
+        await prisma.users.update({
+            data:{
+                nameimage:url
+            },
+            where:{
+                email:user.email as string
+            }
+        })
         return NextResponse.json({ url });
     } catch (error) {
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
