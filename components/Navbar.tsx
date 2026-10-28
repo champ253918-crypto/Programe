@@ -14,10 +14,17 @@ interface user {
   }
 }
 
+interface profiletype {
+  data: {
+    nameimage: string | undefined
+  }
+}
+
 export const Navbar = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [opendropdown, setopendropdown] = useState<boolean>(false);
   const [users, setuser] = useState<user>();
+  const [profile, setprofile] = useState<profiletype>();
   const menuRef = useRef<HTMLUListElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -73,19 +80,34 @@ export const Navbar = () => {
         })
     }
     profilelogin();
+
+    const getimage = async () => {
+      await axios.get("/api/profile/account")
+        .catch((err) => {
+          if (err instanceof ErrorEvent) {
+            console.log(err.message);
+          }
+          return null
+        })
+        .then((data) => {
+            setprofile(data?.data)
+        })
+    }
+    getimage();
   }, [])
 
+  
   const Logout = async () => {
     try {
-      const logout = await fetch("/api/logout",{
-        headers:{
-           "Content-Type": "application/json",
+      const logout = await fetch("/api/logout", {
+        headers: {
+          "Content-Type": "application/json",
         },
-        method:"GET"
+        method: "GET"
       })
-      if(logout.ok){
-          alert("ออกจากระบบสำเร็จ");
-          window.location.href="/";
+      if (logout.ok) {
+        alert("ออกจากระบบสำเร็จ");
+        window.location.href = "/";
       }
     } catch (err: unknown) {
       if (err instanceof Error) {

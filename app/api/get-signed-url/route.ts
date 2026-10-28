@@ -17,9 +17,6 @@ export async function GET(request: NextRequest) {
         if (!key) {
             return NextResponse.json({ error: "Missing key parameter" }, { status: 400 });
         }
-
-        // (แนะนำ) ตรงนี้ควรเช็ค Session / Authentication ของผู้ใช้ก่อนอนุญาตให้ดึง URL
-
         const url = await getSignedUrlForUpload(key);
 
         const cookie = await request.cookies.get("auth");
