@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
                 const user:users = jwtDecode(cookie?.value as string)
         await prisma.users.update({
             data:{
-                nameimage:process.env.BUCKET_R2 + "/" + key
+                nameimage:key
             },
             where:{
                 email:user.email as string
