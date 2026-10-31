@@ -25,6 +25,7 @@ export default function Createpost() {
                                 className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">JSON</button>
                         </div>
 
+                        {/* ตรงนี้เป็นตัวแสดงและเขียน editorjs */}
                         <div
                             className="min-h-[420px] rounded-b rounded-tr border border-[#dcdcde] bg-white px-4 py-6 dark:border-[#363d43] dark:bg-[#1e2327]">
                             <div id="p-edit">
