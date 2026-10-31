@@ -1,3 +1,9 @@
+"use client"
+import dynamic from "next/dynamic";
+const PostEditor = dynamic(() => import("@/components/PostEditor/PostEditor"), {
+  ssr: false,
+  loading: () => <p>กำลังโหลดตัวแก้ไข…</p>,
+});
 export default function Createpost() {
     return (
         <div className="flex min-h-[calc(100vh-40px)] lg:pl-70 text-white">
@@ -29,7 +35,7 @@ export default function Createpost() {
                         <div
                             className="min-h-[420px] rounded-b rounded-tr border border-[#dcdcde] bg-white px-4 py-6 dark:border-[#363d43] dark:bg-[#1e2327]">
                             <div id="p-edit">
-                                <div id="editorjs" className="mx-auto max-w-[680px] font-serif text-[17px]"></div>
+                                <PostEditor />;
                             </div>
                             <div id="p-preview" className="hidden">
                                 <article id="previewBox" className="mx-auto max-w-[680px] font-serif text-lg leading-[1.9]"></article>
