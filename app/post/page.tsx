@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Contentandpost() {
     return (
         <div className="lg:pl-[264px]">
@@ -15,10 +17,9 @@ export default function Contentandpost() {
                     </div>
                     <div>
                         <button
-                        type="button"
-                        className="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow"
+                            className="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow"
                         >
-                            สร้างโพสใหม่
+                            <Link href="post/create">สร้างโพสใหม่</Link>
                         </button>
                     </div>
                 </div>
