@@ -1,8 +1,8 @@
 "use client"
 import dynamic from "next/dynamic";
 const PostEditor = dynamic(() => import("@/components/PostEditor/PostEditor"), {
-  ssr: false,
-  loading: () => <p>กำลังโหลดตัวแก้ไข…</p>,
+    ssr: false,
+    loading: () => <p>กำลังโหลดตัวแก้ไข…</p>,
 });
 export default function Createpost() {
     return (
@@ -17,25 +17,34 @@ export default function Createpost() {
 
                 <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
                     <div>
-                        <input id="title" type="text" placeholder="ใส่หัวข้อบทความที่นี่"
+                        <input
+                            name="title"
+                            type="text" placeholder="ใส่หัวข้อบทความที่นี่"
                             className="w-full rounded border border-[#dcdcde] bg-white px-3.5 py-2.5 text-[26px] font-semibold outline-none focus:border-wp focus:ring-1 focus:ring-wp dark:border-[#363d43] dark:bg-[#1e2327]" />
                         <div className="mb-3 mt-1.5 break-all px-0.5 text-[13px] text-[#646970] dark:text-[#9aa1a8]">ลิงก์ถาวร: <code
                             id="slug" className="text-wp dark:text-wp-light">https://example.com/blog/…</code></div>
 
                         <div className="relative z-[1] -mb-px flex gap-0.5">
                             <button data-t="edit" data-on="true"
-                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">ภาพ</button>
+                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">
+                                ภาพ
+                            </button>
                             <button data-t="preview" data-on="false"
-                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">ตัวอย่าง</button>
+                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">
+                                ตัวอย่าง
+                            </button>
                             <button data-t="json" data-on="false"
-                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">JSON</button>
+                                className="tab rounded-t border border-[#dcdcde] bg-[#f0f0f1] px-3.5 py-1.5 text-[#646970] data-[on=true]:border-b-white data-[on=true]:bg-white data-[on=true]:text-inherit dark:border-[#363d43] dark:bg-[#101517] dark:data-[on=true]:border-b-[#1e2327] dark:data-[on=true]:bg-[#1e2327]">
+                                JSON
+                            </button>
                         </div>
 
                         {/* ตรงนี้เป็นตัวแสดงและเขียน editorjs */}
                         <div
                             className="min-h-[420px] rounded-b rounded-tr border border-[#dcdcde] bg-white px-4 py-6 dark:border-[#363d43] dark:bg-[#1e2327]">
                             <div id="p-edit">
-                                <PostEditor />;
+                                {/* Editor */}
+                                <PostEditor />
                             </div>
                             <div id="p-preview" className="hidden">
                                 <article id="previewBox" className="mx-auto max-w-[680px] font-serif text-lg leading-[1.9]"></article>
@@ -78,6 +87,7 @@ export default function Createpost() {
 
                         <section className="rounded border border-[#dcdcde] bg-white dark:border-[#363d43] dark:bg-[#1e2327]">
                             <h3 className="border-b border-[#dcdcde] px-3 py-2.5 text-sm font-semibold dark:border-[#363d43]">หมวดหมู่</h3>
+                            {/* หมวดหมู่ */}
                             <div className="space-y-0.5 p-3">
                                 <label className="flex items-center gap-2"><input type="checkbox" className="accent-wp" /> ทั่วไป</label>
                                 <label className="flex items-center gap-2"><input type="checkbox" className="accent-wp" /> เทคโนโลยี</label>
@@ -85,7 +95,7 @@ export default function Createpost() {
                                 <label className="flex items-center gap-2"><input type="checkbox" className="accent-wp" /> รีวิว</label>
                             </div>
                         </section>
-
+                        {/* แท็ก */}
                         <section className="rounded border border-[#dcdcde] bg-white dark:border-[#363d43] dark:bg-[#1e2327]">
                             <h3 className="border-b border-[#dcdcde] px-3 py-2.5 text-sm font-semibold dark:border-[#363d43]">แท็ก</h3>
                             <div className="p-3">
@@ -94,7 +104,7 @@ export default function Createpost() {
                                 <div id="chips" className="mt-2 flex flex-wrap gap-1.5"></div>
                             </div>
                         </section>
-
+                        {/* รูปภาพ */}
                         <section className="rounded border border-[#dcdcde] bg-white dark:border-[#363d43] dark:bg-[#1e2327]">
                             <h3 className="border-b border-[#dcdcde] px-3 py-2.5 text-sm font-semibold dark:border-[#363d43]">รูปเด่น</h3>
                             <div className="p-3">
@@ -105,7 +115,7 @@ export default function Createpost() {
                                     className="w-full rounded border border-[#dcdcde] bg-transparent px-2 py-1.5 dark:border-[#363d43]" />
                             </div>
                         </section>
-
+                        {/* ข้อความสรุปแบบไม่บังคับ */}
                         <section className="rounded border border-[#dcdcde] bg-white dark:border-[#363d43] dark:bg-[#1e2327]">
                             <h3 className="border-b border-[#dcdcde] px-3 py-2.5 text-sm font-semibold dark:border-[#363d43]">ข้อความสรุป
                             </h3>
