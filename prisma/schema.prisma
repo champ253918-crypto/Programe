@@ -43,12 +43,31 @@ model users {
   deleted_at  DateTime?
 
   // Relations
-  contents corecontent[]
-  orders   orders[]
-  reviews  review[] // รองรับตารางรีวิวที่วางไว้
-  comments comment[]
+  addresses Address[]
+  contents  corecontent[]
+  orders    orders[]
+  reviews   review[] // รองรับตารางรีวิวที่วางไว้
+  comments  comment[]
 
   @@index([email])
+}
+
+model Address {
+  id     String @id @default(cuid())
+  user   users  @relation(fields: [userId], references: [userid], onDelete: Cascade)
+  userId Int
+
+  recipientName String // ชื่อผู้รับ
+  phone         String // เบอร์โทรผู้รับที่จุดนี้
+  addressLine   String // บ้านเลขที่, ซอย, ถนน
+  subdistrict   String // ตำบล/แขวง
+  district      String // อำเภอ/เขต
+  province      String // จังหวัด
+  postalCode    String // รหัสไปรษณีย์
+  isDefault     Boolean @default(false) // เช็คว่าเป็นที่อยู่หลักไหม
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 enum corestatus {
