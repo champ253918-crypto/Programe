@@ -5,7 +5,6 @@ import type EditorJS from "@editorjs/editorjs";
 export default function PostEditor() {
     const editorRef = useRef<EditorJS | null>(null);
     const holderRef = useRef<HTMLDivElement>(null);
-
     useEffect(() => {
         let cancelled = false;
 
@@ -34,6 +33,27 @@ export default function PostEditor() {
         };
     }, []);
 
+    const handleSave = async () => {
+        if (!editorRef.current) return;
+
+        try {
+            // เรียกใช้ .save() เพื่อแปลงข้อมูลใน editor เป็น JSON Object
+            const outputData = await editorRef.current.save();
+            
+            console.log("JSON Data:", outputData);
+            
+            // นำข้อมูลนี้ไปส่ง API เพื่อบันทึกลงฐานข้อมูลได้เลย
+            // เช่น: await fetch('/api/posts', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(outputData),
+            // });
+
+            alert("บันทึกข้อมูลสำเร็จ! (ดูข้อมูลใน Console)");
+        } catch (error) {
+            console.error("Saving failed: ", error);
+        }
+    };
     return (
         // ...
         <div ref={holderRef} className="mx-auto max-w-[680px] font-serif text-[17px]" />

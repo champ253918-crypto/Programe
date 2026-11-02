@@ -1,10 +1,15 @@
 "use client"
 import dynamic from "next/dynamic";
+import React, { HtmlHTMLAttributes, useState } from "react";
 const PostEditor = dynamic(() => import("@/components/PostEditor/PostEditor"), {
     ssr: false,
     loading: () => <p>กำลังโหลดตัวแก้ไข…</p>,
 });
 export default function Createpost() {
+    const[titlestate , settitlestate] = useState<string | undefined>("");
+    const handleonchang = (event:React.ChangeEvent<HTMLInputElement>) =>{
+        settitlestate(event.target.value);
+    }
     return (
         <div className="flex min-h-[calc(100vh-40px)] lg:pl-70 text-white">
             <div className="min-w-0 flex-1 px-3 pb-16 pt-4 lg:px-5">
@@ -19,6 +24,8 @@ export default function Createpost() {
                     <div>
                         <input
                             name="title"
+                            value={titlestate}
+                            onChange={handleonchang}
                             type="text" placeholder="ใส่หัวข้อบทความที่นี่"
                             className="w-full rounded border border-[#dcdcde] bg-white px-3.5 py-2.5 text-[26px] font-semibold outline-none focus:border-wp focus:ring-1 focus:ring-wp dark:border-[#363d43] dark:bg-[#1e2327]" />
                         <div className="mb-3 mt-1.5 break-all px-0.5 text-[13px] text-[#646970] dark:text-[#9aa1a8]">ลิงก์ถาวร: <code
