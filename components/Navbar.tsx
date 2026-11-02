@@ -136,12 +136,6 @@ export const Navbar = () => {
                 <button
                   onClick={() => setopendropdown(!opendropdown)}
                   className="px-3.5 py-2 text-slate-900 text-sm font-semibold rounded-md flex items-center gap-2 cursor-pointer bg-white border border-slate-300 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-50 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:border-neutral-700">
-                  <img
-                    src={"https://pub-fc22673f271c424cb68d36771116df24.r2.dev/" + profile?.data.nameimage}
-                    alt="profile"
-                    width={44}
-                    height={44}
-                  />
                   {users.data.fullname}
                 </button>
                 {opendropdown && (
@@ -258,12 +252,6 @@ export const Navbar = () => {
                         <button
                           onClick={() => setopendropdown(!opendropdown)}
                           className="px-3.5 py-2 text-slate-900 text-sm font-semibold rounded-md flex items-center gap-2 cursor-pointer bg-white border border-slate-300 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-50 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:border-neutral-700">
-                          <img
-                            src={"https://pub-fc22673f271c424cb68d36771116df24.r2.dev/" + profile?.data.nameimage}
-                            alt="profile"
-                            width={44}
-                            height={44}
-                          />
                           {users.data.fullname}
                         </button>
                         {opendropdown && (

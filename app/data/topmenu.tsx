@@ -4,9 +4,7 @@ export const Topmenu = [
     {label:"ติดต่อเรา",link:"/"},
     {label:"หมวดหมู่ที่น่าสนใจ",
         children:[
-            {label:"ประสบการณ์การทำงาน",link:"/"},
-            {label:"บทความ",link:"/"},
-            {label:"ทักษะและความสามารถ",link:"/"}
+            {label:"#",link:"/"},
         ]
     },
     
