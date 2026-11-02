@@ -4,12 +4,18 @@ import bcrypt from "bcryptjs";
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json()
-        const { fullname, email, password } = body;
+        const {
+            fullname,
+            phone,
+            email,
+            password
+        } = body;
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
         const users = await prisma.users.findUnique({
             where: {
                 fullname,
+                phone,
                 email
             }
         })
@@ -23,6 +29,7 @@ export async function POST(request: NextRequest) {
             data: {
                 fullname,
                 email,
+                phone,
                 password: hashedPassword
             }
         })

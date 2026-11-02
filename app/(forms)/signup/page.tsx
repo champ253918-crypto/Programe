@@ -14,10 +14,11 @@ export default function Signup() {
                     phone:"",
                     email: "",
                     password: "",
+                    confirmpassword:""
                 }}
                 validationSchema={validateformregister}
                 onSubmit={async (values) => {
-                    await axios.post("/api/signin", values)
+                    await axios.post("/api/signup", values)
                         .catch((err: unknown) => {
                             if (err instanceof ErrorEvent) {
                                 console.log("Error log:", err.message);
@@ -51,8 +52,8 @@ export default function Signup() {
                         <ErrorMessage name="password" component="div" className="text-red-500" />
 
                         <label>ยืนยันรหัสผ่าน</label>
-                        <Field id="password" name="password" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="password" placeholder="กรุณาระบุรหัสผ่าน" />
-                        <ErrorMessage name="password" component="div" className="text-red-500" />
+                        <Field id="confirmpassword" name="confirmpassword" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="password" placeholder="กรุณาระบุรหัสผ่าน" />
+                        <ErrorMessage name="confirmpassword" component="div" className="text-red-500" />
 
                         <button
                             type="submit"
