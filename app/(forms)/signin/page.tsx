@@ -7,7 +7,7 @@ import axios from 'axios';
 export default function Signin() {
     const router = useRouter()
     return (
-        <div className="flex justify-center p-40">
+        <div className="flex justify-center p-17 bg-[url(/img/background-register.jpg)] bg-no-repeat bg-cover bg-center">
             <Formik
                 initialValues={{
                     email: "",
