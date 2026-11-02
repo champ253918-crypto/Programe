@@ -14,8 +14,8 @@ const inter = Kanit({
 });
 
 export const metadata: Metadata = {
-  title: "Dev-space",
-  description: "รับงานและแก้ไขและพัฒนาเว็บไซต์",
+  title: "ขอคิดก่อนทำระบบอะไร",
+  description: "-",
 };
 
 export default function RootLayout({

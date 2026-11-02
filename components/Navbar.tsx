@@ -160,9 +160,6 @@ export const Navbar = () => {
             )
               : (
                 <div>
-                  <Link href="signup" className="px-6 py-2 text-white rounded-md md:ml-5">
-                    สมัครสมาชิก
-                  </Link>
                   <Link href="signin" className="px-6 py-2 text-white rounded-md md:ml-5">
                     เข้าสู่ระบบ
                   </Link>
@@ -289,9 +286,6 @@ export const Navbar = () => {
                       :
                       (
                         <div>
-                          <Link href="signup" className="text-left block text-white rounded-md lg:ml-5 ">
-                            สมัครสมาชิก
-                          </Link>
                           <Link href="signup" className="text-left block text-white rounded-md lg:ml-5">
                             เข้าสู่ระบบ
                           </Link>
