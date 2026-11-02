@@ -123,7 +123,7 @@ export const Navbar = () => {
             <span>
             </span>
             <span className="text-md text-xl">
-              Dev-space
+                NewDev
             </span>
           </span>
         </Link>
