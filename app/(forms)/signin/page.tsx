@@ -7,7 +7,7 @@ import axios from 'axios';
 export default function Signin() {
     const router = useRouter()
     return (
-        <div className="flex justify-center">
+        <div className="flex justify-center p-40">
             <Formik
                 initialValues={{
                     email: "",

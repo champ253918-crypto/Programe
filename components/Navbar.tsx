@@ -81,19 +81,19 @@ export const Navbar = () => {
     }
     profilelogin();
 
-    const getimage = async () => {
-      await axios.get("/api/profile/account")
-        .catch((err) => {
-          if (err instanceof ErrorEvent) {
-            console.log(err.message);
-          }
-          return null
-        })
-        .then((data) => {
-          setprofile(data?.data)
-        })
-    }
-    getimage();
+    // const getimage = async () => {
+    //   await axios.get("/api/profile/account")
+    //     .catch((err) => {
+    //       if (err instanceof ErrorEvent) {
+    //         console.log(err.message);
+    //       }
+    //       return null
+    //     })
+    //     .then((data) => {
+    //       setprofile(data?.data)
+    //     })
+    // }
+    // getimage();
   }, [])
   const Logout = async () => {
     try {
@@ -160,7 +160,10 @@ export const Navbar = () => {
             )
               : (
                 <div>
-                  <Link href="signin" className="px-6 py-2 text-white rounded-md md:ml-5">
+                  <Link href="signup" className="px-6 py-2 rounded-md md:ml-5">
+                    สมัครสมาชิก
+                  </Link>
+                  <Link href="signin" className="px-6 py-2 rounded-md md:ml-5">
                     เข้าสู่ระบบ
                   </Link>
                 </div>
@@ -209,20 +212,20 @@ export const Navbar = () => {
                               onClick={(e) => handleToggle(e, index)}
                               type="button"
                               aria-expanded={isOpen}
-                              className="inline-flex items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2"
+                              className="inline-flex items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2"
                             >
                               {item.label}
                             </button>
 
                             {isOpen && (
                               // เปลี่ยนจาก relative เป็น absolute เพื่อให้ dropdown ลอยอยู่ใต้ปุ่มถูกต้อง
-                              <div className="absolute left-0 top-full mt-2 w-48 bg-gray-800 rounded-md z-50 flex flex-col py-1 shadow-lg">
+                              <div className="relative left-0 top-full mt-2 w-48 rounded-md z-50 flex flex-col py-1 shadow-lg">
                                 {item.children.map((subItem, subIndex) => (
                                   <Link
                                     href={subItem.link}
                                     key={subIndex}
                                     onClick={hide}
-                                    className="block px-4 py-2 text-sm text-white hover:bg-gray-700 transition-colors"
+                                    className="block px-4 py-2 text-sm hover:bg-gray-700 transition-colors"
                                   >
                                     <p className="pl-4">{subItem.label}</p>
                                   </Link>
@@ -234,7 +237,7 @@ export const Navbar = () => {
                           // กรณีไม่มีเมนูย่อย -> เป็นลิงก์ปกติทำงานได้ทันที (เช่น หน้าแรก)
                           <Link
                             href={item.link || "#"}
-                            className="inline-flex items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
+                            className="inline-flex items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
                           >
                             {item.label}
                           </Link>
@@ -253,7 +256,7 @@ export const Navbar = () => {
                         </button>
                         {opendropdown && (
                           <div>
-                            <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-white text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700">
+                            <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700">
                               {Dropdownmenu.map((item) => {
                                 const logoutmenu = item.link === "/logout";
                                 return (
@@ -261,7 +264,7 @@ export const Navbar = () => {
                                     {logoutmenu ? (
                                       <button
                                         onClick={Logout}
-                                        className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
+                                        className="items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
                                       >
                                         Logout
                                       </button>
@@ -286,7 +289,10 @@ export const Navbar = () => {
                       :
                       (
                         <div>
-                          <Link href="signup" className="text-left block text-white rounded-md lg:ml-5">
+                          <Link href="signin" className="text-left block rounded-md lg:ml-5">
+                            สมัครสมาชิก
+                          </Link>
+                          <Link href="signup" className="text-left block rounded-md lg:ml-5">
                             เข้าสู่ระบบ
                           </Link>
                         </div>
