@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "users" ALTER COLUMN "dateofbirth" SET DEFAULT CURRENT_TIMESTAMP;
