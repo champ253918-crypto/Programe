@@ -4,6 +4,9 @@ export const validateformregister = Yup.object().shape({
     fullname: Yup.string()
         .required('กรุณาระบุชื่อ-นามสกุล')
         .min(6, 'ความยาวอักษร 6 ตัวอักษร'),
+    phone: Yup.string()
+        .required('กรุณาระบุหมายเลขโทรศัพท์')
+        .min(10, 'ความยาวอักษร 10 ตัวอักษร'),
     email: Yup.string()
         .email('อีเมลไม่ถูกต้อง')
         .required('กรุณากรอกอีเมล'),
