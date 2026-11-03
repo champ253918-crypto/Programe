@@ -14,7 +14,6 @@ export default function Home() {
   return (
     <>
       <Container>
-        <Navbar/>
         <Hero />
         <Featuredskills />
       </Container>
