@@ -7,9 +7,13 @@ interface users {
     email: string
     nameimage: string,
     dateofbirth: string,
+    phone:string,
+    statususer:string,
+    usertype:string,
     created_at: string,
     deleted_at: string,
     updated_at: string
+    address:string
 }
 export async function GET(request: NextRequest) {
     try {
@@ -26,6 +30,9 @@ export async function GET(request: NextRequest) {
                     fullname: true,
                     email: true,
                     nameimage: true,
+                    phone:true,
+                    statususer:true,
+                    usertype:true,
                     dateofbirth: true,
                     created_at: true,
                     deleted_at: true,

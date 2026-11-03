@@ -1,31 +1,65 @@
 "use client"
-
-import React, { useState } from "react";
-
+import { useRouter } from 'next/navigation'
+import React, { useState, useEffect } from "react";
+interface users {
+    fullname: string
+    email: string
+    nameimage: string
+    dateofbirth: string
+    phone: string
+    statususer: string
+    usertype: string
+    created_at: string
+    deleted_at: string
+    updated_at: string
+}
 export default function Account() {
-    const [formData, setFormData] = useState({
-    username: 'champ2539',
-    salesAmount: 45000,
-    ordersCount: 89,
-    status: 'active',
-    effectiveDate: '2026-11-03',
-    notes: ''
-  });
+    const router = useRouter();
+    const [formData, setFormData] = useState<users>({
+        fullname: "",
+        email: "",
+        nameimage: "",
+        dateofbirth: "",
+        phone: "",
+        statususer: "",
+        usertype: "",
+        created_at: "",
+        deleted_at: "",
+        updated_at: "",
+    });
+    useEffect(() => {
+        const informationuser = async () => {
+            const response = await fetch("/api/profile/account", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            if (response.ok) {
+                const setdata = await response.json();
+                if (setdata?.data.statususer === "active" && setdata?.data.usertype === "member") {
+                    setFormData({
+                        ...setdata.data, // ดึงข้อมูลทั้งหมด (รวม created_at, deleted_at, updated_at มาด้วยครบถ้วน)
+                    });
+                }
+            }
+            router.replace("/");
+        }
+        informationuser();
+    }, [])
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    };
 
-  const handleChange = (e:React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e:React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log('Updated Data:', formData);
-    // TODO: เรียก API สำหรับอัปเดตข้อมูลตรงนี้
-  };
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        console.log('Updated Data:', formData);
+        // TODO: เรียก API สำหรับอัปเดตข้อมูลตรงนี้
+    };
     return (
 
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
-
             <main className="flex-1 p-6 md:ml-64">
                 <div className="max-w-4xl mx-auto">
                     <h1 className="text-3xl font-bold text-slate-800 mb-4">
@@ -53,13 +87,13 @@ export default function Account() {
                                 {/* ชื่อผู้ใช้งาน (Read-only หรือ Edit ได้) */}
                                 <div className="flex flex-col gap-1.5">
                                     <label htmlFor="username" className="text-sm font-semibold text-slate-700">
-                                        ผู้ใช้งาน <span className="text-red-500">*</span>
+                                        ชื่อ-นามสกุล<span className="text-red-500">*</span>
                                     </label>
                                     <input
                                         type="text"
-                                        id="username"
-                                        name="username"
-                                        value={formData.username}
+                                        id="fullname"
+                                        name="fullname"
+                                        value={formData.fullname || "ไม่พบข้อมูล"}
                                         onChange={handleChange}
                                         placeholder="กรอกชื่อผู้ใช้งาน"
                                         required
@@ -67,20 +101,16 @@ export default function Account() {
                                     />
                                 </div>
 
-                                {/* ยอดขาย */}
                                 <div className="flex flex-col gap-1.5">
                                     <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
-                                        ยอดขาย (บาท)
+                                        หมายเลขโทรศัพท์<span className="text-red-500">*</span>
                                     </label>
                                     <div className="relative rounded-lg">
-                                        <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-medium">
-                                            ฿
-                                        </span>
                                         <input
-                                            type="number"
-                                            id="salesAmount"
-                                            name="salesAmount"
-                                            value={formData.salesAmount}
+                                            type="text"
+                                            id="phone"
+                                            name="phone"
+                                            value={formData.phone || "ไม่พบข้อมูล"}
                                             onChange={handleChange}
                                             placeholder="0.00"
                                             className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
@@ -90,14 +120,14 @@ export default function Account() {
 
                                 {/* จำนวนคำสั่งซื้อ */}
                                 <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
-                                    <label htmlFor="ordersCount" className="text-sm font-semibold text-slate-700">
-                                        จำนวนคำสั่งซื้อ
+                                    <label htmlFor="dateofbirth" className="text-sm font-semibold text-slate-700">
+                                        วันเดือนปีเกิด
                                     </label>
                                     <input
-                                        type="number"
-                                        id="ordersCount"
-                                        name="ordersCount"
-                                        value={formData.ordersCount}
+                                        type="text"
+                                        id="dateofbirth"
+                                        name="dateofbirth"
+                                        value={formData.dateofbirth || "ไม่พบข้อมูล"}
                                         onChange={handleChange}
                                         placeholder="0"
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
@@ -111,51 +141,40 @@ export default function Account() {
                                 {/* สถานะ */}
                                 <div className="flex flex-col gap-1.5">
                                     <label htmlFor="status" className="text-sm font-semibold text-slate-700">
-                                        สถานะการใช้งาน
+                                        Email address
                                     </label>
-                                    <select
-                                        id="status"
-                                        name="status"
-                                        value={formData.status}
+                                    <input
+                                        type="text"
+                                        id="email"
+                                        name="email"
+                                        value={formData.email || "ไม่พบข้อมูล"}
                                         onChange={handleChange}
-                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
-                                    >
-                                        <option value="active">ใช้งานปกติ (Active)</option>
-                                        <option value="pending">รอดำเนินการ (Pending)</option>
-                                        <option value="suspended">ระงับชั่วคราว (Suspended)</option>
-                                    </select>
+                                        placeholder="0"
+                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+                                    />
                                 </div>
 
                                 {/* วันที่มีผล */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="effectiveDate" className="text-sm font-semibold text-slate-700">
-                                        วันที่มีผลบังคับใช้
+                                    <label htmlFor="address" className="text-sm font-semibold text-slate-700">
+                                       ประเภทผู้ใช้งาน
                                     </label>
                                     <input
-                                        type="date"
-                                        id="effectiveDate"
-                                        name="effectiveDate"
-                                        value={formData.effectiveDate}
+                                        type="text"
+                                        id="usertype"
+                                        readOnly
+                                        name="usertype"
+                                        value={formData.usertype || "ไม่พบข้อมูล"}
                                         onChange={handleChange}
-                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                                        placeholder="0"
+                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                                     />
                                 </div>
                             </div>
 
                             {/* Textarea หมายเหตุ */}
                             <div className="flex flex-col gap-1.5">
-                                <label htmlFor="notes" className="text-sm font-semibold text-slate-700">
-                                    หมายเหตุการอัปเดต
-                                </label>
-                                <textarea
-                                    id="notes"
-                                    name="notes"
-                                    rows={3}
-                                    value={formData.notes}
-                                    onChange={handleChange}
-                                    placeholder="ระบุเหตุผล หรือข้อมูลเพิ่มเติม..."
-                                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all resize-none"
-                                />
+                                
                             </div>
 
                             {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}
