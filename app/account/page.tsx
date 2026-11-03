@@ -8,10 +8,10 @@ export default function Account() {
             <main className="flex-1 p-6 md:ml-64">
                 <div className="max-w-4xl mx-auto">
                     <h1 className="text-3xl font-bold text-slate-800 mb-4">
-                        ยินดีต้อนรับสู่แดชบอร์ด
+                        ข้อมูลบัญชีผู้ใช้งาน
                     </h1>
                     <p className="text-slate-600 leading-relaxed mb-6">
-                        เนื้อหาในส่วนนี้จะถูกดันออกไปทางขวาด้วย class <code className="bg-slate-200 px-2 py-1 rounded text-sm">md:ml-64</code> เท่ากับความกว้างของ Sidebar พอดี เมื่อเปิดดูในหน้าจอระดับ Desktop (ขนาดกว้างกว่า 768px ขึ้นไป)
+                        นี่คือรายละเอียดข้อมูลบัญชีผู้ใช้งานในระบบ
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
