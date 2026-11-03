@@ -42,8 +42,9 @@ export default function Account() {
                         ...setdata.data, // ดึงข้อมูลทั้งหมด (รวม created_at, deleted_at, updated_at มาด้วยครบถ้วน)
                     });
                 }
+            }else{
+                router.replace("/");
             }
-            router.replace("/");
         }
         informationuser();
     }, [])
