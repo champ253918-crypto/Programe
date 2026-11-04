@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         }
 
         const token = jwt.sign(users, process.env.JWT_SECREATEKEY as string ?? "");
-        const resp = cookieStore.set({
+        cookieStore.set({
             name: "auth",
             value: token,
             httpOnly: true,
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
             message: "success",
-            data: resp,
+            token: token,
         }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
