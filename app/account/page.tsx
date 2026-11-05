@@ -1,11 +1,12 @@
 "use client"
+import Datepicker from '@/components/datepicker/datepicker';
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect } from "react";
 interface users {
     fullname: string
     email: string
     nameimage: string
-    dateofbirth: string
+    dateofbirth: any
     phone: string
     statususer: string
     usertype: string
@@ -15,11 +16,12 @@ interface users {
 }
 export default function Account() {
     const router = useRouter();
+    const [startDate, setStartDate] = useState<Date | string | null>("");
     const [formData, setFormData] = useState<users>({
         fullname: "",
         email: "",
         nameimage: "",
-        dateofbirth: "",
+        dateofbirth:"",
         phone: "",
         statususer: "",
         usertype: "",
@@ -42,7 +44,7 @@ export default function Account() {
                         ...setdata.data, // ดึงข้อมูลทั้งหมด (รวม created_at, deleted_at, updated_at มาด้วยครบถ้วน)
                     });
                 }
-            }else{
+            } else {
                 router.replace("/");
             }
         }
@@ -58,6 +60,19 @@ export default function Account() {
         console.log('Updated Data:', formData);
         // TODO: เรียก API สำหรับอัปเดตข้อมูลตรงนี้
     };
+    useEffect(() => {
+        // โค้ดส่วนนี้จะรันบนฝั่ง Client เท่านั้น ปลอดภัยจากปัญหา Hydration
+        setStartDate(new Date());
+    }, []);
+
+    if (!startDate) {
+        return <div>กำลังโหลด...</div>; // หรือแสดง Skeleton UI ระหว่างรอ
+    }
+    const handlemountevent = (date: Date) => {
+        setStartDate(date.toISOString().split('T')[0]);
+        
+        event?.currentTarget;
+    }
     return (
 
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
@@ -124,14 +139,11 @@ export default function Account() {
                                     <label htmlFor="dateofbirth" className="text-sm font-semibold text-slate-700">
                                         วันเดือนปีเกิด
                                     </label>
-                                    <input
-                                        type="text"
-                                        id="dateofbirth"
-                                        name="dateofbirth"
-                                        value={formData.dateofbirth || "ไม่พบข้อมูล"}
-                                        onChange={handleChange}
-                                        placeholder="0"
-                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+                                    <Datepicker
+                                        classname='w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all'
+                                        name='dateofbirth'
+                                        onchange={handlemountevent}
+                                        value={formData?.dateofbirth || startDate.toString()}
                                     />
                                 </div>
                             </div>
@@ -158,7 +170,7 @@ export default function Account() {
                                 {/* วันที่มีผล */}
                                 <div className="flex flex-col gap-1.5">
                                     <label htmlFor="address" className="text-sm font-semibold text-slate-700">
-                                       ประเภทผู้ใช้งาน
+                                        ประเภทผู้ใช้งาน
                                     </label>
                                     <input
                                         type="text"
@@ -175,7 +187,7 @@ export default function Account() {
 
                             {/* Textarea หมายเหตุ */}
                             <div className="flex flex-col gap-1.5">
-                                
+
                             </div>
 
                             {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}
