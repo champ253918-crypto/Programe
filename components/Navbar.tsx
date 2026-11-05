@@ -80,21 +80,8 @@ export const Navbar = () => {
         })
     }
     profilelogin();
-
-    // const getimage = async () => {
-    //   await axios.get("/api/profile/account")
-    //     .catch((err) => {
-    //       if (err instanceof ErrorEvent) {
-    //         console.log(err.message);
-    //       }
-    //       return null
-    //     })
-    //     .then((data) => {
-    //       setprofile(data?.data)
-    //     })
-    // }
-    // getimage();
   }, [])
+
   const Logout = async () => {
     try {
       const logout = await fetch("/api/logout", {
@@ -127,7 +114,7 @@ export const Navbar = () => {
           </span>
         </Link>
 
-        {/* get started  */}
+        {/* mobile  */}
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
           <div className="hidden mr-3 lg:flex nav__item">
             {users ? (
@@ -154,7 +141,7 @@ export const Navbar = () => {
                       })}
                       <div className="px-2">
                         <button
-                        onClick={Logout}
+                          onClick={Logout}
                           className="dropdown-item w-full p-2 flex rounded-md cursor-pointer transition-colors hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-50 dark:hover:bg-neutral-700">
                           ออกจากระบบ
                         </button>
@@ -252,7 +239,7 @@ export const Navbar = () => {
                     );
                   })}
                   {/* mobile */}
-                  <div className="pt-2">
+                  <div className="px-4 py-2 relative">
                     {users ?
                       <div className="relative top-0 right-0 left-0">
                         <button
@@ -262,31 +249,28 @@ export const Navbar = () => {
                         </button>
                         {opendropdown && (
                           <div>
-                            <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-sm font-medium bg-white border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden dark:text-slate-400 dark:bg-neutral-800 dark:border-neutral-700">
-                              {Dropdownmenu.map((item) => {
-                                const logoutmenu = item.link === "/logout";
-                                return (
-                                  <div key={item.id}>
-                                    {logoutmenu ? (
-                                      <button
-                                        onClick={Logout}
-                                        className="items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
-                                      >
-                                        Logout
-                                      </button>
-                                    ) : (
-                                      <li
-                                        key={item.id}
-                                        className="items-center justify-center text-white shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors">
-                                        <Link href={item.link}>
-                                          {item.lebel}
-                                        </Link>
-                                      </li>
-                                    )}
+                            <ul className="top-0 left-0 right-0 mt-2 p-2 min-w-48 w-full text-sm font-medium border border-slate-300 rounded-md shadow-lg z-20 overflow-hidden">
+                              {Dropdownmenu.map((item) => (
+                                <div key={item.id}>
+                                  <li
+                                    key={item.id}
+                                    className="items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors">
+                                    <Link href={item.link}>
+                                      {item.lebel}
+                                    </Link>
+                                  </li>
 
-                                  </div>
-                                )
-                              })}
+                                </div>
+
+                              ))}
+                              <li>
+                                <button
+                                  onClick={Logout}
+                                  className="items-center justify-center shadow-xs font-medium rounded-base text-sm px-4 py-2 hover:text-indigo-400 transition-colors"
+                                >
+                                  ออกจากระบบ
+                                </button>
+                              </li>
                             </ul>
                           </div>
 
@@ -295,10 +279,10 @@ export const Navbar = () => {
                       :
                       (
                         <div>
-                          <Link href="signin" className="text-left block rounded-md lg:ml-5">
+                          <Link href="signup" className="text-left py-2 block shadow-xs font-medium rounded-base lg:ml-5">
                             สมัครสมาชิก
                           </Link>
-                          <Link href="signup" className="text-left block rounded-md lg:ml-5">
+                          <Link href="signin" className="text-left py-2 block shadow-xs font-medium rounded-base lg:ml-5">
                             เข้าสู่ระบบ
                           </Link>
                         </div>
