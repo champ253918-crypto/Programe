@@ -123,7 +123,7 @@ export default function Account() {
                                     </label>
                                     <div className="relative rounded-lg">
                                         <input
-                                            type="text"
+                                            type="tel"
                                             id="phone"
                                             name="phone"
                                             value={formData.phone || "ไม่พบข้อมูล"}
