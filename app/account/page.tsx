@@ -5,8 +5,7 @@ import React, { useState, useEffect } from "react";
 interface users {
     fullname: string
     email: string
-    nameimage: string
-    dateofbirth: any
+    dateofbirth: Date | string | null
     phone: string
     statususer: string
     usertype: string
@@ -20,8 +19,7 @@ export default function Account() {
     const [formData, setFormData] = useState<users>({
         fullname: "",
         email: "",
-        nameimage: "",
-        dateofbirth:"",
+        dateofbirth: "",
         phone: "",
         statususer: "",
         usertype: "",
@@ -70,7 +68,7 @@ export default function Account() {
     }
     const handlemountevent = (date: Date) => {
         setStartDate(date.toISOString().split('T')[0]);
-        
+        formData.dateofbirth = startDate.toString();
         event?.currentTarget;
     }
     return (
@@ -143,7 +141,7 @@ export default function Account() {
                                         classname='w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all'
                                         name='dateofbirth'
                                         onchange={handlemountevent}
-                                        value={formData?.dateofbirth || startDate.toString()}
+                                        value={formData?.dateofbirth as string || startDate.toString()}
                                     />
                                 </div>
                             </div>
