@@ -53,10 +53,20 @@ export default function Account() {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('Updated Data:', formData);
-        // TODO: เรียก API สำหรับอัปเดตข้อมูลตรงนี้
+        formData.dateofbirth = startDate;
+        const update = await fetch("/api/profile/update",{
+            method:"POST",
+            headers:{
+                "Content-Type": "application/json"
+            },
+            body:JSON.stringify(formData)
+        })
+        if(update.ok){
+            const setdata = await update.json();
+            console.log(setdata.message);
+        }
     };
     useEffect(() => {
         // โค้ดส่วนนี้จะรันบนฝั่ง Client เท่านั้น ปลอดภัยจากปัญหา Hydration
@@ -107,7 +117,7 @@ export default function Account() {
                                         type="text"
                                         id="fullname"
                                         name="fullname"
-                                        value={formData.fullname || "ไม่พบข้อมูล"}
+                                        value={formData.fullname || ""}
                                         onChange={handleChange}
                                         placeholder="กรอกชื่อผู้ใช้งาน"
                                         required
@@ -124,7 +134,7 @@ export default function Account() {
                                             type="tel"
                                             id="phone"
                                             name="phone"
-                                            value={formData.phone || "ไม่พบข้อมูล"}
+                                            value={formData.phone || ""}
                                             onChange={handleChange}
                                             placeholder="0.00"
                                             className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
@@ -158,7 +168,7 @@ export default function Account() {
                                         type="text"
                                         id="email"
                                         name="email"
-                                        value={formData.email || "ไม่พบข้อมูล"}
+                                        value={formData.email || ""}
                                         onChange={handleChange}
                                         placeholder="0"
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
@@ -175,7 +185,7 @@ export default function Account() {
                                         id="usertype"
                                         readOnly
                                         name="usertype"
-                                        value={formData.usertype || "ไม่พบข้อมูล"}
+                                        value={formData.usertype || ""}
                                         onChange={handleChange}
                                         placeholder="0"
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
