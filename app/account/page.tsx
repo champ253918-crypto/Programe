@@ -2,6 +2,8 @@
 import Datepicker from '@/components/datepicker/datepicker';
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect } from "react";
+import { Delay } from '../functions/delay';
+
 interface users {
     fullname: string
     email: string
@@ -16,6 +18,7 @@ interface users {
 export default function Account() {
     const router = useRouter();
     const [startDate, setStartDate] = useState<Date | string | null>("");
+    const [message, setmessage] = useState<string | null>("");
     const [formData, setFormData] = useState<users>({
         fullname: "",
         email: "",
@@ -37,7 +40,7 @@ export default function Account() {
             })
             if (response.ok) {
                 const setdata = await response.json();
-                if (setdata?.data.statususer === "active" && setdata?.data.usertype === "member") {
+                if (setdata?.data?.statususer === "active" && setdata?.data?.usertype === "member") {
                     setFormData({
                         ...setdata.data, // ดึงข้อมูลทั้งหมด (รวม created_at, deleted_at, updated_at มาด้วยครบถ้วน)
                     });
@@ -53,19 +56,19 @@ export default function Account() {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         formData.dateofbirth = startDate;
-        const update = await fetch("/api/profile/update",{
-            method:"POST",
-            headers:{
+        const update = await fetch("/api/profile/update", {
+            method: "POST",
+            headers: {
                 "Content-Type": "application/json"
             },
-            body:JSON.stringify(formData)
+            body: JSON.stringify(formData)
         })
-        if(update.ok){
+        if (update.ok) {
             const setdata = await update.json();
-            console.log(setdata.message);
+            setmessage(setdata.message);
         }
     };
     useEffect(() => {
@@ -195,7 +198,7 @@ export default function Account() {
 
                             {/* Textarea หมายเหตุ */}
                             <div className="flex flex-col gap-1.5">
-
+                                <div className='flex justify-end text-green-500 pr-4'>{message}</div>
                             </div>
 
                             {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}

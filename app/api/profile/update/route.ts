@@ -36,7 +36,8 @@ export async function POST(request: NextRequest) {
             data: {
                 fullname,
                 email,
-                phone
+                phone,
+                dateofbirth
             },
             where: {
                 email: user.email
