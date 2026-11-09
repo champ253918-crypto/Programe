@@ -23,7 +23,22 @@ export default function Signin() {
                             return null
                         })
                         .then((data) => {
-                            router.push("/");
+                            const statususer = data?.data?.userstype_status?.userstatus === "active";
+                            const inactive = data?.data?.userstype_status?.userstatus === "inactive";
+                            const typeofuser = data?.data?.userstype_status?.usertype === "member"
+                            const typeofadmin = data?.data?.userstype_status?.usertype === "admin"
+                            if (( typeofuser || typeofadmin) && inactive){
+                                // type of user = member
+                                router.push("/");
+                            }
+                            if ( typeofuser && statususer){
+                                // type of user = member
+                                router.push("/");
+                            }
+                            if(statususer && typeofadmin){
+                                // type of user = admin
+                                router.push("/admin");
+                            }
                         })
 
                 }}
@@ -47,6 +62,6 @@ export default function Signin() {
                     </Form>
                 )}
             </Formik>
-        </div>
+        </div >
     )
 }

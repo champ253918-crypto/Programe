@@ -9,6 +9,15 @@ export async function POST(request: NextRequest) {
     try {
         const { email, password } = await request.json();
         const user = await prisma.users.findUnique({
+            select:{
+                fullname:true,
+                email:true,
+                nameimage:true,
+                phone:true,
+                statususer:true,
+                usertype:true,
+                password:true
+            },
             where: {
                 email,
             }
@@ -26,6 +35,12 @@ export async function POST(request: NextRequest) {
             fullname: user.fullname,
         }
 
+        const usertype_status = {
+            usertype:user.usertype,
+            userstatus:user.statususer
+        }
+        console.log(usertype_status);
+
         const token = jwt.sign(users, process.env.JWT_SECREATEKEY as string ?? "");
         cookieStore.set({
             name: "auth",
@@ -38,6 +53,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
             message: "success",
             token: token,
+            userstype_status:usertype_status
         }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
