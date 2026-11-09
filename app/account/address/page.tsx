@@ -48,11 +48,11 @@ export default function Accountaddress() {
         setAddressdata((prev) => ({ ...prev, [name]: value }));
     }
     // event address update db
-    const handleupdate = (event:React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
+    const handleupdate = (event: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
         event.preventDefault();
         const updateaddress = async () => {
             console.log(addressfordata);
-            await axios.post("/api/profile/account/address",addressfordata)
+            await axios.post("/api/profile/account/address", addressfordata?.data)
                 .catch((err) => {
                     if (err instanceof Error) {
                         console.log("Error log :" + err.message);

@@ -64,17 +64,7 @@ export async function GET(request: NextRequest) {
     }
 }
 // update address
-interface addresstype {
-    data?: {
-        addressLine: string;
-        district: string;
-        phone: string;
-        postalCode: string;
-        province: string;
-        recipientName: string;
-        subdistrict: string;
-    };
-}
+
 export async function POST(request: NextRequest) {
     try {
         // check cookie
