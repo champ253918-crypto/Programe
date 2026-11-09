@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
                 province: true,
                 recipientName: true,
                 subdistrict: true,
-                user: { 
+                user: {
                     select: {
                         userid: true,
                         email: true
@@ -64,6 +64,17 @@ export async function GET(request: NextRequest) {
     }
 }
 // update address
+interface addresstype {
+    data?: {
+        addressLine: string;
+        district: string;
+        phone: string;
+        postalCode: string;
+        province: string;
+        recipientName: string;
+        subdistrict: string;
+    };
+}
 export async function POST(request: NextRequest) {
     try {
         // check cookie
@@ -74,7 +85,9 @@ export async function POST(request: NextRequest) {
             }, { status: 404 })
         }
         const user: users = jwtDecode(cookie?.value as string)
-        // wait update address where user id or email
+        const body = await request.json();
+        const {addressLine,district,phone,postalCode,province,recipientName,subdistrict } = body;
+        console.log(addressLine,district,phone,postalCode,province,recipientName,subdistrict)
         return NextResponse.json({ message: user }, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {

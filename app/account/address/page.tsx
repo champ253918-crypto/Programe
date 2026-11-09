@@ -51,6 +51,7 @@ export default function Accountaddress() {
     const handleupdate = (event:React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
         event.preventDefault();
         const updateaddress = async () => {
+            console.log(addressfordata);
             await axios.post("/api/profile/account/address",addressfordata)
                 .catch((err) => {
                     if (err instanceof Error) {
