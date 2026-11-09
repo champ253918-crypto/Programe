@@ -43,12 +43,12 @@
         -
         -
     - other(อนาคต)
-
+## tech stack
 - tech stack
     - nextjs app router
     - prisma ORM , postgrest
     - docker compose ENV Deverloper
-
+## cloud provider free tier
 - cloud
     - vercel
     - supabase
