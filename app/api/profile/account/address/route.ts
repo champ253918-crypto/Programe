@@ -65,5 +65,24 @@ export async function GET(request: NextRequest) {
 }
 // update address
 export async function POST(request: NextRequest) {
-
+    try {
+        // check cookie
+        const cookie = await request.cookies.get("auth");
+        if (cookie === null) {
+            return NextResponse.json({
+                message: "ไม่พบโทเค่น กรุณาล็อกอิน"
+            }, { status: 404 })
+        }
+        const user: users = jwtDecode(cookie?.value as string)
+        // wait update address where user id or email
+        return NextResponse.json({ message: user }, { status: 200 });
+    } catch (err: unknown) {
+        if (err instanceof Error) {
+            return NextResponse.json({
+                message: err.message
+            }, { status: 500 });
+        } else {
+            return NextResponse.json({ message: "" }, { status: 200 });
+        }
+    }
 }

@@ -2,8 +2,9 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation'
+// typeofaddress
 interface addresstype {
-    data: {
+    data?: {
         addressLine: string;
         district: string;
         phone: string;
@@ -18,8 +19,11 @@ interface addresstype {
     };
 }
 export default function Accountaddress() {
+    // state object address
     const [addressfordata, setAddressdata] = useState<addresstype | null>(null);
+    // router redirect
     const router = useRouter();
+    // get address form useeffect 
     useEffect(() => {
         const addressforuser = async () => {
             await axios.get("/api/profile/account/address")
@@ -39,8 +43,28 @@ export default function Accountaddress() {
     }, [])
 
     // onchange value
-    const handlechangefield = () => {
-
+    const handlechangefield = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { name, value } = event.target;
+        setAddressdata((prev) => ({ ...prev, [name]: value }));
+    }
+    // event address update db
+    const handleupdate = (event:React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
+        event.preventDefault();
+        const updateaddress = async () => {
+            await axios.post("/api/profile/account/address",addressfordata)
+                .catch((err) => {
+                    if (err instanceof Error) {
+                        console.log("Error log :" + err.message);
+                    }
+                })
+                .then((data) => {
+                    if (!data) {
+                        router.push("/");
+                    }
+                    console.log(data);
+                })
+        }
+        updateaddress();
     }
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
@@ -199,6 +223,7 @@ export default function Accountaddress() {
                                 </button>
                                 <button
                                     type="submit"
+                                    onClick={handleupdate}
                                     className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                 >
                                     บันทึกการเปลี่ยนแปลง
