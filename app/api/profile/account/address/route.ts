@@ -8,9 +8,7 @@ interface users {
     email: string
 
 }
-interface User {
-    userid?: number | boolean | undefined;
-}
+
 export async function GET(request: NextRequest) {
     try {
         const cookie = await request.cookies.get("auth");
@@ -76,9 +74,63 @@ export async function POST(request: NextRequest) {
         }
         const user: users = jwtDecode(cookie?.value as string)
         const body = await request.json();
+        const userdata = await prisma.users.findFirst({
+            select: {
+                userid: true,
+                email: true
+            },
+            where: {
+                email: user.email
+            }
+        })
+        if (!userdata) {
+            return NextResponse.json({ message: "ไม่พบข้อมูลผู้ใช้งาน" }, { status: 404 });
+        }
         const {addressLine,district,phone,postalCode,province,recipientName,subdistrict } = body;
-        console.log(addressLine,district,phone,postalCode,province,recipientName,subdistrict)
-        return NextResponse.json({ message: user }, { status: 200 });
+        if(!addressLine || !district || !phone || !postalCode || !province || !recipientName || !subdistrict){
+            return NextResponse.json({ message:"พบข้อมูลที่อยู่มีค่าว่างกรุณาตรวจสอบ" }, { status: 404 });
+        }
+        const findaddress = await prisma.address.findFirst({
+            select:{
+                addressLine:true,
+                district:true,
+                phone:true,
+                postalCode:true,
+                province:true,
+                recipientName:true,
+                subdistrict:true,
+                user:{
+                    select: {
+                        userid: true,
+                        email: true
+                    }
+                }
+            },
+            where:{
+                userId: Number(userdata.userid)
+            }
+        })
+        if(!findaddress){
+            return NextResponse.json({ message:"ค้นหาข้อมูลผู้ใช้งานไม่พบ" }, { status: 404 });
+        }
+        const updateaddress = await prisma.address.updateMany({
+            data:{
+                addressLine,
+                district,
+                phone,
+                postalCode,
+                province,
+                recipientName,
+                subdistrict,
+            },
+            where:{
+                userId:userdata.userid
+            }
+        })
+        if(!updateaddress){
+            return NextResponse.json({ message:"อัพเดทข้อมูลไม่สำเร็จ" }, { status: 404 });
+        }
+        return NextResponse.json({ message:"อัพเดทข้อมูลสำเร็จ"}, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
             return NextResponse.json({

@@ -3,70 +3,65 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation'
 // typeofaddress
-interface addresstype {
-    data?: {
-        addressLine: string;
-        district: string;
-        phone: string;
-        postalCode: string;
-        province: string;
-        recipientName: string;
-        subdistrict: string;
-        user: {
-            userid?: number; // ถ้ามี userid ด้วย เติมไว้ได้ครับ
-            email: string;
-        };
+interface AddressType {
+    addressLine: string;
+    district: string;
+    phone: string;
+    postalCode: string;
+    province: string;
+    recipientName: string;
+    subdistrict: string;
+    user?: {
+        userid?: number;
+        email: string;
     };
 }
 export default function Accountaddress() {
-    // state object address
-    const [addressfordata, setAddressdata] = useState<addresstype | null>(null);
-    // router redirect
+    const [addressData, setAddressData] = useState<AddressType | null>(null);
     const router = useRouter();
-    // get address form useeffect 
-    useEffect(() => {
-        const addressforuser = async () => {
-            await axios.get("/api/profile/account/address")
-                .catch((err) => {
-                    if (err instanceof Error) {
-                        console.log("Error log :" + err.message);
-                    }
-                })
-                .then((data) => {
-                    if (!data) {
-                        router.push("/");
-                    }
-                    setAddressdata(data?.data)
-                })
-        }
-        addressforuser();
-    }, [])
 
-    // onchange value
+    // ดึงข้อมูล Address เมื่อ Component โหลด
+    useEffect(() => {
+        const fetchAddress = async () => {
+            try {
+                const res = await axios.get("/api/profile/account/address");
+                // สมมติโครงสร้าง API ตอบกลับมาเป็น { data: { addressLine: ..., ... } }
+                if (!res || !res.data) {
+                    router.push("/");
+                    return;
+                }
+                // ดึงเฉพาะส่วนข้อมูลข้างในมาเก็บใน state
+                setAddressData(res.data.data || res.data);
+            } catch (err) {
+                if (err instanceof Error) {
+                    console.log("Error log :" + err.message);
+                }
+                router.push("/");
+            }
+        };
+        fetchAddress();
+    }, [router]);
+
+    // จัดการการเปลี่ยนแปลงค่าในฟอร์ม (ให้อัปเดตข้อมูลข้างใน State โดยตรง)
     const handlechangefield = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = event.target;
-        setAddressdata((prev) => ({ ...prev, [name]: value }));
-    }
-    // event address update db
-    const handleupdate = (event: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
+        setAddressData((prev) => prev ? { ...prev, [name]: value } : null);
+    };
+
+    // ส่งข้อมูลอัปเดตไปยัง Backend
+    const handleupdate = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        const updateaddress = async () => {
-            console.log(addressfordata);
-            await axios.post("/api/profile/account/address", addressfordata?.data)
-                .catch((err) => {
-                    if (err instanceof Error) {
-                        console.log("Error log :" + err.message);
-                    }
-                })
-                .then((data) => {
-                    if (!data) {
-                        router.push("/");
-                    }
-                    console.log(data);
-                })
+        try {
+            console.log("Data to update:", addressData);
+            const res = await axios.post("/api/profile/account/address", addressData);
+            console.log("Update success:", res.data);
+            // แจ้งเตือนหรือเปลี่ยนหน้าตามต้องการ
+        } catch (err) {
+            if (err instanceof Error) {
+                console.log("Error log :" + err.message);
+            }
         }
-        updateaddress();
-    }
+    };
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
@@ -79,7 +74,6 @@ export default function Accountaddress() {
                     </p>
 
                     <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 bg-white rounded-2xl shadow-sm border border-slate-200">
-                        {/* Header */}
                         <div className="border-b border-slate-200 pb-4 mb-6">
                             <h2 className="text-xl sm:text-2xl font-bold text-slate-800">
                                 รายละเอียดเพิ่มเติมเกี่ยวกับที่อยู่
@@ -90,12 +84,11 @@ export default function Accountaddress() {
                         </div>
 
                         <form className="space-y-6">
-                            {/* Section 1: ข้อมูลทั่วไป (Grid 1 คอลัมน์บนมือถือ / 3 คอลัมน์บนจอใหญ่) */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
 
-                                {/* ชื่อผู้ใช้งาน (Read-only หรือ Edit ได้) */}
+                                {/* บ้านเลขที่ / Address Line */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="username" className="text-sm font-semibold text-slate-700">
+                                    <label htmlFor="addressLine" className="text-sm font-semibold text-slate-700">
                                         บ้านเลขที่<span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -103,70 +96,65 @@ export default function Accountaddress() {
                                         id="addressLine"
                                         name="addressLine"
                                         onChange={handlechangefield}
-                                        placeholder="กรอกชื่อผู้ใช้งาน"
-                                        value={addressfordata?.data?.addressLine || ""}
+                                        placeholder="กรอกบ้านเลขที่"
+                                        value={addressData?.addressLine || ""}
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                     />
                                 </div>
 
+                                {/* สถานที่พักอาศัย / Recipient Name */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
+                                    <label htmlFor="recipientName" className="text-sm font-semibold text-slate-700">
                                         สถานที่พักอาศัย<span className="text-red-500">*</span>
                                     </label>
-                                    <div className="relative rounded-lg">
-                                        <input
-                                            type="text"
-                                            id="recipientName"
-                                            name="recipientName"
-                                            placeholder="กรุณาระบุสถานที่พักอาศัย"
-                                            value={addressfordata?.data?.recipientName || ""}
-                                            onChange={handlechangefield}
-                                            className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
-                                        />
-                                    </div>
+                                    <input
+                                        type="text"
+                                        id="recipientName"
+                                        name="recipientName"
+                                        placeholder="กรุณาระบุสถานที่พักอาศัย"
+                                        value={addressData?.recipientName || ""}
+                                        onChange={handlechangefield}
+                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                    />
                                 </div>
 
-                                {/* จำนวนคำสั่งซื้อ */}
+                                {/* ตำบล / Sub-district */}
                                 <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
-                                    <label htmlFor="dateofbirth" className="text-sm font-semibold text-slate-700">
-                                        วันเดือนปีเกิด
+                                    <label htmlFor="subdistrict" className="text-sm font-semibold text-slate-700">
+                                        ตำบล / แขวง
                                     </label>
-                                    <div className="relative rounded-lg">
-                                        <input
-                                            type="text"
-                                            id="subdistrict"
-                                            name="subdistrict"
-                                            placeholder="กรุณาระบุสถานที่พักอาศัย"
-                                            value={addressfordata?.data?.subdistrict || ""}
-                                            onChange={handlechangefield}
-                                            className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
-                                        />
-                                    </div>
+                                    <input
+                                        type="text"
+                                        id="subdistrict"
+                                        name="subdistrict"
+                                        placeholder="กรุณาระบุตำบล"
+                                        value={addressData?.subdistrict || ""}
+                                        onChange={handlechangefield}
+                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                    />
                                 </div>
                             </div>
 
-                            {/* Section 2: รายละเอียดเพิ่มเติม (Grid 1 คอลัมน์บนมือถือ / 2 คอลัมน์บน Tabletขึ้นไป) */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-
-                                {/* สถานะ */}
+                                {/* เขต / District */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="status" className="text-sm font-semibold text-slate-700">
-                                        เขต/แขวง
+                                    <label htmlFor="district" className="text-sm font-semibold text-slate-700">
+                                        เขต / อำเภอ
                                     </label>
                                     <input
                                         type="text"
                                         id="district"
                                         name="district"
-                                        placeholder="0"
-                                        value={addressfordata?.data?.district || ""}
+                                        placeholder="กรุณาระบุเขต/อำเภอ"
+                                        value={addressData?.district || ""}
                                         onChange={handlechangefield}
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                                     />
                                 </div>
 
-                                {/* วันที่มีผล */}
+                                {/* จังหวัด / Province */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="address" className="text-sm font-semibold text-slate-700">
+                                    <label htmlFor="province" className="text-sm font-semibold text-slate-700">
                                         จังหวัด
                                     </label>
                                     <input
@@ -174,27 +162,31 @@ export default function Accountaddress() {
                                         id="province"
                                         name="province"
                                         placeholder="กรุณาระบุจังหวัด"
-                                        value={addressfordata?.data?.province || ""}
+                                        value={addressData?.province || ""}
                                         onChange={handlechangefield}
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                                     />
                                 </div>
+
+                                {/* รหัสไปรษณีย์ / Postal Code */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="address" className="text-sm font-semibold text-slate-700">
-                                        รหัสไปรษณี
+                                    <label htmlFor="postalCode" className="text-sm font-semibold text-slate-700">
+                                        รหัสไปรษณีย์
                                     </label>
                                     <input
                                         type="text"
-                                        id="postalcode"
-                                        name="postalcode"
-                                        placeholder="กรุณาระบุรหัสไปรษณี"
-                                        value={addressfordata?.data?.postalCode || ""}
+                                        id="postalCode"
+                                        name="postalCode" // แก้ไขชื่อ name ให้ตรงกับ Interface
+                                        placeholder="กรุณาระบุรหัสไปรษณีย์"
+                                        value={addressData?.postalCode || ""}
                                         onChange={handlechangefield}
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                                     />
                                 </div>
+
+                                {/* หมายเลขโทรศัพท์ / Phone */}
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="address" className="text-sm font-semibold text-slate-700">
+                                    <label htmlFor="phone" className="text-sm font-semibold text-slate-700">
                                         หมายเลขโทรศัพท์
                                     </label>
                                     <input
@@ -202,28 +194,24 @@ export default function Accountaddress() {
                                         id="phone"
                                         name="phone"
                                         placeholder="กรุณาระบุหมายเลขโทรศัพท์"
-                                        value={addressfordata?.data?.phone || ""}
+                                        value={addressData?.phone || ""}
                                         onChange={handlechangefield}
                                         className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                                     />
                                 </div>
                             </div>
 
-                            {/* Textarea หมายเหตุ */}
-                            <div className="flex flex-col gap-1.5">
-
-                            </div>
-
-                            {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}
+                            {/* Action Buttons */}
                             <div className="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                                 <button
                                     type="button"
+                                    onClick={() => router.push('/')}
                                     className="w-full sm:w-auto px-5 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium rounded-lg text-sm transition-all text-center"
                                 >
                                     ยกเลิก
                                 </button>
                                 <button
-                                    type="submit"
+                                    type="button"
                                     onClick={handleupdate}
                                     className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                 >
