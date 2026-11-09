@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
         }
         const user: users = jwtDecode(cookie?.value as string)
         const body = await request.json();
-        const { fullname, email, dateofbirth, phone } = body;
-        if (!fullname || !email || !dateofbirth || !phone) {
+        const { fullname, email, phone } = body;
+        if (!fullname || !email  || !phone) {
             return NextResponse.json({ message: "พบฟิลที่มีค่าว่างกรุณาตรวจสอบ" }, { status: 404 });
         }
         const finddata_dublicate = await prisma.users.findUnique({
@@ -36,8 +36,7 @@ export async function POST(request: NextRequest) {
             data: {
                 fullname,
                 email,
-                phone,
-                dateofbirth
+                phone
             },
             where: {
                 email: user.email
