@@ -7,7 +7,6 @@ import { Delay } from '../functions/delay';
 interface users {
     fullname: string
     email: string
-    dateofbirth: Date | string | null
     phone: string
     statususer: string
     usertype: string
@@ -22,7 +21,6 @@ export default function Account() {
     const [formData, setFormData] = useState<users>({
         fullname: "",
         email: "",
-        dateofbirth: "",
         phone: "",
         statususer: "",
         usertype: "",
@@ -58,7 +56,6 @@ export default function Account() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        formData.dateofbirth = startDate;
         const update = await fetch("/api/profile/update", {
             method: "POST",
             headers: {
@@ -81,7 +78,6 @@ export default function Account() {
     }
     const handlemountevent = (date: Date) => {
         setStartDate(date.toISOString().split('T')[0]);
-        formData.dateofbirth = startDate.toString();
         event?.currentTarget;
     }
     return (
@@ -143,19 +139,6 @@ export default function Account() {
                                             className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
                                         />
                                     </div>
-                                </div>
-
-                                {/* จำนวนคำสั่งซื้อ */}
-                                <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
-                                    <label htmlFor="dateofbirth" className="text-sm font-semibold text-slate-700">
-                                        วันเดือนปีเกิด
-                                    </label>
-                                    <Datepicker
-                                        classname='w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all'
-                                        name='dateofbirth'
-                                        onchange={handlemountevent}
-                                        value={formData?.dateofbirth as string || startDate.toString()}
-                                    />
                                 </div>
                             </div>
 
