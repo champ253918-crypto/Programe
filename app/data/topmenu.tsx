@@ -5,9 +5,12 @@ export const Topmenu = [
     {label:"หมวดหมู่การเขียนโปรแกรม",
         children:[
             {label:"ภาษา PHP",link:"/"},
+            {label:"ภาษา HTML",link:"/"},
+            {label:"ภาษา CSS",link:"/"},
+            {label:"ภาษา SQL",link:"/"},
+            {label:"ภาษา NO SQL",link:"/"},
             {label:"ภาษาJavascript/Typescript",link:"/"},
-            {label:"ภาษาC#",link:"/"},
-            {label:"ภาษาPython",link:"/"},
+            {label:"ภาษาKotlin",link:"/"},
         ]
     },
     
