@@ -13,8 +13,8 @@ const inter = Kanit({
 });
 
 export const metadata: Metadata = {
-  title: "ขอคิดก่อนทำระบบอะไร",
-  description: "-",
+  title: "เรียนนอกห้อง",
+  description: "เนื้อหาการเรียนรู้นอกห้องเรียน",
 };
 
 export default function RootLayout({
