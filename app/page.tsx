@@ -10,6 +10,7 @@ import { Cta } from "@/components/Cta";
 import { benefitOne, benefitTwo } from "@/components/data";
 import Featuredskills from "@/components/FeaturedSkills";
 import { Navbar } from "@/components/Navbar";
+import About from "@/components/about/boute";
 export default function Home() {
   return (
     <>
@@ -17,6 +18,7 @@ export default function Home() {
         <Navbar/>
         <Hero />
         <Featuredskills />
+        <About/>
       </Container>
     </>
   );
