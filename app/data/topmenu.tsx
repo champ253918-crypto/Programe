@@ -4,13 +4,13 @@ export const Topmenu = [
     {label:"ติดต่อเรา",link:"#contact"},
     {label:"หมวดหมู่การเขียนโปรแกรม",
         children:[
-            {label:"ภาษา PHP",link:"/"},
-            {label:"ภาษา HTML",link:"/"},
-            {label:"ภาษา CSS",link:"/"},
-            {label:"ภาษา SQL",link:"/"},
-            {label:"ภาษา NO SQL",link:"/"},
-            {label:"ภาษาJavascript/Typescript",link:"/"},
-            {label:"ภาษาKotlin",link:"/"},
+            {label:"ภาษา PHP",slug:"/php"},
+            {label:"ภาษา HTML",slug:"/html"},
+            {label:"ภาษา CSS",slug:"/css"},
+            {label:"ภาษา SQL",slug:"/sql"},
+            {label:"ภาษา NO SQL",slug:"/nosql"},
+            {label:"ภาษาJavascript/Typescript",slug:"/javascript"},
+            {label:"ภาษาKotlin",slug:"/kotlin"},
         ]
     },
     

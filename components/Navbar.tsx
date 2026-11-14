@@ -216,7 +216,7 @@ export const Navbar = () => {
                               <div className="relative left-0 top-full mt-2 w-48 rounded-md z-50 flex flex-col py-1 shadow-lg">
                                 {item.children.map((subItem, subIndex) => (
                                   <Link
-                                    href={subItem.link}
+                                    href={`/catagory/${subItem.slug}`}
                                     key={subIndex}
                                     onClick={hide}
                                     className="block px-4 py-2 text-sm hover:bg-gray-700 transition-colors"
@@ -330,13 +330,13 @@ export const Navbar = () => {
                       >
                         {menu.children.map((item) => (
                           <li key={item.label}>
-                            <a
-                              href={item.link}
+                            <Link
+                              href={`/catagory/${item.slug}`}
                               onClick={hide}
                               className="dropdown-item p-2 flex rounded-md cursor-pointer transition-colors text-gray-800 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-200 dark:hover:text-slate-50 dark:hover:bg-neutral-700"
                             >
                               {item.label}
-                            </a>
+                            </Link>
                           </li>
                         ))}
                       </ul>
