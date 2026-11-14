@@ -50,16 +50,16 @@ export default function ChangePasswordPage() {
                     }}
                     validationSchema={validatepassword}
                     onSubmit={async (values, { setSubmitting }) => {
-                        try {
-                            console.log("Form values:", values);
-                            // ตัวอย่างการส่ง API
-                            // await axios.post('/api/change-password', values);
-                            // router.push('/dashboard');
-                        } catch (error) {
-                            console.error(error);
-                        } finally {
-                            setSubmitting(false);
-                        }
+                        await axios.post("/api/profile/account/password", values)
+                            .catch((err: unknown) => {
+                                if (err instanceof ErrorEvent) {
+                                    console.log("Error log:", err.message);
+                                }
+                                return null
+                            })
+                            .then((data) => {
+                                router.push("/");
+                            })
                     }}
                 >
                     {({ errors, touched }) => (
