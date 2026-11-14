@@ -3,6 +3,7 @@ import Datepicker from '@/components/datepicker/datepicker';
 import { useRouter } from 'next/navigation'
 import React, { useState, useEffect } from "react";
 import { Delay } from '../functions/delay';
+import Formpassword from '@/components/form/password/formpassword';
 
 interface users {
     fullname: string
@@ -200,72 +201,7 @@ export default function Account() {
                             </div>
                         </form>
                         {/* change Password */}
-                        <div>
-                            <div className="max-w-4xl mx-auto">
-                                <h1 className="text-3xl font-bold text-slate-800 mb-4">
-                                    เปลี่ยนแปลงรหัสผ่าน (Change Password)
-                                </h1>
-                                <p className="text-slate-600 leading-relaxed mb-6">
-                                    เปลี่ยนแปลงรหัสผ่านในระบบของคุณ
-                                </p>
-                                <form>
-
-                                    <div className='grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6'>
-                                        <div className="flex flex-col gap-1.5">
-                                            <label htmlFor="status" className="text-sm font-semibold text-slate-700">
-                                                รหัสผ่านปัจจุบัน
-                                            </label>
-                                            <input
-                                                type="password"
-                                                id="password"
-                                                name="password"
-                                                placeholder="กรุณาระบุรหัสผ่านปัจจุบัน"
-                                                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-                                            />
-                                        </div>
-                                        <div className="flex flex-col gap-1.5">
-                                            <label htmlFor="status" className="text-sm font-semibold text-slate-700">
-                                                รหัสผ่านใหม่
-                                            </label>
-                                            <input
-                                                type="password"
-                                                id="newpassword"
-                                                name="newpassword"
-                                                placeholder="กรุณาระบุรหัสผ่านปัจจุบัน"
-                                                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-                                            />
-                                        </div>
-                                        <div className="flex flex-col gap-1.5">
-                                            <label htmlFor="status" className="text-sm font-semibold text-slate-700">
-                                                ยืนยันรหัสผ่านใหม่
-                                            </label>
-                                            <input
-                                                type="password"
-                                                id="confirmpassword"
-                                                name="confirmpassword"
-                                                placeholder="กรุณาระบุรหัสผ่านปัจจุบัน"
-                                                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-                                            />
-                                        </div>
-                                    </div>
-                                    
-                                    <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
-                                        <button
-                                            type="button"
-                                            className="w-full sm:w-auto px-5 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium rounded-lg text-sm transition-all text-center"
-                                        >
-                                            ยกเลิก
-                                        </button>
-                                        <button
-                                            type="submit"
-                                            className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
-                                        >
-                                            บันทึกการเปลี่ยนแปลง
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
+                        <Formpassword/>
                     </div>
                 </div>
             </main>
