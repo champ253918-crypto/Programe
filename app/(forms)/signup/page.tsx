@@ -142,6 +142,10 @@ export default function Signup() {
                                         >
                                             สมัครสมาชิก
                                         </button>
+                                        
+                                    </div>
+                                    <div className='flex justify-end'>
+                                        <p className="text-center mt-1">คุณมีบัญชี? <a href="/signin" className="text-blue-500 underline">เข้าสู่ระบบ</a></p>
                                     </div>
                                 </Form>
                             )}
