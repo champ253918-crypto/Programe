@@ -7,63 +7,153 @@ import axios from 'axios';
 export default function Signup() {
     const router = useRouter()
     return (
-        <div className="flex justify-center p-17 bg-[url(/img/background-register.jpg)] bg-no-repeat bg-cover bg-center">
-            <Formik
-                initialValues={{
-                    fullname:"",
-                    phone:"",
-                    email: "",
-                    password: "",
-                    confirmpassword:""
-                }}
-                validationSchema={validateformregister}
-                onSubmit={async (values) => {
-                    await axios.post("/api/signup", values)
-                        .catch((err: unknown) => {
-                            if (err instanceof ErrorEvent) {
-                                console.log("Error log:", err.message);
-                            }
-                            return null
-                        })
-                        .then((data) => {
-                            router.push("/");
-                        })
+        <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+            <main className="flex-1 p-6 md:ml-64">
+                <div className="max-w-4xl mx-auto">
+                    <h1 className="text-3xl font-bold text-slate-800 mb-4">
+                        ข้อมูลบัญชีผู้ใช้งาน
+                    </h1>
+                    <p className="text-slate-600 leading-relaxed mb-6">
+                        นี่คือรายละเอียดข้อมูลบัญชีผู้ใช้งานในระบบ
+                    </p>
 
-                }}
-            >
-                {({ errors, touched }) => (
-                    <Form className="bg-white text-gray-500 w-full max-w-[400px] mx-4 md:p-6 p-4 py-8 text-left text-sm rounded-lg shadow-[0px_0px_10px_0px] shadow-black/10">
-                        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">สมัครสมาชิก</h2>
+                    <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 bg-white rounded-2xl shadow-sm border border-slate-200">
+                        {/* Header */}
+                        <div className="border-b border-slate-200 pb-4 mb-6">
+                            <h2 className="text-xl sm:text-2xl font-bold text-slate-800">
+                                อัปเดตข้อมูลระบบ (Update Information)
+                            </h2>
+                            <p className="text-sm text-slate-500 mt-1">
+                                กรอกข้อมูลที่ต้องการแก้ไข แล้วกดบันทึกเพื่ออัปเดตระบบ
+                            </p>
+                        </div>
+                        <Formik
+                            initialValues={{
+                                fullname: "",
+                                phone: "",
+                                email: "",
+                                password: "",
+                                confirmpassword: ""
+                            }}
+                            validationSchema={validateformregister}
+                            onSubmit={async (values) => {
+                                await axios.post("/api/signup", values)
+                                    .catch((err: unknown) => {
+                                        if (err instanceof ErrorEvent) {
+                                            console.log("Error log:", err.message);
+                                        }
+                                        return null
+                                    })
+                                    .then((data) => {
+                                        router.push("/");
+                                    })
 
-                        <label>ชื่อ-นามสกุล</label>
-                        <Field id="fullname" name="fullname" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="text" placeholder="กรุณาระบุชื่อ-นามสกุล" />
-                        <ErrorMessage name="fullname" component="div" className="text-red-500" />
+                            }}
+                        >
+                            {({ errors, touched }) => (
+                                <Form className="space-y-6">
+                                    {/* Section 1: ข้อมูลทั่วไป (Grid 1 คอลัมน์บนมือถือ / 3 คอลัมน์บนจอใหญ่) */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
 
-                        <label>หมายเลขโทรศัพท์</label>
-                        <Field id="phone" name="phone" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="text" placeholder="กรุณาระบุอีเมลล์แอดเดรส" />
-                        <ErrorMessage name="phone" component="div" className="text-red-500" />
+                                        {/* ชื่อผู้ใช้งาน (Read-only หรือ Edit ได้) */}
+                                        <div className="flex flex-col gap-1.5">
+                                            <label htmlFor="username" className="text-sm font-semibold text-slate-700">
+                                                ชื่อ-นามสกุล<span className="text-red-500">*</span>
+                                            </label>
+                                            <input
+                                                id="fullname"
+                                                name="fullname"
+                                                type="text"
+                                                placeholder="กรอกชื่อผู้ใช้งาน"
+                                                required
+                                                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                                            />
+                                            <ErrorMessage name="fullname" component="div" className="text-red-500" />
+                                        </div>
 
-                        <label>ที่อยู่อีเมลล์</label>
-                        <Field id="email" name="email" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="text" placeholder="กรุณาระบุอีเมลล์แอดเดรส" />
-                        <ErrorMessage name="email" component="div" className="text-red-500" />
+                                        <div className="flex flex-col gap-1.5">
+                                            <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
+                                                หมายเลขโทรศัพท์<span className="text-red-500">*</span>
+                                            </label>
+                                            <div className="relative rounded-lg">
+                                                <input
+                                                    type="tel"
+                                                    id="phone"
+                                                    name="phone"
+                                                    placeholder="0.00"
+                                                    className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                />
+                                                <ErrorMessage name="phone" component="div" className="text-red-500" />
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-1.5">
+                                            <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
+                                                Email<span className="text-red-500">*</span>
+                                            </label>
+                                            <div className="relative rounded-lg">
+                                                <input
+                                                    type="email"
+                                                    id="email"
+                                                    name="email"
+                                                    placeholder="0.00"
+                                                    className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                />
+                                                <ErrorMessage name="email" component="div" className="text-red-500" />
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-1.5">
+                                            <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
+                                                password<span className="text-red-500">*</span>
+                                            </label>
+                                            <div className="relative rounded-lg">
+                                                <input
+                                                    type="password"
+                                                    id="password"
+                                                    name="password"
+                                                    placeholder="0.00"
+                                                    className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                />
+                                                <ErrorMessage name="password" component="div" className="text-red-500" />
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col gap-1.5">
+                                            <label htmlFor="salesAmount" className="text-sm font-semibold text-slate-700">
+                                                confirmpassword<span className="text-red-500">*</span>
+                                            </label>
+                                            <div className="relative rounded-lg">
+                                                <input
+                                                    type="password"
+                                                    id="confirmpassword"
+                                                    name="confirmpassword"
+                                                    placeholder="0.00"
+                                                    className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                />
+                                                <ErrorMessage name="confirmpassword" component="div" className="text-red-500" />
+                                            </div>
+                                        </div>
+                                    </div>
 
-                        <label>รหัสผ่าน</label>
-                        <Field id="password" name="password" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="password" placeholder="กรุณาระบุรหัสผ่าน" />
-                        <ErrorMessage name="password" component="div" className="text-red-500" />
-
-                        <label>ยืนยันรหัสผ่าน</label>
-                        <Field id="confirmpassword" name="confirmpassword" className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3" type="password" placeholder="กรุณาระบุรหัสผ่าน" />
-                        <ErrorMessage name="confirmpassword" component="div" className="text-red-500" />
-
-                        <button
-                            type="submit"
-                            className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600 transition-all active:scale-95 py-2.5 rounded text-white font-medium">
-                            สมัครสมาชิก
-                        </button>
-                        <p className="text-center mt-4">มีบัญชีแล้ว? <a href="/signin" className="text-blue-500 underline">เข้าสู่ระบบ</a></p>
-                    </Form>
-                )}
-            </Formik>
+                                    {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}
+                                    <div className="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                                        <button
+                                            type="button"
+                                            className="w-full sm:w-auto px-5 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium rounded-lg text-sm transition-all text-center"
+                                        >
+                                            ยกเลิก
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                        >
+                                            บันทึกการเปลี่ยนแปลง
+                                        </button>
+                                    </div>
+                                </Form>
+                            )}
+                        </Formik>
+                    </div>
+                </div>
+            </main>
         </div>
     )
 }
