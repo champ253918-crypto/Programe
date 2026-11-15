@@ -10,21 +10,14 @@ export default function Signup() {
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
                 <div className="max-w-4xl mx-auto">
-                    <h1 className="text-3xl font-bold text-slate-800 mb-4">
-                        ข้อมูลบัญชีผู้ใช้งาน
-                    </h1>
-                    <p className="text-slate-600 leading-relaxed mb-6">
-                        นี่คือรายละเอียดข้อมูลบัญชีผู้ใช้งานในระบบ
-                    </p>
-
                     <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 bg-white rounded-2xl shadow-sm border border-slate-200">
                         {/* Header */}
                         <div className="border-b border-slate-200 pb-4 mb-6">
                             <h2 className="text-xl sm:text-2xl font-bold text-slate-800">
-                                อัปเดตข้อมูลระบบ (Update Information)
+                                สมัครสมาชิก
                             </h2>
                             <p className="text-sm text-slate-500 mt-1">
-                                กรอกข้อมูลที่ต้องการแก้ไข แล้วกดบันทึกเพื่ออัปเดตระบบ
+                                สร้างข้อมูลสมาชิกในระบบ
                             </p>
                         </div>
                         <Formik
@@ -145,7 +138,7 @@ export default function Signup() {
                                             type="submit"
                                             className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                         >
-                                            บันทึกการเปลี่ยนแปลง
+                                            สมัครสมาชิก
                                         </button>
                                     </div>
                                 </Form>
