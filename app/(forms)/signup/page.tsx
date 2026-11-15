@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import axios from 'axios';
 export default function Signup() {
     const router = useRouter()
+    const[message,setmessage] = useState("");
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
@@ -38,7 +39,7 @@ export default function Signup() {
                                         return null
                                     })
                                     .then((data) => {
-                                        router.push("/");
+                                        setmessage(data?.data?.message);
                                     })
 
                             }}
@@ -53,7 +54,7 @@ export default function Signup() {
                                             <label htmlFor="username" className="text-sm font-semibold text-slate-700">
                                                 ชื่อ-นามสกุล<span className="text-red-500">*</span>
                                             </label>
-                                            <input
+                                            <Field
                                                 id="fullname"
                                                 name="fullname"
                                                 type="text"
@@ -69,7 +70,7 @@ export default function Signup() {
                                                 หมายเลขโทรศัพท์<span className="text-red-500">*</span>
                                             </label>
                                             <div className="relative rounded-lg">
-                                                <input
+                                                <Field
                                                     type="tel"
                                                     id="phone"
                                                     name="phone"
@@ -84,7 +85,7 @@ export default function Signup() {
                                                 Email<span className="text-red-500">*</span>
                                             </label>
                                             <div className="relative rounded-lg">
-                                                <input
+                                                <Field
                                                     type="email"
                                                     id="email"
                                                     name="email"
@@ -99,7 +100,7 @@ export default function Signup() {
                                                 password<span className="text-red-500">*</span>
                                             </label>
                                             <div className="relative rounded-lg">
-                                                <input
+                                                <Field
                                                     type="password"
                                                     id="password"
                                                     name="password"
@@ -114,7 +115,7 @@ export default function Signup() {
                                                 confirmpassword<span className="text-red-500">*</span>
                                             </label>
                                             <div className="relative rounded-lg">
-                                                <input
+                                                <Field
                                                     type="password"
                                                     id="confirmpassword"
                                                     name="confirmpassword"
@@ -128,6 +129,7 @@ export default function Signup() {
 
                                     {/* Action Buttons (เรียงแนวตั้งในมือถือ / แนวนวนขวาในจอใหญ่) */}
                                     <div className="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                                        <div className='text-green-500'>{message}</div>
                                         <button
                                             type="button"
                                             className="w-full sm:w-auto px-5 py-2.5 border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium rounded-lg text-sm transition-all text-center"
