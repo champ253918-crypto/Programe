@@ -18,6 +18,7 @@ interface AddressType {
 }
 export default function Accountaddress() {
     const [addressData, setAddressData] = useState<AddressType | null>(null);
+    const [addressmessage,setaddressmessage] = useState("");
     const router = useRouter();
 
     // ดึงข้อมูล Address เมื่อ Component โหลด
@@ -25,7 +26,6 @@ export default function Accountaddress() {
         const fetchAddress = async () => {
             try {
                 const res = await axios.get("/api/profile/account/address");
-                // สมมติโครงสร้าง API ตอบกลับมาเป็น { data: { addressLine: ..., ... } }
                 if (!res || !res.data) {
                     router.push("/");
                     return;
@@ -42,7 +42,6 @@ export default function Accountaddress() {
         fetchAddress();
     }, [router]);
 
-    // จัดการการเปลี่ยนแปลงค่าในฟอร์ม (ให้อัปเดตข้อมูลข้างใน State โดยตรง)
     const handlechangefield = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = event.target;
         setAddressData((prev) => prev ? { ...prev, [name]: value } : null);
@@ -55,7 +54,7 @@ export default function Accountaddress() {
             console.log("Data to update:", addressData);
             const res = await axios.post("/api/profile/account/address", addressData);
             console.log("Update success:", res.data);
-            // แจ้งเตือนหรือเปลี่ยนหน้าตามต้องการ
+            setaddressmessage(res?.data);
         } catch (err) {
             if (err instanceof Error) {
                 console.log("Error log :" + err.message);

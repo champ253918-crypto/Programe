@@ -111,26 +111,54 @@ export async function POST(request: NextRequest) {
             }
         })
         if(!findaddress){
-            return NextResponse.json({ message:"ค้นหาข้อมูลผู้ใช้งานไม่พบ" }, { status: 404 });
-        }
-        const updateaddress = await prisma.address.updateMany({
-            data:{
-                addressLine,
-                district,
-                phone,
-                postalCode,
-                province,
-                recipientName,
-                subdistrict,
-            },
-            where:{
-                userId:userdata.userid
+            // ถ้าหาข้อมูลไม่พบ
+            const createaddress = await prisma.address.create({
+                data:{
+                    addressLine,
+                    district,
+                    phone,
+                    postalCode,
+                    province,
+                    recipientName,
+                    subdistrict,
+                    user:{
+                        connect:{
+                            userid:userdata.userid
+                        }
+                    }
+                }
+            })
+            if(!createaddress){
+                return NextResponse.json({ message: "สร้างข้อมูลไม่สำเร็จ" }, { status: 400 });
             }
-        })
-        if(!updateaddress){
-            return NextResponse.json({ message:"อัพเดทข้อมูลไม่สำเร็จ" }, { status: 404 });
+            return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ" }, { status: 200 });
+        }else{
+            const update = await prisma.address.updateMany({
+                data:{
+                    addressLine,
+                    district,
+                    phone,
+                    postalCode,
+                    province,
+                    recipientName,
+                    subdistrict,
+                    user:{
+                        connect:{
+                            userid:userdata.userid
+                        }
+                    }
+                },
+                where:{
+                    user:{
+                        userid:userdata.userid
+                    }
+                }
+            })
+            if(!update){
+                return NextResponse.json({ message: "สร้างข้อมูลไม่สำเร็จ" }, { status: 400 });
+            }
+            return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ" }, { status: 200 });
         }
-        return NextResponse.json({ message:"อัพเดทข้อมูลสำเร็จ"}, { status: 200 });
     } catch (err: unknown) {
         if (err instanceof Error) {
             return NextResponse.json({
