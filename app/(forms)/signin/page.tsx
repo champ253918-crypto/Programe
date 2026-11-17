@@ -37,13 +37,8 @@ export default function Signin() {
                                     })
                                     .then((data) => {
                                         const statususer = data?.data?.userstype_status?.userstatus === "active";
-                                        const inactive = data?.data?.userstype_status?.userstatus === "inactive";
                                         const typeofuser = data?.data?.userstype_status?.usertype === "member"
                                         const typeofadmin = data?.data?.userstype_status?.usertype === "admin"
-                                        if ((typeofuser || typeofadmin) && inactive) {
-                                            // type of user = member
-                                            router.push("/");
-                                        }
                                         if (typeofuser && statususer) {
                                             // type of user = member
                                             router.push("/");
