@@ -83,14 +83,11 @@ export const navigation: NavGroup[] = [
   {
     label: "Dashboard",
     items: [
-      { title: "Default", href: "/dashboard", icon: LayoutDashboard },
-      { title: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-      { title: "CRM", href: "/dashboard/crm", icon: Users },
-      { title: "E-commerce", href: "/dashboard/ecommerce", icon: ShoppingBag },
-      { title: "LMS", href: "/dashboard/lms", icon: GraduationCap },
-      { title: "Management", href: "/dashboard/management", icon: Briefcase },
-      { title: "SaaS", href: "/dashboard/saas", icon: Cloud },
-      { title: "Support Desk", href: "/dashboard/support-desk", icon: Headphones },
+      { title: "หน้าแรกแดรชบอร์ด", href: "/admin/dashboard", icon: LayoutDashboard },
+      { title: "ข้อมูลผู้ใช้งานในระบบ", href: "#", icon: Users },
+      { title: "แท็ก", href: "/dashboard/ecommerce", icon: ShoppingBag },
+      { title: "เนื้อหาหลัก/รองในระบบ", href: "/dashboard/lms", icon: GraduationCap },
+      { title: "หมวดหมู่ในระบบ", href: "/dashboard/management", icon: Briefcase },
     ],
   },
   {
