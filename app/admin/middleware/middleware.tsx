@@ -8,13 +8,13 @@ interface Dataadmin {
     statususer: string
     usertype: string
 }
-export function Middleware() {
-    // router for redirect if user login status isnot admin
+export function useAdminAuth() {
     const router = useRouter();
-    // set data for admin
-    const [dataadmin, setdataadmin] = useState<Dataadmin>();
+    const [dataadmin, setDataadmin] = useState<Dataadmin | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+
     useEffect(() => {
-        const middleware = async () => {
+        const checkAuth = async () => {
             try {
                 const response = await fetch('/api/verifytoken', {
                     method: 'GET',
@@ -22,18 +22,24 @@ export function Middleware() {
                         'Content-Type': 'application/json',
                     },
                 });
-                if (response.ok) {
-                    const data = await response.json();
-                    // set data for admin
-                    setdataadmin(data?.data);
-                } else {
+
+                if (!response.ok) {
                     alert("ขออภัยคุณไม่มีสิทธิ์เข้าถึงหน้านี้");
                     router.replace("/");
+                } else {
+                    const data = await response.json();
+                    setDataadmin(data?.data);
                 }
             } catch (error) {
                 console.log(error);
+                router.replace("/");
+            } finally {
+                setIsLoading(false);
             }
-        }
-        middleware();
-    }, [])
+        };
+
+        checkAuth();
+    }, [router]);
+
+    return { dataadmin, isLoading };
 }
