@@ -92,6 +92,7 @@ export async function POST(request: NextRequest) {
         }
         const findaddress = await prisma.address.findFirst({
             select:{
+                id:true,
                 addressLine:true,
                 district:true,
                 phone:true,
@@ -133,7 +134,7 @@ export async function POST(request: NextRequest) {
             }
             return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ" }, { status: 200 });
         }else{
-            const update = await prisma.address.updateMany({
+            const update = await prisma.address.update({
                 data:{
                     addressLine,
                     district,
@@ -142,22 +143,15 @@ export async function POST(request: NextRequest) {
                     province,
                     recipientName,
                     subdistrict,
-                    user:{
-                        connect:{
-                            userid:userdata.userid
-                        }
-                    }
                 },
                 where:{
-                    user:{
-                        userid:userdata.userid
-                    }
+                    id:findaddress.id
                 }
             })
             if(!update){
-                return NextResponse.json({ message: "สร้างข้อมูลไม่สำเร็จ" }, { status: 400 });
+                return NextResponse.json({ message: "อัพเดทข้อมูลไม่สำเร็จ" }, { status: 400 });
             }
-            return NextResponse.json({ message: "สร้างข้อมูลสำเร็จ" }, { status: 200 });
+            return NextResponse.json({ message: "อัพเดทข้อมูลสำเร็จ" }, { status: 200 });
         }
     } catch (err: unknown) {
         if (err instanceof Error) {
