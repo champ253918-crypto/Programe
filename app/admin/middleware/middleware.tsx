@@ -22,13 +22,12 @@ export function useAdminAuth() {
                         'Content-Type': 'application/json',
                     },
                 });
-
-                if (!response.ok) {
-                    alert("ขออภัยคุณไม่มีสิทธิ์เข้าถึงหน้านี้");
-                    router.replace("/");
-                } else {
+                if (response.ok) {
                     const data = await response.json();
                     setDataadmin(data?.data);
+                } else {
+                    alert("ขออภัยคุณไม่มีสิทธิ์เข้าถึงหน้านี้");
+                    router.replace("/");
                 }
             } catch (error) {
                 console.log(error);

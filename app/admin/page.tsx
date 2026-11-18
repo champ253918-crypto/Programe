@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation'
 export default function Home() {
    const { dataadmin, isLoading } = useAdminAuth();
    if (isLoading) {
-      return <div>กำลังตรวจสอบสิทธิ์...</div>;
+      redirect("/");
+   }else{
+      redirect("/admin/dashboard")
    }
-   redirect("/admin/dashboard");
 }

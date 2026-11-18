@@ -35,7 +35,6 @@ export async function GET(request: NextRequest) {
                 email: user.email
             }
         });
-
         if (usertype?.usertype === "admin" && usertype?.statususer === "active") {
             return NextResponse.json({ 
                 message: "ยินดีต้อนรับแอดมิน", 
