@@ -2,6 +2,7 @@
 
 import { demoUser } from "@/app/admin/config/site";
 import { cn, getInitials } from "@/app/admin/lib/utils";
+import axios from "axios";
 import { ChevronDown, Lock, LogOut, Settings, ShieldCheck, User } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -12,10 +13,36 @@ const menuItems = [
   { label: "Lock Screen", href: "/auth/simple/lock-screen", icon: Lock },
 ];
 
+interface Admindata {
+  fullname:string
+  email:string
+  usertype:string
+  statususer:string
+}
 export function UserMenu() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // set state data admin รอแสดงผลหน้าเว็บสำหรับแอด
+  const[admindata , setadmindata] = useState<Admindata>();
+  
+  useEffect(() => {
+    const getprofile_admin = async () => {
+      await axios.get("/api/admin/account")
+        .catch((err) => {
+          if (err instanceof Error) {
+            console.log("Error log :" + err.message);
+          } else {
+            console.log("Error log :" + err);
+          }
+        })
+        .then((data) => {
+          // res data backend api
+            setadmindata(data?.data)
+        })
+    }
+    getprofile_admin();
+  }, [])
 
   useEffect(() => {
     if (!open) return;
@@ -50,6 +77,7 @@ export function UserMenu() {
         aria-label="Open user menu"
         className="flex h-9 items-center gap-2 rounded-xl border border-border/80 bg-background px-1 shadow-card transition-colors hover:border-primary/30 hover:bg-primary/5 sm:px-2.5"
       >
+        {/* mobile desktop */}
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-teal-500 text-2xs font-bold text-white">
           {getInitials(demoUser.name)}
         </span>
