@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PopupWidget } from "@/components/PopupWidget";
+import { Providers } from "./admin/components/providers";
 
 
 const inter = Kanit({
@@ -25,8 +26,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <body className={inter.className}>
+        <Providers>
           {children}
-          <Footer/>
+        </Providers>
+        <Footer />
       </body>
     </html>
   );
