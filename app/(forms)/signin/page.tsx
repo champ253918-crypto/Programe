@@ -45,7 +45,7 @@ export default function Signin() {
                                         }
                                         if (statususer && typeofadmin) {
                                             // type of user = admin
-                                            router.push("/admin");
+                                            router.push("/admin/dashboard");
                                         }
                                     })
 
