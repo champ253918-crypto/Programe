@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 import PageBreadcrumb from "@/app/admin/components/common/page-breadcrumb";
 import BlankPageContent from "@/app/admin/components/main/pages/blank-page";
 import { Metadata } from "next";
