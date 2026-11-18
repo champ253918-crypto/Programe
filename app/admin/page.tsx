@@ -1,10 +1,7 @@
 "use client"
-
-export default function Admin() {
-    // check api middle for verify usertype for admin
-    return (
-        <div>
-
-        </div>
-    )
+import { redirect } from 'next/navigation';
+export default function Home() {
+ return(
+    <></>
+ )
 }
