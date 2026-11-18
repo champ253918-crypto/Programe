@@ -3,7 +3,7 @@
 import { demoUser } from "@/app/admin/config/site";
 import { cn, getInitials } from "@/app/admin/lib/utils";
 import axios from "axios";
-import { ChevronDown, Lock, LogOut, Settings, ShieldCheck, User } from "lucide-react";
+import { ChevronDown, Lock, LogOut, Settings, ShieldCheck, User,Menu } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -97,6 +97,7 @@ export function UserMenu() {
         aria-label="Open user menu"
         className="flex h-9 items-center gap-2 rounded-xl border border-border/80 bg-background px-1 shadow-card transition-colors hover:border-primary/30 hover:bg-primary/5 sm:px-2.5"
       >
+        <Menu size={20} className="md:hidden"/>
         {/* mobile desktop */}
         <span className="hidden text-left md:block">
           <span className="block text-xs font-semibold leading-none">{admindata?.data.fullname}</span>
