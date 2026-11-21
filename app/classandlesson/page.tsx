@@ -1,84 +1,33 @@
 "use client"
-import { useState } from "react";
-import { ItemclassLesson } from "../data/itemdataclasslesson";
-import Link from "next/link";
 export default function Classlesson() {
-    const [isOpen, setIsOpen] = useState(false);
 
-    const toggleSidebar = () => {
-        setIsOpen(!isOpen);
-    };
     return (
-        <div>
-
-            <header className="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center sticky top-0 z-30 shadow-md">
-                <h1 className="text-xl font-bold">ข้อมูลเนื้อหาในระบบ</h1>
-                <button
-                    onClick={toggleSidebar}
-                    className="text-2xl p-1 focus:outline-none hover:text-slate-300 transition-colors"
-                    aria-label="Toggle navigation"
-                >
-                    ☰
-                </button>
-            </header>
-            {
-                isOpen && (
-                    <div
-                        onClick={toggleSidebar}
-                        className="fixed inset-0 bg-black/50 z-40 md:hidden backdrop-blur-sm transition-opacity"
-                    />
-                )
-            }
-
-            <aside
-                className={`
-                       fixed top-0 left-0 z-50 h-screen w-64 bg-slate-900 text-white p-5 flex flex-col justify-between
-                       transition-transform duration-300 ease-in-out
-                       
-                       /* หน้าจอใหญ่: แสดงค้างไว้ซ้ายสุดเสมอ */
-                       md:translate-x-0 
-                       
-                       /* หน้าจอเล็ก: เลื่อนซ่อน/แสดง ตาม state isOpen */
-                       ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-                       `}
-            >
-                <div>
-                    {/* ส่วนหัว Sidebar */}
-                    <div className="flex justify-between items-center mb-8 pb-4 border-b border-slate-700">
-                        <h2 className="text-xl font-bold tracking-wide">ระบบสร้างเนื้อหาคลาสเรียนหลักและรอง</h2>
-                        {/* ปุ่มปิดในมือถือ */}
-                        <button
-                            onClick={toggleSidebar}
-                            className="md:hidden text-gray-400 hover:text-white text-xl p-1"
-                        >
-                            ✕
-                        </button>
-                    </div>
-
-                    {/* รายการเมนูหลัก */}
-                    <nav className="w-full overflow-y-auto">
-                        <ul className="space-y-2">
-                            {ItemclassLesson.map((item, index) => (
-                                <div key={index}>
-                                    <a
-                                        href={item.link}
-                                        onClick={() => setIsOpen(false)} // ปิดเมนูเมื่อกดเลือกในมือถือ
-                                        className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
-                                    >
-                                        <span className="text-lg">{item.label}</span>
-                                    </a>
-                                    {item.children?.map((items, index) => (
-                                        <li key={index} className="py-2 px-7">
-
-                                            {items.label}
-                                        </li>
-                                    ))}
-                                </div>
-                            ))}
-                        </ul>
-                    </nav>
+        <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+            <main className="flex-1 p-6 md:ml-64">
+                <div className="max-w-4xl mx-auto">
+                    <h1 className="text-3xl font-bold text-slate-800 mb-4">
+                        ข้อมูลภาพรวมของเนื้อหาในระบบ
+                    </h1>
+                    <p className="text-slate-600 leading-relaxed mb-6">
+                        นี่คือรายละเอียดข้อมูลภาพรวมเนื้อหาในระบบ
+                    </p>
                 </div>
-            </aside>
+                <div className="grid gap-4 lg:ml-45 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    {/* card */}
+                    <div className="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+                        <h5 className="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">รายการหลัก เช่น จำนวน 5 หมวดหมู่</h5>
+                        <p className="text-body mb-6">หมวดหมู่ในระบบ</p>
+                    </div>
+                    <div className="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+                        <h5 className="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">รายการย่อยเนื้อหาในระบบ เช่น จำนวนหลัก 5 </h5>
+                        <p className="text-body mb-6">รายการในระบบจำนวนหลัก 5 </p>
+                    </div>
+                    <div className="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+                        <h5 className="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">รายการเนื้อหาย่อยจำนวน เช่น 5</h5>
+                        <p className="text-body mb-6">รายการในระบบจำนวนย่อย 5</p>
+                    </div>
+                </div>
+            </main>
         </div>
     )
 }
