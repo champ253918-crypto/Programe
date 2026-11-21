@@ -1,4 +1,7 @@
 "use client"
+
+import Datatable from "@/components/datatable/datatable"
+
 export default function Classlesson() {
 
     return (
@@ -27,6 +30,7 @@ export default function Classlesson() {
                         <p className="text-body mb-6">รายการในระบบจำนวนย่อย 5</p>
                     </div>
                 </div>
+                <Datatable/>
             </main>
         </div>
     )
