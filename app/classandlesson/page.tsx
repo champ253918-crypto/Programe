@@ -1,6 +1,7 @@
 "use client"
 
 import Datatable from "@/components/datatable/datatable"
+import { Suspense } from "react"
 
 export default function Classlesson() {
 
@@ -30,7 +31,9 @@ export default function Classlesson() {
                         <p className="text-body mb-6">รายการในระบบจำนวนย่อย 5</p>
                     </div>
                 </div>
-                <Datatable/>
+                <Suspense>
+                    <Datatable />
+                </Suspense>
             </main>
         </div>
     )
