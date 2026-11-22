@@ -27,6 +27,8 @@ export default function createlessonlearn() {
     // state file (เก็บตัวไฟล์จริง File หรือ URL เดิมกรณี edit)
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
+    const [message, setmessage] = useState<string | null>(null);
+
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -93,7 +95,12 @@ export default function createlessonlearn() {
                 });
             if (response.ok) {
                 const data = await response.json()
-                console.log(data.imageUrl)
+                setmessage(data.message);
+                formstate.summary = "";
+                formstate.status = "";
+                setreacteditor("");
+                setThumbnailFile("");
+                setThumbnailPreview("");
             }
 
         } catch (err) {
@@ -185,6 +192,7 @@ export default function createlessonlearn() {
                                         )}
                                     </div>
                                 </div>
+                                <div className="text-green-500">{message}</div>
                             </div>
                             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                                 <button
@@ -196,17 +204,17 @@ export default function createlessonlearn() {
                                 {formstate.summary && formstate.status &&
                                     reacteditor && thumbnailFile ?
                                     <button
-                                        type="submit"
-                                        onClick={handlesave}
-                                        className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                    type="submit"
+                                    onClick={handlesave}
+                                    className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                     >
                                         บันทึกเนื้อหาหลัก
                                     </button>
                                     :
                                     <button
-                                        type="submit"
-                                        disabled
-                                        className="w-full sm:w-auto px-6 py-2.5 bg-gray-600 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                    type="submit"
+                                    disabled
+                                    className="w-full sm:w-auto px-6 py-2.5 bg-gray-600 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                     >
                                         <LoadingDots />
                                     </button>

@@ -10,26 +10,26 @@ interface users {
 }
 
 function getImageContentType(file: File): string {
-  if (file.type && file.type.startsWith("image/")) {
-    return file.type;
-  }
+    if (file.type && file.type.startsWith("image/")) {
+        return file.type;
+    }
 
-  const ext = file.name.split(".").pop()?.toLowerCase();
-  switch (ext) {
-    case "jpg":
-    case "jpeg":
-      return "image/jpeg";
-    case "png":
-      return "image/png";
-    case "webp":
-      return "image/webp";
-    case "gif":
-      return "image/gif";
-    case "svg":
-      return "image/svg+xml";
-    default:
-      return "application/octet-stream";
-  }
+    const ext = file.name.split(".").pop()?.toLowerCase();
+    switch (ext) {
+        case "jpg":
+        case "jpeg":
+            return "image/jpeg";
+        case "png":
+            return "image/png";
+        case "webp":
+            return "image/webp";
+        case "gif":
+            return "image/gif";
+        case "svg":
+            return "image/svg+xml";
+        default:
+            return "application/octet-stream";
+    }
 }
 
 export async function POST(request: NextRequest) {
@@ -69,12 +69,30 @@ export async function POST(request: NextRequest) {
             new PutObjectCommand({
                 Bucket: process.env.BUCKET_R2,
                 Key: key,
+                Body: buffer,
                 ContentType: "image/png"
             })
         );
         // ถ้าเปิด Public Access / Custom Domain บน Bucket จะได้ URL รูปไปเก็บใน DB (เช่น thumnailimg_url)
         const imageUrl = `${process.env.ENDPOINT_R2_DEV}/${key}`;
-        console.log(imageUrl);
+
+        const createprivaryclouse = await prisma.corecontent.create({
+            data: {
+                title: summary,
+                detail: content,
+                status: "public",
+                thumnailimg_url: key,
+                users:{
+                    connect:{
+                        email:user.email as string
+                    }
+                },
+            },
+            
+        })
+        if (createprivaryclouse) {
+            return NextResponse.json({ message: "success" }, { status: 200 });
+        }
         return NextResponse.json({
             message: "อัปโหลดรูปภาพสำเร็จ",
             imageUrl,
