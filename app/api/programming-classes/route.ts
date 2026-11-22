@@ -69,11 +69,12 @@ export async function POST(request: NextRequest) {
             new PutObjectCommand({
                 Bucket: process.env.BUCKET_R2,
                 Key: key,
-                ContentType: getImageContentType(thumbnail),
+                ContentType: "image/png"
             })
         );
         // ถ้าเปิด Public Access / Custom Domain บน Bucket จะได้ URL รูปไปเก็บใน DB (เช่น thumnailimg_url)
         const imageUrl = `${process.env.ENDPOINT_R2_DEV}/${key}`;
+        console.log(imageUrl);
         return NextResponse.json({
             message: "อัปโหลดรูปภาพสำเร็จ",
             imageUrl,

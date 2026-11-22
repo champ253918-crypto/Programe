@@ -1,6 +1,6 @@
 "use client"
 import ReactEditor from "@/components/quilljs/quilljs";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 export function LoadingDots({ text = "Loading" }: { text?: string }) {
     return (
@@ -26,6 +26,7 @@ export default function createlessonlearn() {
     const [reacteditor, setreacteditor] = useState<string | null>("");
     // state file (เก็บตัวไฟล์จริง File หรือ URL เดิมกรณี edit)
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
+    const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -55,12 +56,22 @@ export default function createlessonlearn() {
 
         if (target === "thumbnail") {
             setThumbnailFile(selectedFile);
+            setThumbnailPreview((prev) => {
+                if (prev) URL.revokeObjectURL(prev);
+                return URL.createObjectURL(selectedFile);
+            });
         }
 
         // รีเซ็ตค่า input เพื่อให้เลือกไฟล์เดิมซ้ำได้
         event.target.value = "";
     };
-
+    useEffect(() => {
+        return () => {
+            if (thumbnailPreview) {
+                URL.revokeObjectURL(thumbnailPreview);
+            }
+        };
+    }, [thumbnailPreview]);
     // button submit ส่งฟอร์ม
     const handlesave = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
@@ -80,11 +91,11 @@ export default function createlessonlearn() {
                     method: "POST",
                     body: formData
                 });
-            if(response.ok){
+            if (response.ok) {
                 const data = await response.json()
-                console.log(data.message)
+                console.log(data.imageUrl)
             }
-            
+
         } catch (err) {
             if (err instanceof Error) {
                 console.log(err.message);
@@ -165,6 +176,13 @@ export default function createlessonlearn() {
                                             onChange={(e) => handlechangefile(e, "thumbnail")}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                         />
+                                        {thumbnailPreview && (
+                                            <img
+                                                src={thumbnailPreview}
+                                                alt="Object Preview"
+                                                className="max-h-48 w-auto rounded border object-contain"
+                                            />
+                                        )}
                                     </div>
                                 </div>
                             </div>
