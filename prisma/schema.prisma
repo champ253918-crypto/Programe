@@ -77,7 +77,6 @@ model corecontent {
   id              Int        @id @default(autoincrement())
   title           String     @unique
   detail          String
-  video_url       String
   thumnailimg_url String
   status          corestatus @default(public)
   created_at      DateTime   @default(now())

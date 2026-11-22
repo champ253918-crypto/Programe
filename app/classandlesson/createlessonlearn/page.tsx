@@ -13,7 +13,6 @@ export default function createlessonlearn() {
     const [reacteditor, setreacteditor] = useState<string | null>("");
     // state file (เก็บตัวไฟล์จริง File หรือ URL เดิมกรณี edit)
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
-    const [videoFile, setVideoFile] = useState<File | string | null>(null);
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -43,8 +42,6 @@ export default function createlessonlearn() {
 
         if (target === "thumbnail") {
             setThumbnailFile(selectedFile);
-        } else if (target === "video") {
-            setVideoFile(selectedFile);
         }
 
         // รีเซ็ตค่า input เพื่อให้เลือกไฟล์เดิมซ้ำได้
@@ -63,11 +60,6 @@ export default function createlessonlearn() {
         if (thumbnailFile instanceof File) {
             formData.append("thumbnail", thumbnailFile);
         }
-
-        if (videoFile instanceof File) {
-            formData.append("video", videoFile);
-        }
-
         // ตัวอย่างการยิง API
         // await fetch("/api/posts", { method: "POST", body: formData });
     };
@@ -142,23 +134,6 @@ export default function createlessonlearn() {
                                             accept='image/*'
                                             placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
                                             onChange={(e) => handlechangefile(e, "thumbnail")}
-                                            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
-                                    <div>
-                                        <label htmlFor="vdofile" className="text-sm font-semibold text-slate-700">
-                                            เลือกไฟล์วีดีโอเนื้อหา<span className="text-red-500">*</span>
-                                        </label>
-                                        <input
-                                            type="file"
-                                            id="vdofile"
-                                            name="vdofile"
-                                            accept="video/*"
-                                            onChange={(e) => handlechangefile(e, "video")}
-                                            placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
-
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                         />
                                     </div>
