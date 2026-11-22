@@ -46,14 +46,14 @@ const formats = [
 
 const ReactEditor = ({ value, onChange }: QuillEditorProps) => {
   return (
-    <div className="max-w-[1000px] mx-auto mt-10">
+    <div className="max-w-[1000px] mx-auto">
       <ReactQuill
         theme="snow"
         modules={modules}
         formats={formats}
         value={value} 
         onChange={onChange}
-        placeholder="Write something awesome..."
+        placeholder="กรุณาระบุรายละเอียดเนื้อหาหลัก"
       />
     </div>
   );
