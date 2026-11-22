@@ -2,6 +2,19 @@
 import ReactEditor from "@/components/quilljs/quilljs";
 import React, { useState } from "react";
 
+export function LoadingDots({ text = "Loading" }: { text?: string }) {
+    return (
+        <span className="inline-flex items-baseline">
+            <span>{text}</span>
+            <span className="inline-flex w-6">
+                <span className="animate-bounce [animation-delay:-0.3s]">.</span>
+                <span className="animate-bounce [animation-delay:-0.15s]">.</span>
+                <span className="animate-bounce">.</span>
+            </span>
+        </span>
+    );
+}
+
 interface FormState {
     summary: string;
     status: string;
@@ -58,12 +71,28 @@ export default function createlessonlearn() {
         formData.append("content", reacteditor ?? "");
 
         if (thumbnailFile instanceof File) {
-            formData.append("thumbnail", thumbnailFile);
+            formData.append("filethumnail", thumbnailFile);
         }
         // ตัวอย่างการยิง API
-        // await fetch("/api/posts", { method: "POST", body: formData });
+        try {
+            const response = await fetch("/api/programming-classes",
+                {
+                    method: "POST",
+                    body: formData
+                });
+            if(response.ok){
+                const data = await response.json()
+                console.log(data.message)
+            }
+            
+        } catch (err) {
+            if (err instanceof Error) {
+                console.log(err.message);
+            } else {
+                console.log(err);
+            }
+        }
     };
-    
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
@@ -146,13 +175,25 @@ export default function createlessonlearn() {
                                 >
                                     ยกเลิก
                                 </button>
-                                <button
-                                    type="submit"
-                                    onClick={handlesave}
-                                    className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
-                                >
-                                    บันทึกเนื้อหาหลัก
-                                </button>
+                                {formstate.summary && formstate.status &&
+                                    reacteditor && thumbnailFile ?
+                                    <button
+                                        type="submit"
+                                        onClick={handlesave}
+                                        className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                    >
+                                        บันทึกเนื้อหาหลัก
+                                    </button>
+                                    :
+                                    <button
+                                        type="submit"
+                                        disabled
+                                        className="w-full sm:w-auto px-6 py-2.5 bg-gray-600 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                    >
+                                        <LoadingDots />
+                                    </button>
+                                }
+
                             </div>
                         </form>
                     </div>
