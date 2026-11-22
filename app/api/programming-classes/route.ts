@@ -75,20 +75,19 @@ export async function POST(request: NextRequest) {
         );
         // ถ้าเปิด Public Access / Custom Domain บน Bucket จะได้ URL รูปไปเก็บใน DB (เช่น thumnailimg_url)
         const imageUrl = `${process.env.ENDPOINT_R2_DEV}/${key}`;
-
         const createprivaryclouse = await prisma.corecontent.create({
             data: {
                 title: summary,
                 detail: content,
-                status: "public",
-                thumnailimg_url: key,
-                users:{
-                    connect:{
-                        email:user.email as string
+                status:status,
+                    thumnailimg_url: key,
+                users: {
+                    connect: {
+                        email: user.email as string
                     }
                 },
             },
-            
+
         })
         if (createprivaryclouse) {
             return NextResponse.json({ message: "success" }, { status: 200 });

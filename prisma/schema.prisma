@@ -67,18 +67,12 @@ model Address {
   updatedAt DateTime @updatedAt
 }
 
-enum corestatus {
-  public
-  private
-  draft // แก้จาก drafe เป็น draft
-}
-
 model corecontent {
   id              Int        @id @default(autoincrement())
   title           String     @unique
   detail          String
   thumnailimg_url String
-  status          corestatus 
+  status          String 
   catagory        String
   created_at      DateTime   @default(now())
   updated_at      DateTime   @updatedAt
@@ -95,7 +89,6 @@ model secondarycontent {
   title           String     @unique
   detail          String
   thumnailimg_url String
-  status          corestatus @default(public)
   created_at      DateTime   @default(now())
   updated_at      DateTime   @updatedAt
   deleted_at      DateTime?
