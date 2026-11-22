@@ -126,7 +126,7 @@ export async function GET(request: NextRequest) {
                 usersId:userdata.userid
             }
         })
-        return NextResponse.json({ message: clousedata }, { status: 500 });
+        return NextResponse.json({ data: clousedata }, { status: 200 });
     } catch (err: unknown) {
         console.error(err);
         const message =
