@@ -3,34 +3,54 @@ import ReactEditor from "@/components/quilljs/quilljs";
 import React, { useState } from "react";
 
 interface formstate {
-    summary:string
-    status:string
-    vdourl:string
+    summary: string
+    status: string
 }
-
 
 export default function createlessonlearn() {
     // state editor
-    const[reacteditor,setreacteditor] = useState<string | null>("");
-    const[formstate,setformstate] = useState<formstate>({
-        summary:"",
-        status:"",
-        vdourl:""
+    const [reacteditor, setreacteditor] = useState<string | null>("");
+    // state file
+    const [filetthumnail, setthumnail] = useState<File[] | string>([]);
+    // state file
+    const [vdofile, setfilevdourl] = useState<File[] | string>([]);
+    // state form
+    const [formstate, setformstate] = useState<formstate>({
+        summary: "",
+        status: "",
     });
-    // set value onchange
-    const handlechange = (event:string) =>{
+    // set value onchange for editor
+    const handlechange = (event: string) => {
         setreacteditor(event)
     }
-    // set value onchange formstate
-    const handlechangeform = (event:React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>{
+    // set value onchange for formstate
+    const handlechangeform = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = event.target;
         setformstate((prev) => ({ ...prev, [name]: value }));
     }
 
-    // button submit
-    const handlesave = (event: React.MouseEvent<HTMLButtonElement>) =>{
+    const handlechangefile = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files;
+        if (file && file.length) {
+            const selectedFile = file[0];
+            console.log("ชื่อไฟล์:", selectedFile.name);
+            console.log("ขนาดไฟล์ (bytes):", selectedFile.size);
+            console.log("ประเภทไฟล์:", selectedFile.type);
+
+            // ตัวอย่าง: เตรียมส่งเข้า FormData
+            const formData = new FormData();
+            formData.append("file", selectedFile);
+
+            setthumnail(selectedFile.name)
+            setfilevdourl(selectedFile.name);
+            // รีเซ็ตค่า input เพื่อให้เลือกไฟล์เดิมซ้ำได้ในครั้งถัดไป
+            event.target.value = "";
+        }
+    }
+    // button submit ส่งฟอร์ม
+    const handlesave = (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        console.log(formstate);
+        
     }
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
@@ -71,8 +91,8 @@ export default function createlessonlearn() {
                                         detail<span className="text-red-500">*</span>
                                     </label>
                                     <ReactEditor
-                                    onChange={handlechange}
-                                    value={reacteditor || ""}
+                                        onChange={handlechange}
+                                        value={reacteditor || ""}
                                     />
                                 </div>
                                 <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
@@ -81,10 +101,10 @@ export default function createlessonlearn() {
                                             สถานะของเนื้อหาหลัก<span className="text-red-500">*</span>
                                         </label>
                                         <select id="countries"
-                                        name="status" 
-                                        value={formstate.status}
-                                        onChange={handlechangeform}
-                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                            name="status"
+                                            value={formstate.status}
+                                            onChange={handlechangeform}
+                                            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                                             <option>ระบุสถานะโพส</option>
                                             <option value="public">public</option>
                                             <option value="private">private</option>
@@ -92,30 +112,33 @@ export default function createlessonlearn() {
                                         </select>
                                     </div>
                                     <div>
-                                        <label htmlFor="summary" className="text-sm font-semibold text-slate-700">
+                                        <label htmlFor="filethumnail" className="text-sm font-semibold text-slate-700">
                                             เลือกไฟล์รูปภาพหน้าปกเนื้อหา<span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="file"
-                                            id="summary"
-                                            name="summary"
+                                            id="filethumnail"
+                                            name="filethumnail"
+                                            accept='image/*'
                                             placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
-                                            required
+                                            onChange={handlechangefile}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                         />
                                     </div>
                                 </div>
                                 <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1">
                                     <div>
-                                        <label htmlFor="detail" className="text-sm font-semibold text-slate-700">
+                                        <label htmlFor="vdofile" className="text-sm font-semibold text-slate-700">
                                             เลือกไฟล์วีดีโอเนื้อหา<span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="file"
-                                            id="summary"
-                                            name="summary"
+                                            id="vdofile"
+                                            name="vdofile"
+                                            accept="video/*"
+                                            onChange={handlechangefile}
                                             placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
-                                            required
+
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                         />
                                     </div>
