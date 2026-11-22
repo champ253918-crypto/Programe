@@ -78,7 +78,8 @@ model corecontent {
   title           String     @unique
   detail          String
   thumnailimg_url String
-  status          corestatus @default(public)
+  status          corestatus 
+  catagory        String
   created_at      DateTime   @default(now())
   updated_at      DateTime   @updatedAt
   deleted_at      DateTime?
@@ -93,7 +94,6 @@ model secondarycontent {
   id              Int        @id @default(autoincrement())
   title           String     @unique
   detail          String
-  video_url       String
   thumnailimg_url String
   status          corestatus @default(public)
   created_at      DateTime   @default(now())
