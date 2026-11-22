@@ -18,6 +18,7 @@ export function LoadingDots({ text = "Loading" }: { text?: string }) {
 interface FormState {
     summary: string;
     status: string;
+    catagory: string
 }
 
 type FileTarget = "thumbnail" | "video";
@@ -33,6 +34,7 @@ export default function createlessonlearn() {
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
         status: "",
+        catagory: ""
     });
 
     const handlechange = (event: string) => {
@@ -82,6 +84,7 @@ export default function createlessonlearn() {
         formData.append("summary", formstate.summary);
         formData.append("status", formstate.status);
         formData.append("content", reacteditor ?? "");
+        formData.append("catagory", formstate.catagory ?? "");
 
         if (thumbnailFile instanceof File) {
             formData.append("filethumnail", thumbnailFile);
@@ -154,7 +157,7 @@ export default function createlessonlearn() {
                                         value={reacteditor || ""}
                                     />
                                 </div>
-                                <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+                                <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3">
                                     <div>
                                         <label htmlFor="detail" className="text-sm font-semibold text-slate-700">
                                             สถานะของเนื้อหาหลัก<span className="text-red-500">*</span>
@@ -168,6 +171,25 @@ export default function createlessonlearn() {
                                             <option value="public">public</option>
                                             <option value="private">private</option>
                                             <option value="draft">draft</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label htmlFor="catagory" className="text-sm font-semibold text-slate-700">
+                                            หมวดหมู่<span className="text-red-500">*</span>
+                                        </label>
+                                        <select id="catagory"
+                                            name="catagory"
+                                            value={formstate.catagory}
+                                            onChange={handlechangeform}
+                                            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                            <option>ระบุหมวดหมู่เนื้อหา</option>
+                                            <option value="ภาษา PHP">ภาษา PHP</option>
+                                            <option value="ภาษา HTML">ภาษา HTML</option>
+                                            <option value="ภาษา CSS">ภาษา CSS</option>
+                                            <option value="ภาษา SQL">ภาษา SQL</option>
+                                            <option value="ภาษา NO SQL">ภาษา NO SQL</option>
+                                            <option value="ภาษาJavascript/Typescript">ภาษาJavascript/Typescript</option>
+                                            <option value="ภาษาKotlin">ภาษาKotlin</option>
                                         </select>
                                     </div>
                                     <div>

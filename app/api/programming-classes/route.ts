@@ -8,30 +8,6 @@ interface users {
     fullname: string | unknown
     email: string | unknown
 }
-
-function getImageContentType(file: File): string {
-    if (file.type && file.type.startsWith("image/")) {
-        return file.type;
-    }
-
-    const ext = file.name.split(".").pop()?.toLowerCase();
-    switch (ext) {
-        case "jpg":
-        case "jpeg":
-            return "image/jpeg";
-        case "png":
-            return "image/png";
-        case "webp":
-            return "image/webp";
-        case "gif":
-            return "image/gif";
-        case "svg":
-            return "image/svg+xml";
-        default:
-            return "application/octet-stream";
-    }
-}
-
 export async function POST(request: NextRequest) {
     try {
         // verify token
@@ -46,6 +22,7 @@ export async function POST(request: NextRequest) {
         const summary = formData.get("summary")?.toString().trim() ?? "";
         const status = formData.get("status")?.toString().trim() ?? "";
         const content = formData.get("content")?.toString() ?? "";
+        const catagory = formData.get("catagory")?.toString() ?? "";
         // จะเหลือตัวนี้ที่ต้องอัพขึ้น cloudflare
         const thumbnail = formData.get("filethumnail");
         if (!summary || !status || !content || !thumbnail) {
@@ -79,15 +56,15 @@ export async function POST(request: NextRequest) {
             data: {
                 title: summary,
                 detail: content,
-                status:status,
-                    thumnailimg_url: key,
+                status: status as string,
+                catagory:catagory,
+                thumnailimg_url: key,
                 users: {
                     connect: {
                         email: user.email as string
                     }
                 },
             },
-
         })
         if (createprivaryclouse) {
             return NextResponse.json({ message: "success" }, { status: 200 });
