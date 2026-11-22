@@ -192,8 +192,8 @@ export default function createlessonlearn() {
                                         )}
                                     </div>
                                 </div>
-                                <div className="text-green-500">{message}</div>
                             </div>
+                            <div className="text-green-500">{message}</div>
                             <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
                                 <button
                                     type="button"
@@ -204,18 +204,19 @@ export default function createlessonlearn() {
                                 {formstate.summary && formstate.status &&
                                     reacteditor && thumbnailFile ?
                                     <button
-                                    type="submit"
-                                    onClick={handlesave}
-                                    className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                        type="submit"
+                                        onClick={handlesave}
+                                        className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                     >
                                         บันทึกเนื้อหาหลัก
                                     </button>
                                     :
                                     <button
-                                    type="submit"
-                                    disabled
-                                    className="w-full sm:w-auto px-6 py-2.5 bg-gray-600 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
+                                        type="submit"
+                                        disabled
+                                        className="w-full sm:w-auto px-6 py-2.5 bg-gray-600 text-white font-medium rounded-lg text-sm shadow-sm transition-all text-center"
                                     >
+
                                         <LoadingDots />
                                     </button>
                                 }
