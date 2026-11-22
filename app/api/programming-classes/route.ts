@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
                 title: summary,
                 detail: content,
                 status: status as string,
-                catagory:catagory,
+                catagory: catagory,
                 thumnailimg_url: key,
                 users: {
                     connect: {
@@ -75,11 +75,67 @@ export async function POST(request: NextRequest) {
         });
 
     } catch (err: unknown) {
-        if (err instanceof Error) {
-            console.log(err.message);
-            return NextResponse.json(err.message, { status: 500 });
-        }
-        return NextResponse.json({ message: "" }, { status: 200 });
+        console.error(err);
 
+        const message =
+            err instanceof Error
+                ? err.message
+                : typeof err === "string"
+                    ? err
+                    : "Internal Server Error";
+
+        return NextResponse.json({ error: message }, { status: 500 });
+    }
+}
+
+// get
+export async function GET(request: NextRequest) {
+    try {
+        // verify token
+        const cookie = await request.cookies.get("auth");
+        if (cookie === null) {
+            return NextResponse.json({
+                message: "ไม่พบโทเค่น กรุณาล็อกอิน"
+            }, { status: 404 })
+        }
+        const user: users = jwtDecode(cookie?.value as string)
+
+        const userdata = await prisma.users.findFirst({
+            select: {
+                userid: true,
+                email: true
+            },
+            where: {
+                email: user.email as string
+            }
+        })
+        if (!userdata) {
+            return NextResponse.json({ message: "ไม่พบข้อมูลผู้ใช้งาน" }, { status: 404 });
+        }
+        const clousedata = await prisma.corecontent.findMany({
+            select: {
+                title: true,
+                detail: true,
+                status: true,
+                catagory: true,
+                created_at: true,
+                updated_at: true,
+                usersId:true
+            },
+            where:{
+                usersId:userdata.userid
+            }
+        })
+        return NextResponse.json({ message: clousedata }, { status: 500 });
+    } catch (err: unknown) {
+        console.error(err);
+        const message =
+            err instanceof Error
+                ? err.message
+                : typeof err === "string"
+                    ? err
+                    : "Internal Server Error";
+
+        return NextResponse.json({ error: message }, { status: 500 });
     }
 }
