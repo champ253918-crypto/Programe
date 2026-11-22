@@ -22,7 +22,6 @@ const modules = {
     [{ list: "ordered" }, { list: "bullet" }],
     [{ align: [] }],
     [{ size: ["small", false, "large", "huge"] }],
-    ["link", "image"],
   ],
 };
 
@@ -41,7 +40,6 @@ const formats = [
   "align",
   "size",
   "link",
-  "image",
 ];
 
 const ReactEditor = ({ value, onChange }: QuillEditorProps) => {
