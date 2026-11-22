@@ -2,56 +2,76 @@
 import ReactEditor from "@/components/quilljs/quilljs";
 import React, { useState } from "react";
 
-interface formstate {
-    summary: string
-    status: string
+interface FormState {
+    summary: string;
+    status: string;
 }
 
+type FileTarget = "thumbnail" | "video";
+
 export default function createlessonlearn() {
-    // state editor
     const [reacteditor, setreacteditor] = useState<string | null>("");
-    // state file
-    const [filetthumnail, setthumnail] = useState<File[] | string>([]);
-    // state file
-    const [vdofile, setfilevdourl] = useState<File[] | string>([]);
+    // state file (เก็บตัวไฟล์จริง File หรือ URL เดิมกรณี edit)
+    const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
+    const [videoFile, setVideoFile] = useState<File | string | null>(null);
     // state form
-    const [formstate, setformstate] = useState<formstate>({
+    const [formstate, setformstate] = useState<FormState>({
         summary: "",
         status: "",
     });
-    // set value onchange for editor
+
     const handlechange = (event: string) => {
-        setreacteditor(event)
-    }
-    // set value onchange for formstate
-    const handlechangeform = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        setreacteditor(event);
+    };
+
+    const handlechangeform = (
+        event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    ) => {
         const { name, value } = event.target;
         setformstate((prev) => ({ ...prev, [name]: value }));
-    }
+    };
 
-    const handlechangefile = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files;
-        if (file && file.length) {
-            const selectedFile = file[0];
-            console.log("ชื่อไฟล์:", selectedFile.name);
-            console.log("ขนาดไฟล์ (bytes):", selectedFile.size);
-            console.log("ประเภทไฟล์:", selectedFile.type);
+    // แยก target ว่าไฟล์นี้เป็นของ thumbnail หรือ video
+    const handlechangefile = (
+        event: React.ChangeEvent<HTMLInputElement>,
+        target: FileTarget
+    ) => {
+        const files = event.target.files;
+        if (!files || files.length === 0) return;
 
-            // ตัวอย่าง: เตรียมส่งเข้า FormData
-            const formData = new FormData();
-            formData.append("file", selectedFile);
+        const selectedFile = files[0];
 
-            setthumnail(selectedFile.name)
-            setfilevdourl(selectedFile.name);
-            // รีเซ็ตค่า input เพื่อให้เลือกไฟล์เดิมซ้ำได้ในครั้งถัดไป
-            event.target.value = "";
+        if (target === "thumbnail") {
+            setThumbnailFile(selectedFile);
+        } else if (target === "video") {
+            setVideoFile(selectedFile);
         }
-    }
+
+        // รีเซ็ตค่า input เพื่อให้เลือกไฟล์เดิมซ้ำได้
+        event.target.value = "";
+    };
+
     // button submit ส่งฟอร์ม
-    const handlesave = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const handlesave = async (event: React.MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        
-    }
+
+        const formData = new FormData();
+        formData.append("summary", formstate.summary);
+        formData.append("status", formstate.status);
+        formData.append("content", reacteditor ?? "");
+
+        if (thumbnailFile instanceof File) {
+            formData.append("thumbnail", thumbnailFile);
+        }
+
+        if (videoFile instanceof File) {
+            formData.append("video", videoFile);
+        }
+
+        // ตัวอย่างการยิง API
+        // await fetch("/api/posts", { method: "POST", body: formData });
+    };
+    
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
@@ -121,7 +141,7 @@ export default function createlessonlearn() {
                                             name="filethumnail"
                                             accept='image/*'
                                             placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
-                                            onChange={handlechangefile}
+                                            onChange={(e) => handlechangefile(e, "thumbnail")}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                                         />
                                     </div>
@@ -136,7 +156,7 @@ export default function createlessonlearn() {
                                             id="vdofile"
                                             name="vdofile"
                                             accept="video/*"
-                                            onChange={handlechangefile}
+                                            onChange={(e) => handlechangefile(e, "video")}
                                             placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
 
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
