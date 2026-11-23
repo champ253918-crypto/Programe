@@ -40,7 +40,7 @@ export default function Datatable() {
 
     const columns = useMemo(() => [
         {
-            accessorKey: 'no',
+            accessorKey: 'id',
             header: 'ลำดับ',
         },
         {

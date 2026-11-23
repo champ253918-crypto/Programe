@@ -114,6 +114,7 @@ export async function GET(request: NextRequest) {
         }
         const clousedata = await prisma.corecontent.findMany({
             select: {
+                id:true,
                 title: true,
                 detail: true,
                 status: true,
