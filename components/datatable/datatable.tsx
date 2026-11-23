@@ -7,13 +7,13 @@ import {
     flexRender,
 } from '@tanstack/react-table';
 import Link from 'next/link';
-import axios from 'axios';
-import { ok } from 'assert';
-import { da } from 'date-fns/locale';
+
 
 export default function Datatable() {
+    const [data, setdata] = useState([]);
+    const [sort, setsort] = useState(1);
     useEffect(() => {
-        async function clouseprogramm(){
+        async function clouseprogramm() {
             try {
                 const response = await fetch("/api/programming-classes", {
                     method: "GET",
@@ -21,9 +21,10 @@ export default function Datatable() {
                         "content-type": "application-json"
                     }
                 })
-                if(response.ok){
+                if (response.ok) {
                     const data = await response.json();
-                    console.log(data.data);
+                    setdata(data.data)
+
                 }
 
             } catch (err) {
@@ -36,33 +37,27 @@ export default function Datatable() {
         }
         clouseprogramm();
     }, [])
-    const [data] = useState([
-        { id: 1, name: 'John Doe', email: 'john@example.com', age: 28, city: 'New York' },
-        { id: 2, name: 'Jane Smith', email: 'jane@example.com', age: 32, city: 'London' },
-        { id: 3, name: 'Bob Johnson', email: 'bob@example.com', age: 45, city: 'Paris' },
-        { id: 4, name: 'Alice Williams', email: 'alice@example.com', age: 29, city: 'Tokyo' }
-    ]);
 
     const columns = useMemo(() => [
         {
-            accessorKey: 'id',
-            header: 'ID',
+            accessorKey: 'no',
+            header: 'ลำดับ',
         },
         {
-            accessorKey: 'name',
-            header: 'Name',
+            accessorKey: 'title',
+            header: 'หัวข้อ',
         },
         {
-            accessorKey: 'email',
-            header: 'Email',
+            accessorKey: 'catagory',
+            header: 'หมวดหมู่',
         },
         {
-            accessorKey: 'age',
-            header: 'Age',
+            accessorKey: 'status',
+            header: 'สถานะ',
         },
         {
-            accessorKey: 'city',
-            header: 'City',
+            accessorKey: 'created_at',
+            header: 'สร้างเมื่อ',
         },
     ], []);
 
@@ -74,7 +69,7 @@ export default function Datatable() {
     });
 
 
-    
+
     return (
         <div className="md:ml-39 flex flex-col gap-4">
             <div id="tb-people" className="bg-neutral-100 px-2 py-4 md:px-1 md:py-4 dark:bg-neutral-950">
