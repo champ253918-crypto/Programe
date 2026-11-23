@@ -124,7 +124,8 @@ export async function GET(request: NextRequest) {
                 usersId:true
             },
             where:{
-                usersId:userdata.userid
+                usersId:userdata.userid,
+                status:"public"
             }
         })
         return NextResponse.json({ data: clousedata }, { status: 200 });
