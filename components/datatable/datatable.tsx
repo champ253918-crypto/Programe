@@ -5,13 +5,19 @@ import {
     getCoreRowModel,
     getSortedRowModel,
     flexRender,
+    SortingState,
+    PaginationState
 } from '@tanstack/react-table';
 import Link from 'next/link';
 
 
 export default function Datatable() {
     const [data, setdata] = useState([]);
-    const [sort, setsort] = useState(1);
+    const [sorting, setSorting] = useState<SortingState>([]);
+    const [pagination, setPagination] = useState<PaginationState>({
+        pageIndex: 0, // เริ่มต้นที่หน้า 0 (หน้าแรก)
+        pageSize: 10, // แสดง 10 แถวต่อหน้า
+    });
     useEffect(() => {
         async function clouseprogramm() {
             try {
@@ -64,8 +70,14 @@ export default function Datatable() {
     const table = useReactTable({
         data,
         columns,
+        state: {
+            sorting,
+            pagination,
+        },
+        onSortingChange: setSorting,
+        onPaginationChange: setPagination,
         getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
+        getSortedRowModel: getSortedRowModel(),         // เปิดใช้งาน Client Sorting
     });
 
 
@@ -89,12 +101,16 @@ export default function Datatable() {
                         <table className="w-full text-sm text-left rtl:text-right text-body whitespace-nowrap">
                             <thead className="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
                                 {table.getHeaderGroups().map((headerGroup) => (
-                                    <tr key={headerGroup.id} className="px-4 py-3 text-center  md:px-6 font-medium">
+                                    <tr key={headerGroup.id}
+                                        className="px-4 py-3 text-center  md:px-6 font-medium">
                                         {headerGroup.headers.map((header) => (
-                                            <th key={header.id} className='text-xl'>
+                                            <th key={header.id}
+                                                onClick={header.column.getToggleSortingHandler()}
+                                                className='text-xl'>
                                                 {header.isPlaceholder
                                                     ? null
                                                     : flexRender(header.column.columnDef.header, header.getContext())}
+                                                {{ asc: ' 🔼', desc: ' 🔽' }[header.column.getIsSorted() as string] ?? null}
                                             </th>
                                         ))}
                                     </tr>
@@ -115,6 +131,45 @@ export default function Datatable() {
                                 ))}
                             </tbody>
                         </table>
+
+                        <div className="mt-4 flex items-center justify-between border-t border-gray-200 pt-4">
+                            {/* ข้อความแสดงหน้าปัจจุบัน */}
+                            <span className="text-sm text-gray-600">
+                                หน้า{" "}
+                                <span className="font-semibold text-gray-900">
+                                    {table.getState().pagination.pageIndex + 1}
+                                </span>{" "}
+                                จาก{" "}
+                                <span className="font-semibold text-gray-900">
+                                    {table.getPageCount()}
+                                </span>
+                            </span>
+
+                            {/* กลุ่มปุ่มกด */}
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={() => table.previousPage()}
+                                    disabled={!table.getCanPreviousPage()}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
+                                >
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                                    </svg>
+                                    ก่อนหน้า
+                                </button>
+
+                                <button
+                                    onClick={() => table.nextPage()}
+                                    disabled={!table.getCanNextPage()}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
+                                >
+                                    ถัดไป
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-neutral-200 px-4 py-3 text-sm sm:px-5 dark:border-neutral-800">
                         <p className="text-neutral-600 dark:text-neutral-400">Showing <span className="font-medium text-neutral-950 tabular-nums dark:text-neutral-50">6</span> of <span className="font-medium text-neutral-950 tabular-nums dark:text-neutral-50">48</span> payouts</p>
