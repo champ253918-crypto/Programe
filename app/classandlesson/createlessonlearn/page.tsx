@@ -183,13 +183,13 @@ export default function createlessonlearn() {
                                             onChange={handlechangeform}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                                             <option>ระบุหมวดหมู่เนื้อหา</option>
-                                            <option value="ภาษา PHP">ภาษา PHP</option>
-                                            <option value="ภาษา HTML">ภาษา HTML</option>
-                                            <option value="ภาษา CSS">ภาษา CSS</option>
-                                            <option value="ภาษา SQL">ภาษา SQL</option>
-                                            <option value="ภาษา NO SQL">ภาษา NO SQL</option>
-                                            <option value="ภาษาJavascript/Typescript">ภาษาJavascript/Typescript</option>
-                                            <option value="ภาษาKotlin">ภาษาKotlin</option>
+                                            <option value="PHP">PHP</option>
+                                            <option value="HTML">HTML</option>
+                                            <option value="CSS">CSS</option>
+                                            <option value="SQL">SQL</option>
+                                            <option value="NO SQL">NO SQL</option>
+                                            <option value="Javascript/Typescript">Javascript/Typescript</option>
+                                            <option value="Kotlin">Kotlin</option>
                                         </select>
                                     </div>
                                     <div>
