@@ -28,7 +28,7 @@ export default function Datatable() {
     useEffect(() => {
         async function clouseprogramm() {
             try {
-                const response = await fetch("/api/programming-classes", {
+                const response = await fetch("/api/courses", {
                     method: "GET",
                     headers: {
                         "content-type": "application-json"

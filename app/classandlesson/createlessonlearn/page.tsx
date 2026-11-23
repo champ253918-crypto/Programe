@@ -91,7 +91,7 @@ export default function createlessonlearn() {
         }
         // ตัวอย่างการยิง API
         try {
-            const response = await fetch("/api/programming-classes",
+            const response = await fetch("/api/courses",
                 {
                     method: "POST",
                     body: formData
