@@ -1,5 +1,6 @@
 "use client"
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import { toSlug } from '../toslug/toslug';
 import {
     useReactTable,
     getCoreRowModel,
@@ -9,10 +10,16 @@ import {
     PaginationState
 } from '@tanstack/react-table';
 import Link from 'next/link';
-
+interface ProgrammingClass {
+    id: number | string;
+    title: string;
+    catagory: string;
+    status: string;
+    created_at: string;
+}
 
 export default function Datatable() {
-    const [data, setdata] = useState([]);
+    const [data, setdata] = useState<ProgrammingClass[]>([]);
     const [sorting, setSorting] = useState<SortingState>([]);
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0, // เริ่มต้นที่หน้า 0 (หน้าแรก)
@@ -122,7 +129,7 @@ export default function Datatable() {
                                     <tr key={row.id} className="bg-neutral-primary text-center border-b border-default">
                                         {row.getVisibleCells().map((cell) => (
                                             <td key={cell.id} className='text-xl'>
-                                                <Link href="#">
+                                                <Link href={`/classandlesson/${encodeURIComponent(toSlug(cell.row.original.title))}`}>
                                                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                                 </Link>
                                             </td>
