@@ -58,8 +58,8 @@ async function LessonSlugContent({
             {/* เนื้อหา HTML (Content) */}
             <div
               className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4"
-              dangerouslySetInnerHTML={{ __html: cleanHtml }}
             />
+            <span dangerouslySetInnerHTML={{ __html: cleanHtml }}/>
 
           </div>
         </article>
