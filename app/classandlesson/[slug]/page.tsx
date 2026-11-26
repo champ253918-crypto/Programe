@@ -29,7 +29,7 @@ async function LessonSlugContent({
           {fileall?.thumnailimg_url && (
             <div className="w-full aspect-video max-h-[420px] bg-slate-100 overflow-hidden border-b border-slate-100">
               <img
-                src={`https://pub-fc22673f271c424cb68d36771116df24.r2.dev/${fileall.thumnailimg_url}`}
+                src={`${process.env.ENDPOINT_R2_DEV}/${fileall.thumnailimg_url}`}
                 alt={fileall?.title || "Thumbnail"}
                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]"
               />
