@@ -19,7 +19,7 @@ export default function LessonDetailPage({
     <Suspense fallback={<div>กำลังโหลด...</div>}>
       <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
         <main className="flex-1 p-6 md:ml-64">
-          
+          test
           <LessonSlugContent params={params} />
         </main>
       </div>
