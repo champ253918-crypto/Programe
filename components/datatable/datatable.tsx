@@ -100,7 +100,7 @@ export default function Datatable() {
                         <button type="button" className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-3.5 text-sm font-medium whitespace-nowrap text-white shadow-xs transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 active:translate-y-px dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"><svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg>
                             <Link
                                 href="/classandlesson/createlessonlearn"
-                            >สร้างเนื้อหาบทเรียน</Link>
+                            >สร้างเนื้อหาบทเรียนหลัก</Link>
                         </button>
                     </div>
                     <div className="group/frame relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-950 data-more-left:[mask-image:linear-gradient(to_right,transparent,black_2rem)] data-more-right:[mask-image:linear-gradient(to_left,transparent,black_2rem)] data-more-left:data-more-right:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)] dark:focus-visible:outline-zinc-50">

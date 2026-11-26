@@ -57,7 +57,7 @@ export default function Classlessoncomponent() {
                     {/* รายการเมนูหลัก */}
                     <nav className="w-full overflow-y-auto">
                         <ul className="space-y-2">
-                            {/* {ItemclassLesson.map((item, index) => (
+                            {ItemclassLesson.map((item, index) => (
                                 <div key={index}>
                                     <a
                                         href={item.link}
@@ -67,7 +67,7 @@ export default function Classlessoncomponent() {
                                         <span className="text-lg">{item.label}</span>
                                     </a>
                                 </div>
-                            ))} */}
+                            ))}
                         </ul>
                     </nav>
                 </div>
