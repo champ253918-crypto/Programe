@@ -128,7 +128,7 @@ export default function Datatable() {
                                     <tr key={row.id} className="bg-neutral-primary text-center border-b border-default">
                                         {row.getVisibleCells().map((cell) => (
                                             <td key={cell.id} className='text-xl'>
-                                                <Link href={`/classandlesson/${encodeURIComponent(cell.row.original.title)}`}>
+                                                <Link href={`/classandlesson/${cell.row.original.id}`}>
                                                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                                 </Link>
                                             </td>
