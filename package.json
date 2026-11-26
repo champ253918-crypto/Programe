@@ -33,6 +33,7 @@
     "flatpickr": "^4.6.13",
     "formik": "^2.4.9",
     "input-otp": "^1.5.0",
+    "isomorphic-dompurify": "^3.19.0",
     "jsonwebtoken": "^9.0.3",
     "jsvectormap": "^1.7.0",
     "jwt-decode": "^4.0.0",
