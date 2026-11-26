@@ -59,7 +59,7 @@ async function LessonSlugContent({
             <div
               className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4"
             />
-            <span dangerouslySetInnerHTML={{ __html: cleanHtml }}/>
+            <span dangerouslySetInnerHTML={{ __html: cleanHtml }} />
 
           </div>
         </article>
@@ -74,12 +74,12 @@ export default function LessonDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div>กำลังโหลด...</div>}>
-      <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
-        <main className="flex-1 p-6 md:ml-64">
+    <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
+      <main className="flex-1 p-6 md:ml-64">
+        <Suspense fallback={<div>กำลังโหลด...</div>}>
           <LessonSlugContent params={params} />
-        </main>
-      </div>
-    </Suspense>
+        </Suspense>
+      </main>
+    </div>
   );
 }
