@@ -1,6 +1,5 @@
 "use client"
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
-import { toSlug } from '../toslug/toslug';
 import {
     useReactTable,
     getCoreRowModel,
