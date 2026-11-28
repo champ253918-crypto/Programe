@@ -1,8 +1,10 @@
-import { useSearchParams } from "next/navigation"
+import { Suspense } from "react"
+import SearchContent from "./SearchContent"
 
-export default function searchforcouse(){
-    const search = useSearchParams()
-    return(
-        <></>
-    )
+export default function SearchForCoursePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SearchContent />
+    </Suspense>
+  )
 }
