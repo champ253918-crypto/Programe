@@ -46,6 +46,7 @@ export default function Datatable() {
     });
     // select row
     const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
+    const [deletemessage,setmessagedelete] = useState<string | null>(null);
     // get data api
     useEffect(() => {
         async function clouseprogramm() {
@@ -72,33 +73,6 @@ export default function Datatable() {
         }
         clouseprogramm();
     }, [])
-
-    // effect for deleted send api deleted data state
-    useEffect(()=>{
-        async function deleteddata() {
-            try {
-                const response = await fetch("/api/courses/delete", {
-                    method: "GET",
-                    headers: {
-                        "content-type": "application-json"
-                    }
-                })
-                if (response.ok) {
-                    const data = await response.json();
-                    // setdata(data.data)
-
-                }
-
-            } catch (err) {
-                if (err instanceof Error) {
-                    console.log("Log Error:" + err.message)
-                } else {
-                    console.log("Log Error:" + err)
-                }
-            }
-        }
-        deleteddata();
-    },[])
     // set colum 
     const columns = useMemo(() => [
         {
@@ -178,7 +152,34 @@ export default function Datatable() {
     const selectedRows = table.getSelectedRowModel().rows;
     const selectedCount = selectedRows.length;
 
+    // effect for deleted send api deleted data state
+    const handlechangedelete = async () => {
+        const dataToDelete = selectedRows.map((r) => r.original);
+        console.log("รายการที่เลือก:", dataToDelete);
 
+        try {
+            const response = await fetch("/api/courses/delete", {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(dataToDelete)
+            })
+            if (response.ok) {
+                const data = await response.json();
+                setmessagedelete(data?.message)
+            }
+
+        } catch (err) {
+            if (err instanceof Error) {
+                console.log("Log Error:" + err.message)
+            } else {
+                console.log("Log Error:" + err)
+            }
+        }
+
+
+    }
     return (
         <div className="md:ml-39 flex flex-col gap-4">
             <div id="tb-people" className="bg-neutral-100 px-2 py-4 md:px-1 md:py-4 dark:bg-neutral-950">
@@ -198,13 +199,11 @@ export default function Datatable() {
                         {/* selection */}
                         {selectedCount > 0 && (
                             <div className="flex items-center gap-2 mb-3">
+                                <span className='text-green-500'>{deletemessage}</span>
                                 <span>เลือกแล้ว {selectedCount} รายการ</span>
                                 <button
                                     type="button"
-                                    onClick={() => {
-                                        const dataToDelete = selectedRows.map((r) => r.original);
-                                        console.log("รายการที่เลือก:", dataToDelete);
-                                    }}
+                                    onClick={handlechangedelete}
                                     className="px-3 py-1.5 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700"
                                 >
                                     ลบรายการที่เลือก
