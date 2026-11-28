@@ -1,0 +1,1 @@
+export const Pubimg = "https://pub-fc22673f271c424cb68d36771116df24.r2.dev/";
