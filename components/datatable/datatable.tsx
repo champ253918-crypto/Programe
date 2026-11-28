@@ -1,12 +1,13 @@
 "use client"
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useMemo, useState } from 'react';
 import {
     useReactTable,
     getCoreRowModel,
     getSortedRowModel,
     flexRender,
     SortingState,
-    PaginationState
+    PaginationState,
+    RowSelectionState
 } from '@tanstack/react-table';
 import Link from 'next/link';
 interface ProgrammingClass {
@@ -17,13 +18,35 @@ interface ProgrammingClass {
     created_at: string;
 }
 
+
+function IndeterminateCheckbox({
+    indeterminate,
+    className = "",
+    ...rest
+}: { indeterminate?: boolean } & any) {
+    const ref = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        if (ref.current && typeof indeterminate === "boolean") {
+            ref.current.indeterminate = !rest.checked && indeterminate;
+        }
+    }, [indeterminate, rest.checked]);
+
+    return <input type="checkbox" ref={ref} className={className} {...rest} />;
+}
 export default function Datatable() {
+    //data = set data api courses 
     const [data, setdata] = useState<ProgrammingClass[]>([]);
+    // sort data
     const [sorting, setSorting] = useState<SortingState>([]);
+    // pagination
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0, // เริ่มต้นที่หน้า 0 (หน้าแรก)
         pageSize: 10, // แสดง 10 แถวต่อหน้า
     });
+    // select row
+    const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
+    // get data api
     useEffect(() => {
         async function clouseprogramm() {
             try {
@@ -50,7 +73,70 @@ export default function Datatable() {
         clouseprogramm();
     }, [])
 
+    // effect for deleted send api deleted data state
+    useEffect(()=>{
+        async function deleteddata() {
+            try {
+                const response = await fetch("/api/courses/delete", {
+                    method: "GET",
+                    headers: {
+                        "content-type": "application-json"
+                    }
+                })
+                if (response.ok) {
+                    const data = await response.json();
+                    // setdata(data.data)
+
+                }
+
+            } catch (err) {
+                if (err instanceof Error) {
+                    console.log("Log Error:" + err.message)
+                } else {
+                    console.log("Log Error:" + err)
+                }
+            }
+        }
+        deleteddata();
+    },[])
+    // set colum 
     const columns = useMemo(() => [
+        {
+            accessorKey: "select",
+            header: ({ table }: any) => (
+                <div className="flex items-center mb-4">
+                    <IndeterminateCheckbox
+                        id="select-all-checkbox"
+                        checked={table.getIsAllRowsSelected()}
+                        indeterminate={table.getIsSomeRowsSelected()}
+                        onChange={table.getToggleAllRowsSelectedHandler()}
+                        className="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft"
+                    />
+                </div>
+            ),
+            cell: ({ row }: any) => {
+                const checkboxId = `select-row-${row.id}`;
+                const selectedCount = Object.keys(rowSelection).filter((key) => rowSelection[key]).length;
+                console.log(selectedCount)
+                return (
+                    <div className="flex items-center mb-4">
+                        <IndeterminateCheckbox
+                            id={checkboxId}
+                            checked={row.getIsSelected()}
+                            disabled={!row.getCanSelect()}
+                            indeterminate={row.getIsSomeSelected()}
+                            onChange={row.getToggleSelectedHandler()}
+                            className="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft"
+                        />
+                        <label
+                            htmlFor={checkboxId}
+                            className="select-none ms-2 text-sm font-medium text-heading"
+                        >
+                        </label>
+                    </div>
+                );
+            },
+        },
         {
             accessorKey: 'id',
             header: 'ลำดับ',
@@ -73,19 +159,24 @@ export default function Datatable() {
         },
     ], []);
 
+    // set table 
     const table = useReactTable({
         data,
         columns,
+        onRowSelectionChange: setRowSelection,
         state: {
             sorting,
             pagination,
+            rowSelection,
         },
+        getRowId: (row) => String(row.id),
         onSortingChange: setSorting,
         onPaginationChange: setPagination,
         getCoreRowModel: getCoreRowModel(),
         getSortedRowModel: getSortedRowModel(),         // เปิดใช้งาน Client Sorting
     });
-
+    const selectedRows = table.getSelectedRowModel().rows;
+    const selectedCount = selectedRows.length;
 
 
     return (
@@ -104,6 +195,23 @@ export default function Datatable() {
                         </button>
                     </div>
                     <div className="group/frame relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-950 data-more-left:[mask-image:linear-gradient(to_right,transparent,black_2rem)] data-more-right:[mask-image:linear-gradient(to_left,transparent,black_2rem)] data-more-left:data-more-right:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)] dark:focus-visible:outline-zinc-50">
+                        {/* selection */}
+                        {selectedCount > 0 && (
+                            <div className="flex items-center gap-2 mb-3">
+                                <span>เลือกแล้ว {selectedCount} รายการ</span>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const dataToDelete = selectedRows.map((r) => r.original);
+                                        console.log("รายการที่เลือก:", dataToDelete);
+                                    }}
+                                    className="px-3 py-1.5 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700"
+                                >
+                                    ลบรายการที่เลือก
+                                </button>
+                            </div>
+                        )}
+                        {/* table */}
                         <table className="w-full text-sm text-left rtl:text-right text-body whitespace-nowrap">
                             <thead className="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
                                 {table.getHeaderGroups().map((headerGroup) => (
@@ -116,13 +224,13 @@ export default function Datatable() {
                                                 {header.isPlaceholder
                                                     ? null
                                                     : flexRender(header.column.columnDef.header, header.getContext())}
-                                                {{ asc: ' 🔼', desc: ' 🔽' }[header.column.getIsSorted() as string] ?? null}
                                             </th>
                                         ))}
                                     </tr>
                                 ))}
 
                             </thead>
+                            {/* row */}
                             <tbody>
                                 {table.getRowModel().rows.map((row) => (
                                     <tr key={row.id} className="bg-neutral-primary text-center border-b border-default">
