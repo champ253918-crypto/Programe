@@ -10,6 +10,7 @@ import {
     RowSelectionState
 } from '@tanstack/react-table';
 import Link from 'next/link';
+import Dropdownmenu from './dropdownmenu/dropdownmenu';
 interface ProgrammingClass {
     id: number | string;
     title: string;
@@ -47,6 +48,8 @@ export default function Datatable() {
     // select row
     const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
     const [deletemessage, setmessagedelete] = useState<string | null>(null);
+    // open/close menu couse
+    const [buttoncouse,setcouse] = useState<boolean>(false)
     // get data api
     useEffect(() => {
         async function clouseprogramm() {
@@ -209,27 +212,32 @@ export default function Datatable() {
                     </div>
 
                     {/* ใช้ Link เป็นปุ่มโดยตรง (ห้ามซ้อน <a> ใน <button>) */}
-                    <Link
-                        href="/classandlesson/createlessonlearn"
-                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 active:translate-y-px sm:w-auto dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
-                    >
-                        <svg
-                            className="size-4 shrink-0"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.75"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
+                    <div className='flex flex-col text-sm relative'>
+                        <button
+                            onClick={()=>setcouse(!buttoncouse)}
+                            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 active:translate-y-px sm:w-auto dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
                         >
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <line x1="19" x2="19" y1="8" y2="14" />
-                            <line x1="22" x2="16" y1="11" y2="11" />
-                        </svg>
-                        สร้างเนื้อหาบทเรียนหลัก
-                    </Link>
+                            <svg
+                                className="size-4 shrink-0"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.75"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <line x1="19" x2="19" y1="8" y2="14" />
+                                <line x1="22" x2="16" y1="11" y2="11" />
+                            </svg>
+                            สร้างเนื้อหาบทเรียนหลัก
+                        </button>
+                        {buttoncouse &&(
+                            <Dropdownmenu/>
+                        )}
+                    </div>
                 </div>
 
                 {/* ===== แถบรายการที่เลือก ===== */}
