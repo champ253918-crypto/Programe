@@ -46,7 +46,7 @@ export default function Datatable() {
     });
     // select row
     const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
-    const [deletemessage,setmessagedelete] = useState<string | null>(null);
+    const [deletemessage, setmessagedelete] = useState<string | null>(null);
     // get data api
     useEffect(() => {
         async function clouseprogramm() {
@@ -118,6 +118,16 @@ export default function Datatable() {
         {
             accessorKey: 'title',
             header: 'หัวข้อ',
+            cell: () => {
+                const searchitem = data.map((item)=>item?.title)
+                return (
+                    <div>
+                        <Link href={`/searchforcouse/?search=${searchitem}`}>
+                            {data.map((items) => items.title)}
+                        </Link>
+                    </div>
+                )
+            }
         },
         {
             accessorKey: 'catagory',
@@ -235,9 +245,7 @@ export default function Datatable() {
                                     <tr key={row.id} className="bg-neutral-primary text-center border-b border-default">
                                         {row.getVisibleCells().map((cell) => (
                                             <td key={cell.id} className='text-xl'>
-                                                <Link href={`/searchforcouse/?search=${cell.row.original.title}`}>
-                                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                                </Link>
+                                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                             </td>
                                         ))}
                                     </tr>
