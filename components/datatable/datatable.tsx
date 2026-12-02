@@ -52,15 +52,11 @@ export default function Datatable() {
         async function clouseprogramm() {
             try {
                 const response = await fetch("/api/courses", {
-                    method: "GET",
-                    headers: {
-                        "content-type": "application-json"
-                    }
+                    method: "GET"
                 })
                 if (response.ok) {
                     const data = await response.json();
                     setdata(data.data)
-
                 }
 
             } catch (err) {
@@ -118,12 +114,12 @@ export default function Datatable() {
         {
             accessorKey: 'title',
             header: 'หัวข้อ',
-            cell: () => {
-                const searchitem = data.map((item)=>item?.title)
+            cell: ({ row }: any) => {
+                const title = row.original.title;
                 return (
                     <div>
-                        <Link href={`/searchforcouse/?search=${searchitem}`}>
-                            {data.map((items) => items.title)}
+                        <Link href={`/searchforcouse/?search=${title}`}>
+                            {title ?? "-"}
                         </Link>
                     </div>
                 )
