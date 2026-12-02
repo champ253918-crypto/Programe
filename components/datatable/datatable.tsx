@@ -118,7 +118,9 @@ export default function Datatable() {
                 const title = row.original.title;
                 return (
                     <div>
-                        <Link href={`/searchforcouse/?search=${title}`}>
+                        <Link href={`/searchforcouse/?search=${title}`}
+                            className='hover:text-blue-500'
+                        >
                             {title ?? "-"}
                         </Link>
                     </div>
@@ -187,110 +189,201 @@ export default function Datatable() {
 
     }
     return (
-        <div className="md:ml-39 flex flex-col gap-4">
-            <div id="tb-people" className="bg-neutral-100 px-2 py-4 md:px-1 md:py-4 dark:bg-neutral-950">
-                <div className="mx-auto max-w-5xl rounded-xl bg-white shadow-xs ring-1 ring-neutral-950/10 dark:bg-neutral-900 dark:ring-neutral-800">
-                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-5">
-                        <div className="min-w-0">
-                            <h2 id="tb-people-title" className="text-base font-semibold text-neutral-950 dark:text-neutral-50">ตัวอย่างข้อมูล datatable</h2>
-                            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">ตัวอย่างข้อมูลใน datatable</p>
-                        </div>
-                        <button type="button" className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-3.5 text-sm font-medium whitespace-nowrap text-white shadow-xs transition-colors duration-150 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 active:translate-y-px dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"><svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg>
-                            <Link
-                                href="/classandlesson/createlessonlearn"
-                            >สร้างเนื้อหาบทเรียนหลัก</Link>
+        <div className="w-full px-3 sm:px-4 md:px-6">
+            <div
+                id="tb-people"
+                className="mx-auto max-w-6xl overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-neutral-950/10 dark:bg-neutral-900 dark:ring-neutral-800"
+            >
+                {/* ===== Header ===== */}
+                <div className="flex flex-col gap-3 border-b border-neutral-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-neutral-800">
+                    <div className="min-w-0">
+                        <h2
+                            id="tb-people-title"
+                            className="text-base font-semibold text-neutral-950 sm:text-lg dark:text-neutral-50"
+                        >
+                            ตัวอย่างข้อมูล datatable
+                        </h2>
+                        <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                            ตัวอย่างข้อมูลใน datatable
+                        </p>
+                    </div>
+
+                    {/* ใช้ Link เป็นปุ่มโดยตรง (ห้ามซ้อน <a> ใน <button>) */}
+                    <Link
+                        href="/classandlesson/createlessonlearn"
+                        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 active:translate-y-px sm:w-auto dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:outline-zinc-50"
+                    >
+                        <svg
+                            className="size-4 shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <line x1="19" x2="19" y1="8" y2="14" />
+                            <line x1="22" x2="16" y1="11" y2="11" />
+                        </svg>
+                        สร้างเนื้อหาบทเรียนหลัก
+                    </Link>
+                </div>
+
+                {/* ===== แถบรายการที่เลือก ===== */}
+                {selectedCount > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-blue-100 bg-blue-50 px-4 py-3 text-sm sm:px-5 dark:border-blue-900/40 dark:bg-blue-950/30">
+                        <span className="font-medium text-blue-900 dark:text-blue-200">
+                            เลือกแล้ว {selectedCount} รายการ
+                        </span>
+                        {deletemessage && (
+                            <span className="text-green-600 dark:text-green-400">{deletemessage}</span>
+                        )}
+                        <button
+                            type="button"
+                            onClick={handlechangedelete}
+                            className="ml-auto inline-flex h-9 items-center rounded-lg bg-red-600 px-3.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                        >
+                            ลบรายการที่เลือก
                         </button>
                     </div>
-                    <div className="group/frame relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-950 data-more-left:[mask-image:linear-gradient(to_right,transparent,black_2rem)] data-more-right:[mask-image:linear-gradient(to_left,transparent,black_2rem)] data-more-left:data-more-right:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)] dark:focus-visible:outline-zinc-50">
-                        {/* selection */}
-                        {selectedCount > 0 && (
-                            <div className="flex items-center gap-2 mb-3">
-                                <span className='text-green-500'>{deletemessage}</span>
-                                <span>เลือกแล้ว {selectedCount} รายการ</span>
-                                <button
-                                    type="button"
-                                    onClick={handlechangedelete}
-                                    className="px-3 py-1.5 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700"
-                                >
-                                    ลบรายการที่เลือก
-                                </button>
-                            </div>
-                        )}
-                        {/* table */}
-                        <table className="w-full text-sm text-left rtl:text-right text-body whitespace-nowrap">
-                            <thead className="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
-                                {table.getHeaderGroups().map((headerGroup) => (
-                                    <tr key={headerGroup.id}
-                                        className="px-4 py-3 text-center  md:px-6 font-medium">
-                                        {headerGroup.headers.map((header) => (
-                                            <th key={header.id}
-                                                onClick={header.column.getToggleSortingHandler()}
-                                                className='text-xl'>
-                                                {header.isPlaceholder
-                                                    ? null
-                                                    : flexRender(header.column.columnDef.header, header.getContext())}
-                                            </th>
-                                        ))}
-                                    </tr>
-                                ))}
+                )}
 
-                            </thead>
-                            {/* row */}
-                            <tbody>
-                                {table.getRowModel().rows.map((row) => (
-                                    <tr key={row.id} className="bg-neutral-primary text-center border-b border-default">
+                {/* ===== Desktop / Tablet: ตาราง (md ขึ้นไป) ===== */}
+                <div className="hidden overflow-x-auto md:block [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-neutral-300 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-700">
+                    <table className="min-w-full divide-y divide-neutral-200 text-sm dark:divide-neutral-800">
+                        <thead className="bg-neutral-50 dark:bg-neutral-800/60">
+                            {table.getHeaderGroups().map((headerGroup) => (
+                                <tr key={headerGroup.id}>
+                                    {headerGroup.headers.map((header) => {
+                                        const canSort = header.column.getCanSort();
+                                        const sorted = header.column.getIsSorted();
+                                        return (
+                                            <th
+                                                key={header.id}
+                                                scope="col"
+                                                onClick={header.column.getToggleSortingHandler()}
+                                                className={`whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-neutral-700 lg:px-6 dark:text-neutral-200 ${canSort ? 'cursor-pointer select-none hover:bg-neutral-100 dark:hover:bg-neutral-800' : ''
+                                                    }`}
+                                            >
+                                                <span className="inline-flex items-center gap-1.5">
+                                                    {header.isPlaceholder
+                                                        ? null
+                                                        : flexRender(header.column.columnDef.header, header.getContext())}
+                                                    {sorted === 'asc' && <span aria-hidden="true">▲</span>}
+                                                    {sorted === 'desc' && <span aria-hidden="true">▼</span>}
+                                                </span>
+                                            </th>
+                                        );
+                                    })}
+                                </tr>
+                            ))}
+                        </thead>
+
+                        <tbody className="divide-y divide-neutral-100 bg-white dark:divide-neutral-800 dark:bg-neutral-900">
+                            {table.getRowModel().rows.length === 0 ? (
+                                <tr>
+                                    <td
+                                        colSpan={table.getAllColumns().length}
+                                        className="px-6 py-12 text-center text-neutral-500 dark:text-neutral-400"
+                                    >
+                                        ยังไม่มีข้อมูล
+                                    </td>
+                                </tr>
+                            ) : (
+                                table.getRowModel().rows.map((row) => (
+                                    <tr
+                                        key={row.id}
+                                        className={`transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 ${row.getIsSelected() ? 'bg-blue-50/60 dark:bg-blue-950/20' : ''
+                                            }`}
+                                    >
                                         {row.getVisibleCells().map((cell) => (
-                                            <td key={cell.id} className='text-xl'>
+                                            <td
+                                                key={cell.id}
+                                                className="px-4 py-3 text-left align-middle text-neutral-800 lg:px-6 dark:text-neutral-200"
+                                            >
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                             </td>
                                         ))}
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
 
-                        <div className="mt-4 flex items-center justify-between border-t border-gray-200 pt-4">
-                            {/* ข้อความแสดงหน้าปัจจุบัน */}
-                            <span className="text-sm text-gray-600">
-                                หน้า{" "}
-                                <span className="font-semibold text-gray-900">
-                                    {table.getState().pagination.pageIndex + 1}
-                                </span>{" "}
-                                จาก{" "}
-                                <span className="font-semibold text-gray-900">
-                                    {table.getPageCount()}
-                                </span>
-                            </span>
+                {/* ===== Mobile: การ์ด (ต่ำกว่า md) ===== */}
+                <ul className="divide-y divide-neutral-100 md:hidden dark:divide-neutral-800">
+                    {table.getRowModel().rows.length === 0 && (
+                        <li className="px-4 py-10 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                            ยังไม่มีข้อมูล
+                        </li>
+                    )}
+                    {table.getRowModel().rows.map((row) => (
+                        <li
+                            key={row.id}
+                            className={`px-4 py-3 ${row.getIsSelected() ? 'bg-blue-50/60 dark:bg-blue-950/20' : ''}`}
+                        >
+                            <dl className="grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-sm">
+                                {row.getVisibleCells().map((cell) => {
+                                    const header = cell.column.columnDef.header;
+                                    const label = typeof header === 'string' ? header : cell.column.id;
+                                    return (
+                                        <div key={cell.id} className="contents">
+                                            <dt className="text-neutral-500 dark:text-neutral-400">{label}</dt>
+                                            <dd className="min-w-0 break-words text-neutral-900 dark:text-neutral-100">
+                                                {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                            </dd>
+                                        </div>
+                                    );
+                                })}
+                            </dl>
+                        </li>
+                    ))}
+                </ul>
 
-                            {/* กลุ่มปุ่มกด */}
-                            <div className="flex items-center gap-2">
-                                <button
-                                    onClick={() => table.previousPage()}
-                                    disabled={!table.getCanPreviousPage()}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
-                                >
-                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                                    </svg>
-                                    ก่อนหน้า
-                                </button>
+                {/* ===== Pagination ===== */}
+                <div className="flex flex-col gap-3 border-t border-neutral-200 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-neutral-800">
+                    <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                        หน้า{' '}
+                        <span className="font-semibold text-neutral-900 tabular-nums dark:text-neutral-50">
+                            {table.getState().pagination.pageIndex + 1}
+                        </span>{' '}
+                        จาก{' '}
+                        <span className="font-semibold text-neutral-900 tabular-nums dark:text-neutral-50">
+                            {table.getPageCount()}
+                        </span>
+                        <span className="ml-2 hidden sm:inline">
+                            (ทั้งหมด {table.getFilteredRowModel().rows.length} รายการ)
+                        </span>
+                    </p>
 
-                                <button
-                                    onClick={() => table.nextPage()}
-                                    disabled={!table.getCanNextPage()}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
-                                >
-                                    ถัดไป
-                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-neutral-200 px-4 py-3 text-sm sm:px-5 dark:border-neutral-800">
-                        <p className="text-neutral-600 dark:text-neutral-400">Showing <span className="font-medium text-neutral-950 tabular-nums dark:text-neutral-50">6</span> of <span className="font-medium text-neutral-950 tabular-nums dark:text-neutral-50">48</span> payouts</p>
-                        <a href="#" className="rounded-sm text-sm font-medium text-zinc-950 underline decoration-zinc-950/30 underline-offset-4 transition-colors duration-150 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:text-zinc-50 dark:decoration-zinc-50/30 dark:focus-visible:outline-zinc-50">View all payouts</a>
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                        <button
+                            type="button"
+                            onClick={() => table.previousPage()}
+                            disabled={!table.getCanPreviousPage()}
+                            className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-3.5 text-sm font-medium text-neutral-700 shadow-sm transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500"
+                        >
+                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            ก่อนหน้า
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => table.nextPage()}
+                            disabled={!table.getCanNextPage()}
+                            className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-3.5 text-sm font-medium text-neutral-700 shadow-sm transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500"
+                        >
+                            ถัดไป
+                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
