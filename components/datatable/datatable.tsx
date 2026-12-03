@@ -162,7 +162,6 @@ export default function Datatable() {
             cell: ({ row }:any) => {
                 const timeupdate:string = row.original.updated_at;
                 const update_attime = Time(timeupdate);
-                console.log(update_attime);
                 return(
                     <div>
                         {update_attime}
