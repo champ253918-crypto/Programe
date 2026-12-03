@@ -11,12 +11,14 @@ import {
 } from '@tanstack/react-table';
 import Link from 'next/link';
 import Dropdownmenu from './dropdownmenu/dropdownmenu';
+import { Time } from '@/app/functions/time';
 interface ProgrammingClass {
     id: number | string;
     title: string;
     catagory: string;
     status: string;
     created_at: string;
+    updated_at: string
 }
 
 
@@ -75,6 +77,7 @@ export default function Datatable() {
     // set colum 
     const columns = useMemo(() => [
         {
+            // checkbox selection
             accessorKey: "select",
             header: ({ table }: any) => (
                 <div className="flex items-center mb-4">
@@ -89,8 +92,6 @@ export default function Datatable() {
             ),
             cell: ({ row }: any) => {
                 const checkboxId = `select-row-${row.id}`;
-                const selectedCount = Object.keys(rowSelection).filter((key) => rowSelection[key]).length;
-                console.log(selectedCount)
                 return (
                     <div className="flex items-center mb-4">
                         <IndeterminateCheckbox
@@ -110,10 +111,12 @@ export default function Datatable() {
                 );
             },
         },
+        // sort id
         {
             accessorKey: 'id',
             header: 'ลำดับ',
         },
+        // title summary
         {
             accessorKey: 'title',
             header: 'หัวข้อ',
@@ -138,10 +141,36 @@ export default function Datatable() {
             accessorKey: 'status',
             header: 'สถานะ',
         },
+        // timecreate at
         {
             accessorKey: 'created_at',
             header: 'สร้างเมื่อ',
+            cell: ({ row }:any) => {
+                const timecreate:string = row.original.created_at;
+                const create_attime = Time(timecreate);
+                return(
+                    <div>
+                        {create_attime}
+                    </div>
+                )
+            }
         },
+        // time update at
+        {
+            accessorKey: 'updated_at',
+            header: 'อัพเดทเมื่อ',
+            cell: ({ row }:any) => {
+                const timeupdate:string = row.original.updated_at;
+                const update_attime = Time(timeupdate);
+                console.log(update_attime);
+                return(
+                    <div>
+                        {update_attime}
+                    </div>
+                )
+            }
+        },
+
     ], []);
 
     // set table 
