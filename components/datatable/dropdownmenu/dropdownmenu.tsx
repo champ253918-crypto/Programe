@@ -3,7 +3,7 @@ import Link from "next/link"
 export default function Dropdownmenu() {
     const menuitem = [
         { label: "สร้างเนื้อหาหลัก", link: "/classandlesson/createlessonlearn" },
-        { label: "สร้างเนื้อหาย่อย", link: "#" },
+        { label: "สร้างเนื้อหาย่อย", link: "/classandlesson/createsecondary" },
         { label: "เชื่อมโยงเนื้อหาหลักและเนื้อหาย่อย", link: "#" },
     ]
     return (
