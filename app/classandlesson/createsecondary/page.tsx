@@ -36,7 +36,6 @@ export default function Createsecondary() {
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     const [message, setmessage] = useState<string | null>(null);
     const [secondary,setsecondary] = useState<secondarytype[]>([]);
-    console.log(secondary);
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -116,7 +115,7 @@ export default function Createsecondary() {
         formData.append("status", formstate.status);
         formData.append("content", reacteditor ?? "");
         formData.append("catagory", formstate.catagory ?? "");
-
+        formData.append("secondary", JSON.stringify(secondary));
         if (thumbnailFile instanceof File) {
             formData.append("filethumnail", thumbnailFile);
         }
