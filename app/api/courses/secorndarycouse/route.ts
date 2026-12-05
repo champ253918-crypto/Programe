@@ -69,6 +69,7 @@ export async function POST(request: NextRequest) {
         if(!getsignurl){
             return NextResponse.json({message:"ไม่สามารถอัพโหลดได้เนื่องจากไม่พบไฟล์"}, { status: 404 })
         }
+        // เดียวมาเขียนเพิ่มใน DB ต่อ
         return NextResponse.json({
             signeurl:getsignurl,
             data:key,

@@ -140,6 +140,7 @@ export default function Createsecondary() {
                     setmessage("ไม่พบไฟล์รูปภาพสำหรับอัปโหลด");
                     return;
                 }
+                // API PUT FOR upload file 
                 const upload = await fetch(data.signeurl, {
                     method: "PUT",
                     headers: {
