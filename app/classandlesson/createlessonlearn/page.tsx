@@ -1,4 +1,5 @@
 "use client"
+import Formtage from "@/components/formtags/formtages";
 import ReactEditor from "@/components/quilljs/quilljs";
 import React, { useState, useEffect } from "react";
 
@@ -245,6 +246,8 @@ export default function createlessonlearn() {
 
                             </div>
                         </form>
+                        {/* draft form tage ไว้ก่อนรอแก้และจัด form */}
+                        <Formtage/>
                     </div>
                 </div>
             </main>
