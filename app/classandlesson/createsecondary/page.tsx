@@ -20,7 +20,10 @@ interface FormState {
     summary: string;
     status: string;
     catagory: string
-    secondary:string
+}
+interface secondarytype {
+    id:string
+    title:string
 }
 
 type FileTarget = "thumbnail" | "video";
@@ -32,13 +35,13 @@ export default function Createsecondary() {
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     const [message, setmessage] = useState<string | null>(null);
-
+    const [secondary,setsecondary] = useState<secondarytype[]>([]);
+    console.log(secondary);
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
         status: "",
         catagory: "",
-        secondary:""
     });
     // get primarycouse
     useEffect(() => {
@@ -49,8 +52,7 @@ export default function Createsecondary() {
                 })
                 if (primarycouse.ok) {
                     const data = await primarycouse.json();
-                    console.log(data)
-                    setformstate(data?.data)
+                    setsecondary(data?.data)
                 }
             } catch (err) {
                 console.log(err);
@@ -249,13 +251,14 @@ export default function Createsecondary() {
                                         </label>
                                         <select id="countries"
                                             name="secondary"
-                                            value={formstate.secondary}
                                             onChange={handlechangeform}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                                             <option>ระบุเชื่อมโยงเนื้อหาไหน</option>
-                                            <option value="public">public</option>
-                                            <option value="private">private</option>
-                                            <option value="draft">draft</option>
+                                            {secondary.map((items,index)=>(
+                                                <option key={index}>
+                                                    {items.title}
+                                                </option>
+                                            ))}
                                         </select>
                                     </div>
                                 </div>
