@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtDecode } from "jwt-decode";
 import { prisma } from "@/lib/database";
+import { getSignedUrlForUpload } from "@/service/generatesignurl";
 interface users {
     fullname: string | unknown
     email: string | unknown
@@ -48,9 +49,31 @@ export async function POST(request: NextRequest) {
         const content = formData.get("content")?.toString() ?? "";
         const catagory = formData.get("catagory")?.toString() ?? "";
         const secondary = formData.get("secondary")?.toString() ?? "";
-        // ส่งข้อมูลได้แล้วเหลือนำไปเพิ่ม
-        console.log(summary,status,content,catagory,secondary);
-        return NextResponse.json({}, { status: 200 })
+        const thumbnail = formData.get("filethumnail");
+        if (!summary || !status || !content || !thumbnail || !catagory || !secondary) {
+            return NextResponse.json(
+                { message: "กรุณาตรวจสอบข้อมูล" },
+                { status: 400 }
+            );
+        }
+        if (!(thumbnail instanceof File) || thumbnail.size === 0) {
+            return NextResponse.json(
+                { message: "ไม่พบไฟล์รูปภาพ" },
+                { status: 400 }
+            );
+        }
+        const safeFileName = thumbnail.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const key = `${Date.now()}-${safeFileName}`;
+        const buffer = Buffer.from(await thumbnail.arrayBuffer());
+        const getsignurl = await getSignedUrlForUpload(key);
+        if(!getsignurl){
+            return NextResponse.json({message:"ไม่สามารถอัพโหลดได้เนื่องจากไม่พบไฟล์"}, { status: 404 })
+        }
+        return NextResponse.json({
+            signeurl:getsignurl,
+            data:key,
+            message:"upload success"
+        }, { status: 200 })
     } catch (err: unknown) {
         console.error(err);
         const message =

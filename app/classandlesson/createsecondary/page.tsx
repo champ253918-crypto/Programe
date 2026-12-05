@@ -22,8 +22,8 @@ interface FormState {
     catagory: string
 }
 interface secondarytype {
-    id:string
-    title:string
+    id: string
+    title: string
 }
 
 type FileTarget = "thumbnail" | "video";
@@ -35,7 +35,7 @@ export default function Createsecondary() {
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     const [message, setmessage] = useState<string | null>(null);
-    const [secondary,setsecondary] = useState<secondarytype[]>([]);
+    const [secondary, setsecondary] = useState<secondarytype[]>([]);
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -128,12 +128,29 @@ export default function Createsecondary() {
                 });
             if (response.ok) {
                 const data = await response.json()
-                setmessage(data.message);
                 formstate.summary = "";
                 formstate.status = "";
                 setreacteditor("");
                 setThumbnailFile("");
                 setThumbnailPreview("");
+                if (!data?.signeurl) {
+                    setmessage(data?.message);
+                }
+                if (!thumbnailFile || typeof thumbnailFile === "string") {
+                    setmessage("ไม่พบไฟล์รูปภาพสำหรับอัปโหลด");
+                    return;
+                }
+                const upload = await fetch(data.signeurl, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": thumbnailFile.type || "application/octet-stream"
+                    },
+                    body: formData.get("filethumnail"),
+                })
+                if (upload.ok) {
+                    setmessage("message:" + data?.message);
+                }
+                setmessage("message:" + data?.data);
             }
 
         } catch (err) {
@@ -253,7 +270,7 @@ export default function Createsecondary() {
                                             onChange={handlechangeform}
                                             className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
                                             <option>ระบุเชื่อมโยงเนื้อหาไหน</option>
-                                            {secondary.map((items,index)=>(
+                                            {secondary.map((items, index) => (
                                                 <option key={index}>
                                                     {items.title}
                                                 </option>
