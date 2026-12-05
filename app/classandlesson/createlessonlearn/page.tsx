@@ -29,7 +29,8 @@ export default function createlessonlearn() {
     const [thumbnailFile, setThumbnailFile] = useState<File | string | null>(null);
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     const [message, setmessage] = useState<string | null>(null);
-
+    // state tags แยกสำหรับทำหมวดหมู่แบบกด enter แล้วไปเพิ่ม DB และกด x ลบๆใน DB
+    const [tags , settag] = useState<string>("");
     // state form
     const [formstate, setformstate] = useState<FormState>({
         summary: "",
@@ -114,6 +115,11 @@ export default function createlessonlearn() {
             }
         }
     };
+
+    // set state tage
+    const handlechangetag = (event: React.ChangeEvent<HTMLInputElement>) =>{
+        settag(event.target.value)
+    }
     return (
         <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
             <main className="flex-1 p-6 md:ml-64">
@@ -212,6 +218,23 @@ export default function createlessonlearn() {
                                                 className="max-h-48 w-auto rounded border object-contain"
                                             />
                                         )}
+                                    </div>
+                                </div>
+                                <div className="">
+                                    <label htmlFor="tags" className="text-sm font-semibold text-slate-700">
+                                        tags<span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="tags"
+                                        name="tags"
+                                        placeholder="กรุณาเพิ่มรายละเอียดหัวข้อของเนื้อหา"
+                                        value={tags || ""}
+                                        onChange={handlechangetag}
+                                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                                    />
+                                    <div className="text-xs">
+                                        ตัวอย่าง : {tags}
                                     </div>
                                 </div>
                             </div>
